@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ربط واتساب - موظف AI</title>
+<style>
+  body{font-family:Tahoma,Arial,sans-serif;background:#f4f6f8;margin:0;padding:24px;color:#222}
+  .box{max-width:640px;margin:auto;background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+  h1{font-size:20px;margin-top:0}
+  button{background:#1877f2;color:#fff;border:0;border-radius:6px;padding:12px 22px;font-size:16px;cursor:pointer}
+  pre{background:#111;color:#0f0;padding:12px;border-radius:8px;white-space:pre-wrap;word-break:break-all;direction:ltr;text-align:left;min-height:60px}
+  .note{font-size:13px;color:#666}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>ربط رقم WhatsApp Business مع الـ API</h1>
+  <p class="note">لما تكبسي الزر، اختاري "ربط حساب WhatsApp Business موجود" ودخلي رقمك، وبعدها أكدي الربط من تطبيق WhatsApp Business على موبايلك ووافقي على مشاركة المحادثات.</p>
+  <button onclick="launchSignup()">ربط واتساب</button>
+  <h3>النتيجة (انسخيها وابعثيها):</h3>
+  <pre id="out">بانتظار الربط...</pre>
+</div>
+
+<script>
+  const APP_ID = '1764959284826532';
+  const CONFIG_ID = '1140047385393138';
+  const out = document.getElementById('out');
+  function log(label, data){
+    out.textContent += '\n\n' + label + ':\n' + (typeof data === 'string' ? data : JSON.stringify(data, null, 2));
+  }
+
+  window.fbAsyncInit = function () {
+    FB.init({ appId: APP_ID, autoLogAppEvents: true, xfbml: true, version: 'v21.0' });
+  };
+
+  window.addEventListener('message', function (event) {
+    if (!event.origin.endsWith('facebook.com')) return;
+    try {
+      const data = JSON.parse(event.data);
+      if (data.type === 'WA_EMBEDDED_SIGNUP') log('Session info', data);
+    } catch (e) { }
+  });
+
+  function launchSignup() {
+    out.textContent = 'جاري فتح نافذة الربط...';
+    FB.login(function (response) {
+      if (response.authResponse && response.authResponse.code) {
+        log('Code', response.authResponse.code);
+      } else {
+        log('Login response', response);
+      }
+    }, {
+      config_id: CONFIG_ID,
+      response_type: 'code',
+      override_default_response_type: true,
+      extras: {
+        setup: {},
+        featureType: 'whatsapp_business_app_onboarding',
+        sessionInfoVersion: '3'
+      }
+    });
+  }
+</script>
+<script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_US/sdk.js"></script>
+</body>
+</html>
