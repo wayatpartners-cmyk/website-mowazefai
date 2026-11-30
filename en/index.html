@@ -555,8 +555,39 @@ html.js .section-head[data-reveal] .h2 { filter: blur(10px); transition: filter 
 html.js .section-head[data-reveal].is-in .h2 { filter: none; }
 html.js .cta-band[data-reveal] { clip-path: inset(12% 6% 12% 6% round 28px); transition: opacity 1s var(--ease), transform 1s var(--ease), clip-path 1.2s var(--ease); }
 html.js .cta-band[data-reveal].is-in { clip-path: inset(0 0 0 0 round 28px); }
-}</style>
-<script src="/assets/js/site.js?v=202611172028" defer></script>
+}
+.demo-grid { display: grid; gap: 48px; align-items: center; }
+@media (min-width: 1000px) { .demo-grid { grid-template-columns: 1fr minmax(0, 440px); gap: 80px; } }
+.demo-copy .btn-row { margin-block-start: 28px; }
+.demo-types { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 28px; }
+.demo-type { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); font-size: .95rem; transition: background-color .2s, color .2s, border-color .2s; }
+.demo-type:hover { color: var(--text); border-color: var(--accent); }
+.demo-type[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.demo-phone { width: 100%; max-width: 440px; margin-inline: auto; border-radius: 28px; overflow: hidden; border: 1px solid var(--line-strong); background: var(--ink); box-shadow: 0 40px 90px -40px rgba(30, 155, 255, .45); }
+.demo-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: var(--ink-3); border-block-end: 1px solid var(--line); }
+.demo-avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: #fff; flex: none; }
+.demo-avatar svg { width: 20px; height: 20px; }
+.demo-head b { display: block; font-weight: 500; font-size: .98rem; line-height: 1.3; }
+.demo-status { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--muted); }
+.demo-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+.demo-body { height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 18px 16px; scroll-behavior: smooth; overscroll-behavior: contain; }
+.dmsg { max-width: 85%; padding: 10px 14px; border-radius: 16px; font-size: .93rem; line-height: 1.6; animation: dIn .35s var(--ease) both; }
+.dmsg-bot { align-self: flex-start; background: var(--ink-3); border-start-start-radius: 4px; }
+.dmsg-you { align-self: flex-end; background: var(--accent); color: #fff; border-start-end-radius: 4px; }
+.dmsg-log { align-self: center; max-width: none; font-size: .78rem; color: var(--ok); background: rgba(52, 211, 153, .1); border: 1px solid rgba(52, 211, 153, .3); border-radius: 999px; padding: 4px 12px; }
+.dmsg-typing { align-self: flex-start; display: flex; gap: 4px; padding: 13px 15px; background: var(--ink-3); border-radius: 16px; border-start-start-radius: 4px; }
+.dmsg-typing i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: dBlink 1.2s infinite; }
+.dmsg-typing i:nth-child(2) { animation-delay: .15s; }
+.dmsg-typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes dIn { from { opacity: 0; transform: translateY(6px); } }
+@keyframes dBlink { 0%, 60%, 100% { opacity: .3; } 30% { opacity: 1; } }
+.demo-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; border-block-start: 1px solid var(--line); min-height: 64px; }
+.demo-chip { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--accent); color: var(--brass-soft); font-size: .86rem; transition: background-color .2s, color .2s, opacity .2s; }
+.demo-chip:hover { background: var(--accent); color: #fff; }
+.demo-chip:disabled { opacity: .35; cursor: default; background: none; color: var(--muted); border-color: var(--line-strong); }
+.demo-note { padding: 0 16px 14px; font-size: .74rem; color: var(--faint); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .dmsg { animation: none; } .demo-body { scroll-behavior: auto; } }</style>
+<script src="/assets/js/site.js?v=202611301138" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="-6 -6 394 371"><path pathLength="1" d="M19 0L191 188L364 0V334H382V359H299V334H316V122L191 257L67 122V334H84V359H0V334H19Z"/><path pathLength="1" d="M191 281L229 319L191 357L153 319Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
@@ -594,18 +625,18 @@ html.js .cta-band[data-reveal].is-in { clip-path: inset(0 0 0 0 round 28px); }
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-badge" data-hero><b>Amman</b> AI chatbots · CRM integrations · Automation</p>
-      <h1 class="hero-title" data-hero style="--d:.08s">A chatbot built around your business, <em>wired into your CRM.</em></h1>
-      <p class="hero-sub" data-hero style="--d:.16s">Not an off-the-shelf bot with canned replies. For every client we build a digital employee trained on their services, prices and workflow. It answers on WhatsApp, Instagram, Messenger, your website and even phone calls 24/7, and writes every lead, order and booking straight into your system.</p>
+      <p class="hero-badge" data-hero><b>Amman</b> AI chatbots for clinics, shops and businesses</p>
+      <h1 class="hero-title" data-hero style="--d:.08s">A customer messaged you at 11 PM. <em>Who answered?</em></h1>
+      <p class="hero-sub" data-hero style="--d:.16s">Mowazef AI answers your customers on WhatsApp, Instagram and Messenger in seconds, in Arabic and English. It explains your prices and services, books appointments and logs every interested customer for you, even while you sleep.</p>
       <div class="btn-row" data-hero style="--d:.24s">
-        <a class="btn btn-primary" href="https://calendar.app.google/QCg3ed2EMQw46RcA7" data-book="hero" target="_blank" rel="noopener">Book a discovery call <svg class="flip" aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg></a>
-        <a class="btn btn-ghost" href="#usecases">See what it can do</a>
+        <a class="btn btn-primary" href="https://wa.me/96265236672?text=Hi,%20I%20want%20to%20know%20how%20Mowazef%20AI%20can%20answer%20my%20customers" data-wa="hero" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg> Chat with us on WhatsApp</a>
+        <a class="btn btn-ghost" href="#demo">Try the bot yourself</a>
       </div>
       <div class="hero-proof" data-hero style="--d:.32s">
         <div><b>24/7</b><span>Instant replies in Arabic &amp; English</span></div>
         <div><b><span data-count="100">100</span>%</b><span>Custom to your data and rules</span></div>
-        <div><b>CRM</b><span>Every chat becomes a lead or order</span></div>
-        <div><b>1</b><span>Inbox for every channel</span></div>
+        <div><b>Seconds</b><span>To answer every message</span></div>
+        <div><b>Free</b><span>See it working before you pay</span></div>
       </div>
     </div>
 
@@ -650,6 +681,60 @@ html.js .cta-band[data-reveal].is-in { clip-path: inset(0 0 0 0 round 28px); }
     </ul>
   </div>
 </div>
+
+<!-- ============ TRY IT (scripted demo) ============
+  Pre-written replies for illustration only. Names and prices are fictional.
+  To change questions or answers, edit the JSON below (demo-data).
+-->
+<section class="section demo" id="demo">
+  <div class="container demo-grid">
+    <div class="demo-copy">
+      <p class="eyebrow">Try it yourself</p>
+      <h2 class="h2">Ask the bot, and see how it would answer your customers.</h2>
+      <p class="lead">Pick your type of business and tap a question. This is exactly what your customer sees when they message you on WhatsApp, day or night.</p>
+      <div class="demo-types" role="tablist" aria-label="Type of business" data-demo-types></div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="https://wa.me/96265236672?text=Hi,%20I%20tried%20the%20bot%20on%20your%20website%20and%20want%20one%20for%20my%20business" data-wa="demo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg> I want a bot like this</a>
+      </div>
+    </div>
+    <div class="demo-phone">
+      <div class="demo-head">
+        <span class="demo-avatar" data-demo-avatar><svg aria-hidden="true"><use href="/assets/img/icons.svg#m-mark"/></svg></span>
+        <div><b data-demo-name>Mowazef AI</b><span class="demo-status">Online, replies in seconds</span></div>
+      </div>
+      <div class="demo-body" data-demo-body aria-live="polite">
+        <div class="dmsg dmsg-bot">Hi! Pick your type of business, then ask me one of the questions below.</div>
+      </div>
+      <div class="demo-chips" data-demo-chips></div>
+      <p class="demo-note">Illustrative example: names and prices are fictional.</p>
+    </div>
+  </div>
+  <script type="application/json" id="demo-data">
+  {
+    "you": "You",
+    "types": [
+      { "label": "Dental clinic", "name": "Smile Clinic", "hello": "Welcome to Smile Clinic! How can I help?",
+        "qa": [
+          { "q": "How much is a teeth cleaning?", "a": "A cleaning is 25 JOD and takes about 30 minutes. Shall I book you in?" },
+          { "q": "Any appointment tomorrow?", "a": "Sure. Tomorrow we have 11:00 AM or 4:30 PM. Which suits you?", "log": "Tentative appointment added to the calendar" },
+          { "q": "Where are you located?", "a": "We're in Khalda, Wasfi Al-Tal Street, 2nd floor. Here's the Google Maps link, and there's parking under the building." }
+        ] },
+      { "label": "Online shop", "name": "Lamsa Store", "hello": "Welcome to Lamsa Store! What are you looking for today?",
+        "qa": [
+          { "q": "Do you deliver to Irbid?", "a": "Yes, we deliver to every governorate within 1 to 2 days. Delivery to Irbid is 3 JOD." },
+          { "q": "Is the black jacket in size L?", "a": "Size L is in stock. Want me to confirm the order? Just send your name and address.", "log": "Interested customer added to the orders sheet" },
+          { "q": "Where is my order?", "a": "Order #2041 left with the courier today and will reach you tomorrow before 6 PM." }
+        ] },
+      { "label": "Beauty center", "name": "Rose Center", "hello": "Welcome to Rose Center! How can I help?",
+        "qa": [
+          { "q": "How much is a laser session?", "a": "A facial laser session is 30 JOD, and this month there's a 5-session package for 120 JOD." },
+          { "q": "I'd like to book Saturday", "a": "On Saturday we have 12:00 PM and 3:00 PM. What's your name so I can confirm?", "log": "Tentative appointment added to the calendar" },
+          { "q": "Are you open on Friday?", "a": "We're closed on Fridays, but you can message here anytime. I'll reply right away and book you for the next working day." }
+        ] }
+    ]
+  }
+  </script>
+</section>
 
 <section class="section" id="services">
   <div class="container">
@@ -891,8 +976,8 @@ html.js .cta-band[data-reveal].is-in { clip-path: inset(0 0 0 0 round 28px); }
     <h2>Ready for an employee who never sleeps?</h2>
     <p>Book a free discovery call and we'll map the right bot and integrations for your business, with a clear quote.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://calendar.app.google/QCg3ed2EMQw46RcA7" data-book="final-cta" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> Book a discovery call</a>
-      <a class="btn btn-ghost" href="https://wa.me/96265236672?text=Hi,%20I%20have%20a%20question%20about%20Mowazef%20AI" data-wa="final-cta" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg> Or chat on WhatsApp</a>
+      <a class="btn btn-primary" href="https://wa.me/96265236672?text=Hi,%20I%20have%20a%20question%20about%20Mowazef%20AI" data-wa="final-cta" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg> Chat with us on WhatsApp</a>
+      <a class="btn btn-ghost" href="https://calendar.app.google/QCg3ed2EMQw46RcA7" data-book="final-cta" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> Or book an intro call</a>
     </div>
     <small>Pick a time that suits you and get a Google Meet link by email instantly.</small>
   </div>

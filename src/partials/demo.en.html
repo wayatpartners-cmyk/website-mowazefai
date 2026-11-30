@@ -1,0 +1,53 @@
+<!-- ============ TRY IT (scripted demo) ============
+  Pre-written replies for illustration only. Names and prices are fictional.
+  To change questions or answers, edit the JSON below (demo-data).
+-->
+<section class="section demo" id="demo">
+  <div class="container demo-grid">
+    <div class="demo-copy">
+      <p class="eyebrow">Try it yourself</p>
+      <h2 class="h2">Ask the bot, and see how it would answer your customers.</h2>
+      <p class="lead">Pick your type of business and tap a question. This is exactly what your customer sees when they message you on WhatsApp, day or night.</p>
+      <div class="demo-types" role="tablist" aria-label="Type of business" data-demo-types></div>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="wa:Hi, I tried the bot on your website and want one for my business" data-wa="demo" target="_blank" rel="noopener">{{i:whatsapp}} I want a bot like this</a>
+      </div>
+    </div>
+    <div class="demo-phone">
+      <div class="demo-head">
+        <span class="demo-avatar" data-demo-avatar>{{i:m-mark}}</span>
+        <div><b data-demo-name>Mowazef AI</b><span class="demo-status">Online, replies in seconds</span></div>
+      </div>
+      <div class="demo-body" data-demo-body aria-live="polite">
+        <div class="dmsg dmsg-bot">Hi! Pick your type of business, then ask me one of the questions below.</div>
+      </div>
+      <div class="demo-chips" data-demo-chips></div>
+      <p class="demo-note">Illustrative example: names and prices are fictional.</p>
+    </div>
+  </div>
+  <script type="application/json" id="demo-data">
+  {
+    "you": "You",
+    "types": [
+      { "label": "Dental clinic", "name": "Smile Clinic", "hello": "Welcome to Smile Clinic! How can I help?",
+        "qa": [
+          { "q": "How much is a teeth cleaning?", "a": "A cleaning is 25 JOD and takes about 30 minutes. Shall I book you in?" },
+          { "q": "Any appointment tomorrow?", "a": "Sure. Tomorrow we have 11:00 AM or 4:30 PM. Which suits you?", "log": "Tentative appointment added to the calendar" },
+          { "q": "Where are you located?", "a": "We're in Khalda, Wasfi Al-Tal Street, 2nd floor. Here's the Google Maps link, and there's parking under the building." }
+        ] },
+      { "label": "Online shop", "name": "Lamsa Store", "hello": "Welcome to Lamsa Store! What are you looking for today?",
+        "qa": [
+          { "q": "Do you deliver to Irbid?", "a": "Yes, we deliver to every governorate within 1 to 2 days. Delivery to Irbid is 3 JOD." },
+          { "q": "Is the black jacket in size L?", "a": "Size L is in stock. Want me to confirm the order? Just send your name and address.", "log": "Interested customer added to the orders sheet" },
+          { "q": "Where is my order?", "a": "Order #2041 left with the courier today and will reach you tomorrow before 6 PM." }
+        ] },
+      { "label": "Beauty center", "name": "Rose Center", "hello": "Welcome to Rose Center! How can I help?",
+        "qa": [
+          { "q": "How much is a laser session?", "a": "A facial laser session is 30 JOD, and this month there's a 5-session package for 120 JOD." },
+          { "q": "I'd like to book Saturday", "a": "On Saturday we have 12:00 PM and 3:00 PM. What's your name so I can confirm?", "log": "Tentative appointment added to the calendar" },
+          { "q": "Are you open on Friday?", "a": "We're closed on Fridays, but you can message here anytime. I'll reply right away and book you for the next working day." }
+        ] }
+    ]
+  }
+  </script>
+</section>

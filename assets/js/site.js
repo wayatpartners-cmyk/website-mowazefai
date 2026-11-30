@@ -109,6 +109,75 @@
     });
   }
 
+  // ---- Try-it demo: scripted chat per business type ---------------------
+  (function () {
+    var dataEl = $('#demo-data'), body = $('[data-demo-body]'), chips = $('[data-demo-chips]'), typesBox = $('[data-demo-types]');
+    if (!dataEl || !body || !chips || !typesBox) return;
+    var data;
+    try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
+    var nameEl = $('[data-demo-name]'), busy = false, run = 0;
+
+    function add(cls, text) {
+      var d = document.createElement('div');
+      d.className = 'dmsg ' + cls;
+      d.textContent = text;
+      body.appendChild(d);
+      body.scrollTop = body.scrollHeight;
+      return d;
+    }
+    function select(i) {
+      var t = data.types[i];
+      run++; busy = false;
+      $$('.demo-type', typesBox).forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      if (nameEl) nameEl.textContent = t.name;
+      body.innerHTML = '';
+      add('dmsg-bot', t.hello);
+      chips.innerHTML = '';
+      t.qa.forEach(function (qa) {
+        var c = document.createElement('button');
+        c.type = 'button'; c.className = 'demo-chip'; c.textContent = qa.q;
+        c.addEventListener('click', function () { ask(qa, c); });
+        chips.appendChild(c);
+      });
+    }
+    function ask(qa, chip) {
+      if (busy) return;
+      busy = true; chip.disabled = true;
+      var mine = run;
+      add('dmsg-you', qa.q);
+      var typing = document.createElement('div');
+      typing.className = 'dmsg-typing'; typing.innerHTML = '<i></i><i></i><i></i>';
+      body.appendChild(typing); body.scrollTop = body.scrollHeight;
+      setTimeout(function () {
+        if (mine !== run) return;            // user switched business type meanwhile
+        typing.remove();
+        add('dmsg-bot', qa.a);
+        if (qa.log) add('dmsg-log', '✓ ' + qa.log);
+        busy = false;
+        track('demo_question', { business: $('.demo-type[aria-selected="true"]', typesBox).textContent });
+      }, reduce ? 200 : 1100);
+    }
+    data.types.forEach(function (t, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'demo-type'; b.setAttribute('role', 'tab'); b.textContent = t.label;
+      b.addEventListener('click', function () { select(i); });
+      typesBox.appendChild(b);
+    });
+    select(0);
+    // Play the first question once on first view, so the box never looks empty.
+    if ('IntersectionObserver' in window) {
+      var dio = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        dio.disconnect();
+        setTimeout(function () {
+          var first = $('.demo-chip', chips);
+          if (first && !first.disabled && body.querySelectorAll('.dmsg').length === 1) first.click();
+        }, 700);
+      }, { threshold: 0.5 });
+      dio.observe(body);
+    }
+  })();
+
   // ---- Footer year ----------------------------------------------------
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
@@ -116,6 +185,11 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
+  // Custom event to GA4 (when configured) and Vercel Analytics.
+  function track(name, data) {
+    gtag('event', name, data || {});
+    if (window.va) window.va('event', { name: name, data: data || {} });
+  }
 
   var isProd = PROD_HOST.test(location.hostname);
   var gaReady = /^G-[A-Z0-9]{6,}$/.test(GA_ID);
