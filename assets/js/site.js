@@ -310,7 +310,12 @@
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     function tick() {
       var left = deadline - Date.now();
-      if (left <= 0) { root.classList.add('offer-ended'); return; }
+      if (left <= 0) {
+        root.classList.add('offer-ended');
+        // Offer over: drop the discount code from checkout links too.
+        $$('a[href*="whop.com"]').forEach(function (a) { a.href = a.href.replace(/([?&])d=[^&]*&?/, '$1').replace(/[?&]$/, ''); });
+        return;
+      }
       var s = Math.floor(left / 1000);
       var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
       Object.keys(cells).forEach(function (k) { cells[k].forEach(function (el) { el.textContent = k === 'd' ? v.d : pad(v[k]); }); });
@@ -318,6 +323,15 @@
     }
     tick();
   })();
+
+  // Opening a Whop checkout = start of a purchase.
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href*="whop.com"]');
+    if (!a) return;
+    var plan = (a.getAttribute('data-start') || '').replace('plan-', '');
+    if (typeof window.fbq === 'function') window.fbq('track', 'InitiateCheckout', { content_name: plan, currency: 'USD' });
+    track('checkout_click', { plan: plan, page_path: location.pathname });
+  });
 
   // Count clicks that lead into the form (top of the funnel).
   document.addEventListener('click', function (e) {
