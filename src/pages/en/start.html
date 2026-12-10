@@ -28,6 +28,15 @@ alt: /start
 
       <fieldset class="intake-step is-active" data-step="1">
         <legend>About your business</legend>
+        <p class="q">Which plan are you considering?</p>
+        <div class="opts opts--plan">
+          <label class="opt"><input type="radio" name="plan" value="Launch" data-plan="launch"><span>Launch</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Core" data-plan="core"><span>Core</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Pro" data-plan="pro"><span>Pro</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Growth" data-plan="growth"><span>Growth</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Scale" data-plan="scale"><span>Scale</span></label>
+          <label class="opt"><input type="radio" name="plan" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
         <p class="q">What kind of business? <em>*</em></p>
         <div class="opts">
           <label class="opt"><input type="radio" name="type" value="Dental clinic"><span>{{i:tooth}} Dental clinic</span></label>
@@ -116,7 +125,7 @@ alt: /start
   "need_name": "Add your name so we know who we're talking to.",
   "need_goals": "Pick at least one thing the bot should do.",
   "title": "New bot request from the Mowazef AI website",
-  "labels": { "name": "Name", "biz": "Business", "type": "Type", "goals": "Bot should", "channels": "Channels", "volume": "Messages a day", "current": "Current setup", "notes": "Notes" },
+  "labels": { "plan": "Plan", "name": "Name", "biz": "Business", "type": "Type", "goals": "Bot should", "channels": "Channels", "volume": "Messages a day", "current": "Current setup", "notes": "Notes" },
   "summary": "This is the message we'll receive:",
   "ending": "I'd like to book a free call."
 }

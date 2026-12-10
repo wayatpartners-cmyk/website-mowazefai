@@ -691,12 +691,52 @@ textarea.field { resize: vertical; min-height: 90px; }
 .done-ico svg { width: 32px; height: 32px; }
 .intake-done h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 500; }
 .intake-done p { color: var(--muted); margin-block: 10px 26px; }
-.intake-again { margin-block-start: 16px; font-size: .9rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }</style>
-<script src="/assets/js/site.js?v=202612101549" defer></script>
+.intake-again { margin-block-start: 16px; font-size: .9rem; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.topbar { display: block; padding: 9px var(--gutter); background: var(--ink); color: #FFFFFF; text-align: center; font-size: .86rem; line-height: 1.5; }
+.topbar b { color: #FF6B78; font-weight: 600; margin-inline-end: 6px; }
+.topbar span { text-decoration: underline; text-underline-offset: 3px; margin-inline-start: 8px; white-space: nowrap; }
+.offer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin: 0 auto clamp(40px, 5vw, 64px); max-width: 980px; padding: 16px 22px; border-radius: 20px; background: linear-gradient(135deg, #FF2D3F, #D9112B); color: #FFFFFF; box-shadow: 0 24px 50px -28px rgba(224, 24, 47, .8); }
+.offer-tag { font-size: .78rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .2); }
+.offer-txt { font-size: 1.05rem; }
+.offer-txt b { font-weight: 700; }
+.countdown { display: flex; gap: 8px; direction: ltr; }
+html[dir="rtl"] .countdown { direction: rtl; }
+.countdown span { display: grid; justify-items: center; min-width: 54px; padding: 6px 8px; border-radius: 12px; background: rgba(255, 255, 255, .16); font-size: .7rem; line-height: 1.2; }
+.countdown b { font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pricing { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(214px, 1fr)); align-items: start; }
+.price-card { position: relative; display: flex; flex-direction: column; padding: 26px 22px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 2px rgba(20, 20, 22, .04); transition: transform .4s var(--ease), box-shadow .4s; }
+.price-card:hover { transform: translateY(-4px); box-shadow: 0 30px 60px -36px rgba(20, 20, 22, .35); }
+.price-card.is-pop { border: 2px solid var(--accent); box-shadow: 0 30px 70px -36px rgba(224, 24, 47, .55); }
+.pc-badge { position: absolute; top: -13px; inset-inline-start: 20px; padding: 4px 12px; border-radius: 999px; background: var(--accent); color: #FFFFFF; font-size: .74rem; font-weight: 600; }
+.price-card h3 { font-size: 1.3rem; font-weight: 600; }
+.pc-for { color: var(--muted); font-size: .9rem; margin-block-start: 2px; min-height: 2.9em; }
+.pc-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-block-start: 14px; direction: ltr; justify-content: flex-end; }
+html[dir="ltr"] .pc-price { justify-content: flex-start; }
+.pc-price s { color: var(--faint); font-size: 1rem; }
+.pc-price b { font-size: 2.3rem; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+.pc-price small { color: var(--muted); font-size: .86rem; }
+html[dir="rtl"] .pc-price small { order: -1; }
+.pc-save { margin-block-start: 6px; font-size: .82rem; font-weight: 600; color: var(--ok); }
+.price-card .btn { margin-block: 18px 20px; min-height: 48px; }
+.price-card ul { border-block-start: 1px solid var(--line); padding-block-start: 16px; }
+.price-card li { display: flex; gap: 10px; padding-block: 5px; font-size: .9rem; line-height: 1.5; }
+.price-card li svg { width: 16px; height: 16px; flex: none; margin-block-start: 3px; color: var(--accent); }
+.price-card li b { font-weight: 700; }
+.pricing-foot { display: grid; gap: 8px; justify-items: center; margin-block-start: 30px; text-align: center; color: var(--muted); font-size: .9rem; }
+.pricing-foot p { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.pricing-foot svg { width: 16px; height: 16px; color: var(--muted); }
+.pricing-foot a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.o-off { display: none; }
+html.offer-ended .o-on, html.offer-ended .offer, html.offer-ended [data-offer-bar] { display: none !important; }
+html.offer-ended .o-off { display: inline; }
+.opts--plan .opt span { min-height: 42px; }
+@media (max-width: 639px) { .topbar { font-size: .78rem; } .offer { border-radius: 16px; } .countdown span { min-width: 48px; } }</style>
+<script src="/assets/js/site.js?v=202612102208" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="290 291 499 499"><path pathLength="1" d="M297 782V540A242 242 0 1 1 539 782Z"/><path pathLength="1" d="M539 387C539 467 612 540 692 540C612 540 539 613 539 693C539 613 466 540 386 540C466 540 539 467 539 387Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+<a class="topbar" href="/pricing" data-offer-bar><b>عرض نهاية السنة</b> خصم 30% على كل الباقات لحد 31 ديسمبر <span>شوف الأسعار</span></a>
 <header class="site-header">
   <div class="container nav">
     <a class="logo" href="/" aria-label="موظف AI — شات بوت ووكيل صوتي ذكي"><svg aria-hidden="true"><use href="/assets/img/icons.svg#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
@@ -704,12 +744,12 @@ textarea.field { resize: vertical; min-height: 90px; }
       <a href="/#services" data-nav="services">الخدمات</a>
       <a href="/#usecases" data-nav="usecases">شو بيعمل</a>
       <a href="/#stack" data-nav="stack">التكاملات</a>
-      <a href="/#plans" data-nav="plans">الباقات</a>
+      <a href="/pricing" data-nav="plans">الباقات</a>
       <a href="/#faq" data-nav="faq">الأسئلة الشائعة</a>
     </nav>
     <div class="nav-actions">
       <a class="icon-btn lang-btn" href="/en" hreflang="en" lang="en" aria-label="English version">EN</a>
-      <a class="btn btn-primary btn-sm nav-cta" href="/start" data-start="header">احجز جلسة اكتشاف</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="/pricing" data-start="header">ابدأ الآن</a>
       <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="القائمة">
         <svg class="i-menu" aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg>
         <svg class="i-close" aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg>
@@ -721,7 +761,7 @@ textarea.field { resize: vertical; min-height: 90px; }
   <a href="/#services">الخدمات</a>
   <a href="/#usecases">شو بيعمل</a>
   <a href="/#stack">التكاملات</a>
-  <a href="/#plans">الباقات</a>
+  <a href="/pricing">الباقات</a>
   <a href="/#faq">الأسئلة الشائعة</a>
   <a class="btn btn-primary btn-block" href="/start" data-start="mobile-menu"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> احجز جلسة اكتشاف</a>
 </nav>
@@ -735,14 +775,14 @@ textarea.field { resize: vertical; min-height: 90px; }
       <h1 class="hero-title" data-hero style="--d:.08s">عميلك بعتلك الساعة 11 بالليل. <em>مين رد عليه؟</em></h1>
       <p class="hero-sub" data-hero style="--d:.16s">موظف AI بيرد على عملائك على واتساب وإنستغرام وماسنجر بثواني، بالعربي وبلهجتهم. بيجاوب عن أسعارك وخدماتك، بيحجز المواعيد، وبيسجّلك كل عميل مهتم، حتى وإنت نايم.</p>
       <div class="btn-row" data-hero style="--d:.24s">
-        <a class="btn btn-primary" href="/start" data-start="hero"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> احجز مكالمة مجانية</a>
+        <a class="btn btn-primary" href="#plans" data-start="hero">شوف الباقات والأسعار</a>
         <a class="btn btn-ghost" href="#demo">جرّب البوت بنفسك</a>
       </div>
       <div class="hero-proof" data-hero style="--d:.32s">
         <div><b>24/7</b><span>رد فوري بالعربي والإنجليزي</span></div>
         <div><b><span data-count="100">100</span>%</b><span>مخصص لبياناتك وقواعدك</span></div>
         <div><b>ثواني</b><span>وقت الرد على كل رسالة</span></div>
-        <div><b>مجاناً</b><span>تشوفه شغّال قبل ما تدفع</span></div>
+        <div><b>$49</b><span>تبدأ الباقات بالشهر</span></div>
       </div>
     </div>
 
@@ -1011,51 +1051,127 @@ textarea.field { resize: vertical; min-height: 90px; }
 </section>
 
 <!-- ============ PACKAGES ============ -->
-<section class="section section--tint" id="plans">
+<!-- ============ PRICING ============
+  الأسعار الأصلية بالدولار، والسعر بعد خصم 30% بيظهر لحد الموعد بـ data-deadline.
+  بعد الموعد، الموقع بيرجع يعرض الأسعار الأصلية لحاله (site.js بيضيف offer-ended).
+  لتغيير الخصم أو الموعد: عدّلي data-deadline والأسعار بـ .o-on/.o-off هون وبـ pricing.en.html.
+-->
+<section class="section section--tint pricing-sec" id="plans">
   <div class="container">
+    <div class="offer" data-offer data-deadline="2026-12-31T23:59:59+03:00">
+      <span class="offer-tag">عرض نهاية السنة</span>
+      <p class="offer-txt"><b>خصم 30%</b> على كل الباقات للمشتركين قبل 31 ديسمبر</p>
+      <div class="countdown" data-countdown aria-label="الوقت المتبقي على نهاية العرض">
+        <span><b data-cd="d">--</b>يوم</span><span><b data-cd="h">--</b>ساعة</span><span><b data-cd="m">--</b>دقيقة</span><span><b data-cd="s">--</b>ثانية</span>
+      </div>
+    </div>
+
     <div class="section-head section-head--center">
       <p class="eyebrow">الباقات</p>
-      <h2 class="h2">ابدأ صغير، وكبّر لما تشوف النتيجة.</h2>
-      <p class="lead">كل باقة مخصصة لشركتك. السعر حسب عدد القنوات والتكاملات، وبتوصلك عرض مفصّل بعد جلسة الاكتشاف.</p>
+      <h2 class="h2">باقات واضحة، وبسعر واضح.</h2>
+      <p class="lead">اشتراك شهري حسب عدد الردود اللي بيحتاجها شغلك. كل الباقات فيها لوحة تحكم تتابع منها المحادثات والعملاء.</p>
     </div>
-    <div class="plans">
-      <div class="plan">
-        <div class="plan-top"><h3 class="plan-name">بداية</h3></div>
-        <p>لشركة بدها ترد على عملائها فوراً على قناة وحدة.</p>
+
+    <div class="pricing">
+      <article class="price-card">
+        <h3>انطلاقة</h3>
+        <p class="pc-for">للمشاريع الصغيرة اللي بتبلّش</p>
+        <div class="pc-price"><s class="o-on">$49</s><b><span class="o-on">$34</span><span class="o-off">$49</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $15 كل شهر</p>
+        <a class="btn btn-ghost btn-block" href="/start?plan=launch" data-start="plan-launch">اشترك بانطلاقة</a>
         <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> بوت مخصص على قناة واحدة</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة لخدماتك وأسعارك</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> جمع بيانات العملاء بـ Google Sheets</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تحويل للموظف البشري</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>600</b> رد ذكي بالشهر</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> الرد الإضافي بـ $0.08</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> وكيل AI واحد</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقم أو صفحة وحدة لكل قناة</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 50 MB</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم: المحادثات والعملاء</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تصدير العملاء لـ Google Sheets</li>
         </ul>
-        <a class="btn btn-ghost btn-block" href="/start" data-start="plan-start">اطلب عرض سعر</a>
-      </div>
-      <div class="plan plan--feat">
-        <div class="plan-top"><h3 class="plan-name">نمو</h3><span class="plan-tag">الأكثر طلباً</span></div>
-        <p>لفرق المبيعات اللي بدها كل محادثة تصير فرصة بالـ CRM.</p>
+      </article>
+
+      <article class="price-card">
+        <h3>أساس</h3>
+        <p class="pc-for">للعيادات والمحلات الصغيرة</p>
+        <div class="pc-price"><s class="o-on">$99</s><b><span class="o-on">$69</span><span class="o-off">$99</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $30 كل شهر</p>
+        <a class="btn btn-ghost btn-block" href="/start?plan=core" data-start="plan-core">اشترك بأساس</a>
         <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب + إنستغرام + ماسنجر + الموقع</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> ربط كامل مع الـ CRM تبعك</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تأهيل العملاء وتعيين تلقائي للموظف</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> متابعات وتذكيرات تلقائية</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تقرير أداء شهري</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>1,350</b> رد ذكي بالشهر</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> الرد الإضافي بـ $0.07</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> وكيل AI واحد</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقم أو صفحة وحدة لكل قناة</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 50 MB</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم مع إحصائيات أسبوعية</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> حجز مواعيد تلقائي</li>
         </ul>
-        <a class="btn btn-primary btn-block" href="/start" data-start="plan-pro">اطلب عرض سعر</a>
-      </div>
-      <div class="plan">
-        <div class="plan-top"><h3 class="plan-name">مؤسسات</h3></div>
-        <p>لأنظمة معقدة، فروع متعددة، أو تكاملات خاصة.</p>
+      </article>
+
+      <article class="price-card">
+        <h3>محترف</h3>
+        <p class="pc-for">لشغل شغّال طول اليوم</p>
+        <div class="pc-price"><s class="o-on">$199</s><b><span class="o-on">$139</span><span class="o-off">$199</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $60 كل شهر</p>
+        <a class="btn btn-ghost btn-block" href="/start?plan=pro" data-start="plan-pro">اشترك بمحترف</a>
         <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> كل مميزات باقة نمو</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>2,900</b> رد ذكي بالشهر</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> الرد الإضافي بـ $0.07</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> وكيل AI واحد</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقم أو صفحة وحدة لكل قناة</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 200 MB</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم مع تقارير مفصّلة</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> ربط CRM: HubSpot و Zoho و Odoo</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تحويل ذكي لموظف</li>
+        </ul>
+      </article>
+
+      <article class="price-card is-pop">
+        <span class="pc-badge">الأنسب للعيادات</span>
+        <h3>نمو</h3>
+        <p class="pc-for">للفرق اللي بتكبر</p>
+        <div class="pc-price"><s class="o-on">$349</s><b><span class="o-on">$244</span><span class="o-off">$349</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $105 كل شهر</p>
+        <a class="btn btn-primary btn-block" href="/start?plan=growth" data-start="plan-growth">اشترك بنمو</a>
+        <ul>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>5,500</b> رد ذكي بالشهر</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> الرد الإضافي بـ $0.06</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> وكيلين AI</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقمين أو صفحتين لكل قناة</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 500 MB</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم لفريقك مع حسابات للموظفين</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> ربط CRM ومتابعات تلقائية</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> دعم بأولوية</li>
+        </ul>
+      </article>
+
+      <article class="price-card">
+        <h3>مؤسسات</h3>
+        <p class="pc-for">للشركات والفروع المتعددة</p>
+        <div class="pc-price"><s class="o-on">$549</s><b><span class="o-on">$384</span><span class="o-off">$549</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $165 كل شهر</p>
+        <a class="btn btn-ghost btn-block" href="/start?plan=scale" data-start="plan-scale">اشترك بمؤسسات</a>
+        <ul>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>8,750</b> رد ذكي بالشهر</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> الرد الإضافي بـ $0.06</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 3 وكلاء AI</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 3 أرقام أو صفحات لكل قناة</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 2 GB</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> كل ميزات باقة نمو</li>
           <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تكاملات مخصصة عبر API</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> عدة بوتات وأقسام وفروع</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تقارير مخصصة</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> دعم وأولوية بالتطوير</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> مدير حساب مخصص</li>
         </ul>
-        <a class="btn btn-ghost btn-block" href="/start" data-start="plan-full">اطلب عرض سعر</a>
-      </div>
+      </article>
     </div>
-    <p class="plans-note">بياناتك وبيانات عملائك ملكك، وما بنستخدمها لأي غرض غير تشغيل البوت تبعك.</p>
+
+    <div class="pricing-foot">
+      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#shield"/></svg> الأسعار بالدولار الأمريكي. رسوم رسائل واتساب الرسمية من Meta (إن وجدت) مش مشمولة.</p>
+      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#chat"/></svg> مش متأكد شو بيناسبك؟ <a href="https://wa.me/96265236672?text=مرحبا،%20بدي%20مساعدة%20باختيار%20الباقة%20المناسبة" data-wa="plans-help" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
+    </div>
   </div>
 </section>
 

@@ -24,6 +24,12 @@ PHONE_DISPLAY="+962 6 523 6672"
 PHONE_TEL="+96265236672"
 EMAIL="info@mowazefai.com"
 BOOKING_URL="https://calendar.app.google/QCg3ed2EMQw46RcA7"   # Google Calendar booking page (discovery call)
+# Whop checkout links per plan (paste each plan's checkout URL). Empty = button opens the intake form with that plan.
+CHECKOUT_LAUNCH=""
+CHECKOUT_CORE=""
+CHECKOUT_PRO=""
+CHECKOUT_GROWTH=""
+CHECKOUT_SCALE=""
 META_PIXEL_ID="1147993700942138"   # Meta Pixel ID (digits only). Empty = Pixel not loaded at all.
 GA_ID=""           # Google Analytics 4 Measurement ID (G-XXXXXXX). Empty = GA not loaded.
 VERSION="$(date +%Y%m%d%H%M)"
@@ -101,6 +107,12 @@ $(cat "src/partials/footer.$lang.html")"
   sub page '{{EMAIL}}' "$EMAIL"
   # Every "book" button goes to the intake form first; only the form links to the calendar.
   if [[ $lang == en ]]; then sub page '{{START}}' "/en/start"; else sub page '{{START}}' "/start"; fi
+  if [[ $lang == en ]]; then start_path="/en/start"; else start_path="/start"; fi
+  for plan in launch core pro growth scale; do
+    var="CHECKOUT_${plan^^}"; url="${!var}"
+    [[ -z "$url" ]] && url="$start_path?plan=$plan"
+    sub page "{{BUY:$plan}}" "$url"
+  done
   sub page '{{BOOKING}}' "$BOOKING_URL"
   if [[ "$META_PIXEL_ID" =~ ^[0-9]{10,20}$ ]]; then
     PIXEL_HEAD="<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','$META_PIXEL_ID');fbq('track','PageView');</script><noscript><img height=\"1\" width=\"1\" style=\"display:none\" alt=\"\" src=\"https://www.facebook.com/tr?id=$META_PIXEL_ID&amp;ev=PageView&amp;noscript=1\"></noscript>"

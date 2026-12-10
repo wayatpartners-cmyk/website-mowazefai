@@ -207,7 +207,7 @@
     }
     function message() {
       var L = t.labels, lines = ['*' + t.title + '*', ''];
-      var rows = [['name', val('name')], ['biz', val('biz')], ['type', bizType()], ['goals', val('goals')],
+      var rows = [['plan', val('plan')], ['name', val('name')], ['biz', val('biz')], ['type', bizType()], ['goals', val('goals')],
                   ['channels', val('channels')], ['volume', val('volume')], ['current', val('current')], ['notes', val('notes')]];
       rows.forEach(function (r) { if (r[1]) lines.push(L[r[0]] + ': ' + r[1]); });
       lines.push('', t.ending);
@@ -290,10 +290,33 @@
       go(0);
     });
 
+    // Pre-select the plan from ?plan= (set by the pricing buttons).
+    var wanted = (location.search.match(/[?&]plan=([a-z]+)/) || [])[1];
+    if (wanted) { var pr = $('[data-plan="' + wanted + '"]', form); if (pr) pr.checked = true; }
+
     // A visitor who already sent the request goes straight to booking.
     var sent = false;
     try { sent = localStorage.getItem('mz_intake_sent') === '1'; } catch (e) {}
     if (sent) finish(); else { refresh(); }
+  })();
+
+  // ---- Limited-time offer: countdown, then switch back to regular prices ----
+  (function () {
+    var box = $('[data-offer]');
+    var deadline = box ? Date.parse(box.getAttribute('data-deadline')) : Date.parse('2026-12-31T23:59:59+03:00');
+    if (isNaN(deadline)) return;
+    var cells = {};
+    $$('[data-cd]').forEach(function (el) { (cells[el.getAttribute('data-cd')] = cells[el.getAttribute('data-cd')] || []).push(el); });
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    function tick() {
+      var left = deadline - Date.now();
+      if (left <= 0) { root.classList.add('offer-ended'); return; }
+      var s = Math.floor(left / 1000);
+      var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+      Object.keys(cells).forEach(function (k) { cells[k].forEach(function (el) { el.textContent = k === 'd' ? v.d : pad(v[k]); }); });
+      setTimeout(tick, 1000);
+    }
+    tick();
   })();
 
   // Count clicks that lead into the form (top of the funnel).

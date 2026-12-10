@@ -1,0 +1,123 @@
+<!-- ============ PRICING ============
+  الأسعار الأصلية بالدولار، والسعر بعد خصم 30% بيظهر لحد الموعد بـ data-deadline.
+  بعد الموعد، الموقع بيرجع يعرض الأسعار الأصلية لحاله (site.js بيضيف offer-ended).
+  لتغيير الخصم أو الموعد: عدّلي data-deadline والأسعار بـ .o-on/.o-off هون وبـ pricing.en.html.
+-->
+<section class="section section--tint pricing-sec" id="plans">
+  <div class="container">
+    <div class="offer" data-offer data-deadline="2026-12-31T23:59:59+03:00">
+      <span class="offer-tag">عرض نهاية السنة</span>
+      <p class="offer-txt"><b>خصم 30%</b> على كل الباقات للمشتركين قبل 31 ديسمبر</p>
+      <div class="countdown" data-countdown aria-label="الوقت المتبقي على نهاية العرض">
+        <span><b data-cd="d">--</b>يوم</span><span><b data-cd="h">--</b>ساعة</span><span><b data-cd="m">--</b>دقيقة</span><span><b data-cd="s">--</b>ثانية</span>
+      </div>
+    </div>
+
+    <div class="section-head section-head--center">
+      <p class="eyebrow">الباقات</p>
+      <h2 class="h2">باقات واضحة، وبسعر واضح.</h2>
+      <p class="lead">اشتراك شهري حسب عدد الردود اللي بيحتاجها شغلك. كل الباقات فيها لوحة تحكم تتابع منها المحادثات والعملاء.</p>
+    </div>
+
+    <div class="pricing">
+      <article class="price-card">
+        <h3>انطلاقة</h3>
+        <p class="pc-for">للمشاريع الصغيرة اللي بتبلّش</p>
+        <div class="pc-price"><s class="o-on">$49</s><b><span class="o-on">$34</span><span class="o-off">$49</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $15 كل شهر</p>
+        <a class="btn btn-ghost btn-block" href="{{BUY:launch}}" data-start="plan-launch">اشترك بانطلاقة</a>
+        <ul>
+          <li>{{i:check}} <b>600</b> رد ذكي بالشهر</li>
+          <li>{{i:check}} الرد الإضافي بـ $0.08</li>
+          <li>{{i:check}} وكيل AI واحد</li>
+          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
+          <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
+          <li>{{i:check}} قاعدة معرفة 50 MB</li>
+          <li>{{i:check}} لوحة تحكم: المحادثات والعملاء</li>
+          <li>{{i:check}} تصدير العملاء لـ Google Sheets</li>
+        </ul>
+      </article>
+
+      <article class="price-card">
+        <h3>أساس</h3>
+        <p class="pc-for">للعيادات والمحلات الصغيرة</p>
+        <div class="pc-price"><s class="o-on">$99</s><b><span class="o-on">$69</span><span class="o-off">$99</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $30 كل شهر</p>
+        <a class="btn btn-ghost btn-block" href="{{BUY:core}}" data-start="plan-core">اشترك بأساس</a>
+        <ul>
+          <li>{{i:check}} <b>1,350</b> رد ذكي بالشهر</li>
+          <li>{{i:check}} الرد الإضافي بـ $0.07</li>
+          <li>{{i:check}} وكيل AI واحد</li>
+          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
+          <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
+          <li>{{i:check}} قاعدة معرفة 50 MB</li>
+          <li>{{i:check}} لوحة تحكم مع إحصائيات أسبوعية</li>
+          <li>{{i:check}} حجز مواعيد تلقائي</li>
+        </ul>
+      </article>
+
+      <article class="price-card">
+        <h3>محترف</h3>
+        <p class="pc-for">لشغل شغّال طول اليوم</p>
+        <div class="pc-price"><s class="o-on">$199</s><b><span class="o-on">$139</span><span class="o-off">$199</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $60 كل شهر</p>
+        <a class="btn btn-ghost btn-block" href="{{BUY:pro}}" data-start="plan-pro">اشترك بمحترف</a>
+        <ul>
+          <li>{{i:check}} <b>2,900</b> رد ذكي بالشهر</li>
+          <li>{{i:check}} الرد الإضافي بـ $0.07</li>
+          <li>{{i:check}} وكيل AI واحد</li>
+          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
+          <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
+          <li>{{i:check}} قاعدة معرفة 200 MB</li>
+          <li>{{i:check}} لوحة تحكم مع تقارير مفصّلة</li>
+          <li>{{i:check}} ربط CRM: HubSpot و Zoho و Odoo</li>
+          <li>{{i:check}} تحويل ذكي لموظف</li>
+        </ul>
+      </article>
+
+      <article class="price-card is-pop">
+        <span class="pc-badge">الأنسب للعيادات</span>
+        <h3>نمو</h3>
+        <p class="pc-for">للفرق اللي بتكبر</p>
+        <div class="pc-price"><s class="o-on">$349</s><b><span class="o-on">$244</span><span class="o-off">$349</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $105 كل شهر</p>
+        <a class="btn btn-primary btn-block" href="{{BUY:growth}}" data-start="plan-growth">اشترك بنمو</a>
+        <ul>
+          <li>{{i:check}} <b>5,500</b> رد ذكي بالشهر</li>
+          <li>{{i:check}} الرد الإضافي بـ $0.06</li>
+          <li>{{i:check}} وكيلين AI</li>
+          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
+          <li>{{i:check}} رقمين أو صفحتين لكل قناة</li>
+          <li>{{i:check}} قاعدة معرفة 500 MB</li>
+          <li>{{i:check}} لوحة تحكم لفريقك مع حسابات للموظفين</li>
+          <li>{{i:check}} ربط CRM ومتابعات تلقائية</li>
+          <li>{{i:check}} دعم بأولوية</li>
+        </ul>
+      </article>
+
+      <article class="price-card">
+        <h3>مؤسسات</h3>
+        <p class="pc-for">للشركات والفروع المتعددة</p>
+        <div class="pc-price"><s class="o-on">$549</s><b><span class="o-on">$384</span><span class="o-off">$549</span></b><small>/ شهرياً</small></div>
+        <p class="pc-save o-on">بتوفّر $165 كل شهر</p>
+        <a class="btn btn-ghost btn-block" href="{{BUY:scale}}" data-start="plan-scale">اشترك بمؤسسات</a>
+        <ul>
+          <li>{{i:check}} <b>8,750</b> رد ذكي بالشهر</li>
+          <li>{{i:check}} الرد الإضافي بـ $0.06</li>
+          <li>{{i:check}} 3 وكلاء AI</li>
+          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
+          <li>{{i:check}} 3 أرقام أو صفحات لكل قناة</li>
+          <li>{{i:check}} قاعدة معرفة 2 GB</li>
+          <li>{{i:check}} كل ميزات باقة نمو</li>
+          <li>{{i:check}} تكاملات مخصصة عبر API</li>
+          <li>{{i:check}} مدير حساب مخصص</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="pricing-foot">
+      <p>{{i:shield}} الأسعار بالدولار الأمريكي. رسوم رسائل واتساب الرسمية من Meta (إن وجدت) مش مشمولة.</p>
+      <p>{{i:chat}} مش متأكد شو بيناسبك؟ <a href="wa:مرحبا، بدي مساعدة باختيار الباقة المناسبة" data-wa="plans-help" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
+    </div>
+  </div>
+</section>
