@@ -1,0 +1,123 @@
+<!--
+title: Book a free call: design your AI chatbot | Mowazef AI
+description: Answer 3 quick questions about your business and what the bot should do, then pick a time for a free call with Mowazef AI. Under 2 minutes.
+path: /en/start
+alt: /start
+-->
+<main id="main">
+<section class="start">
+  <div class="container start-grid">
+
+    <aside class="start-side">
+      <p class="eyebrow">Free call</p>
+      <h1 class="start-title">Tell us about your business, then let's talk.</h1>
+      <p class="lead">Answer 3 quick questions about your business and what the bot should do, so the call is about your business, not generic talk.</p>
+      <ol class="start-steps">
+        <li><b>1</b><div><strong>Fill in the request</strong><span>Under 2 minutes, mostly taps.</span></div></li>
+        <li><b>2</b><div><strong>Send it on WhatsApp</strong><span>It reaches us in full, so we come prepared.</span></div></li>
+        <li><b>3</b><div><strong>Pick a time for the call</strong><span>Free, no commitment.</span></div></li>
+      </ol>
+      <p class="start-trust">{{i:shield}} Your answers are not stored on the website. They only reach us when you send them on WhatsApp.</p>
+    </aside>
+
+    <form class="intake" data-intake novalidate aria-label="Bot request">
+      <div class="intake-top">
+        <span class="intake-stepnum" data-stepnum>Step 1 of 3</span>
+        <div class="intake-bar" aria-hidden="true"><span data-progress></span></div>
+      </div>
+
+      <fieldset class="intake-step is-active" data-step="1">
+        <legend>About your business</legend>
+        <p class="q">What kind of business? <em>*</em></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="type" value="Dental clinic"><span>{{i:tooth}} Dental clinic</span></label>
+          <label class="opt"><input type="radio" name="type" value="Beauty and laser"><span>{{i:sparkles}} Beauty &amp; laser</span></label>
+          <label class="opt"><input type="radio" name="type" value="Medical clinic"><span>{{i:pulse}} Medical clinic</span></label>
+          <label class="opt"><input type="radio" name="type" value="Online shop"><span>{{i:store}} Online shop</span></label>
+          <label class="opt"><input type="radio" name="type" value="Restaurant or cafe"><span>{{i:chat}} Restaurant or cafe</span></label>
+          <label class="opt"><input type="radio" name="type" value="Service company"><span>{{i:users}} Service company</span></label>
+          <label class="opt"><input type="radio" name="type" value="Other" data-other><span>{{i:layers}} Other</span></label>
+        </div>
+        <input class="field field-other" type="text" name="type_other" placeholder="Type your business" data-other-field hidden>
+        <div class="row2">
+          <label class="fl"><span>Your name <em>*</em></span><input class="field" type="text" name="name" autocomplete="name" placeholder="e.g. Dr. Sara"></label>
+          <label class="fl"><span>Business name</span><input class="field" type="text" name="biz" autocomplete="organization" placeholder="e.g. Smile Clinic"></label>
+        </div>
+        <p class="intake-err" data-err role="alert" hidden></p>
+        <div class="intake-nav"><button type="button" class="btn btn-primary" data-next>Next</button></div>
+      </fieldset>
+
+      <fieldset class="intake-step" data-step="2">
+        <legend>What the bot should do</legend>
+        <p class="q">What should the bot do? <em>*</em> <small>Pick all that apply</small></p>
+        <div class="opts opts--check">
+          <label class="opt"><input type="checkbox" name="goals" value="Answer prices and services"><span>Answer prices &amp; services</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="Book appointments"><span>Book appointments</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="Take orders"><span>Take orders</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="Capture interested leads"><span>Capture interested leads</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="Reminders and follow-ups"><span>Reminders &amp; follow-ups</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="Hand off to staff when needed"><span>Hand off to staff</span></label>
+        </div>
+        <p class="q">Where should it answer?</p>
+        <div class="opts opts--check">
+          <label class="opt"><input type="checkbox" name="channels" value="WhatsApp"><span>{{i:whatsapp}} WhatsApp</span></label>
+          <label class="opt"><input type="checkbox" name="channels" value="Instagram"><span>{{i:instagram}} Instagram</span></label>
+          <label class="opt"><input type="checkbox" name="channels" value="Messenger"><span>{{i:messenger}} Messenger</span></label>
+          <label class="opt"><input type="checkbox" name="channels" value="Website"><span>{{i:browser}} Website</span></label>
+          <label class="opt"><input type="checkbox" name="channels" value="Phone calls"><span>{{i:phone}} Calls</span></label>
+        </div>
+        <p class="q">Roughly how many messages a day?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="volume" value="Under 20"><span>Under 20</span></label>
+          <label class="opt"><input type="radio" name="volume" value="20 to 50"><span>20 to 50</span></label>
+          <label class="opt"><input type="radio" name="volume" value="50 to 100"><span>50 to 100</span></label>
+          <label class="opt"><input type="radio" name="volume" value="Over 100"><span>Over 100</span></label>
+        </div>
+        <p class="intake-err" data-err role="alert" hidden></p>
+        <div class="intake-nav"><button type="button" class="btn btn-ghost" data-back>Back</button><button type="button" class="btn btn-primary" data-next>Next</button></div>
+      </fieldset>
+
+      <fieldset class="intake-step" data-step="3">
+        <legend>Last step</legend>
+        <p class="q">How do you organise customers and appointments today?</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="current" value="Notebook or paper"><span>Notebook or paper</span></label>
+          <label class="opt"><input type="radio" name="current" value="Excel or Google Sheets"><span>Excel or Sheets</span></label>
+          <label class="opt"><input type="radio" name="current" value="Booking system or CRM"><span>Booking system or CRM</span></label>
+          <label class="opt"><input type="radio" name="current" value="Nothing yet"><span>Nothing yet</span></label>
+        </div>
+        <label class="fl fl-full"><span>Anything to add? <small>(optional)</small></span><textarea class="field" name="notes" rows="3" placeholder="e.g. most questions we get are about prices and offers"></textarea></label>
+        <div class="intake-summary" data-summary aria-live="polite"></div>
+        <p class="intake-err" data-err role="alert" hidden></p>
+        <div class="intake-nav intake-nav--send">
+          <button type="button" class="btn btn-ghost" data-back>Back</button>
+          <a class="btn btn-primary" href="wa:Hi, I'd like to request a bot for my business and book a free call" data-send data-wa="start-form" target="_blank" rel="noopener">{{i:whatsapp}} Send request on WhatsApp</a>
+        </div>
+        <p class="intake-hint">WhatsApp opens with the message ready, just tap Send. Then you pick a time for the call.</p>
+      </fieldset>
+
+      <div class="intake-done" data-done hidden>
+        <span class="done-ico">{{i:check}}</span>
+        <h2>Great, one last step!</h2>
+        <p>Make sure you tapped Send in WhatsApp. Now pick a time that suits you for the free call.</p>
+        <a class="btn btn-primary btn-block" href="{{BOOKING}}" data-book="start-form" target="_blank" rel="noopener">{{i:calendar}} Pick a time for the call</a>
+        <button type="button" class="intake-again" data-again>Edit my answers</button>
+      </div>
+    </form>
+
+  </div>
+</section>
+</main>
+
+<script type="application/json" id="intake-i18n">
+{
+  "step": "Step {n} of 3",
+  "need_type": "Pick your type of business.",
+  "need_name": "Add your name so we know who we're talking to.",
+  "need_goals": "Pick at least one thing the bot should do.",
+  "title": "New bot request from the Mowazef AI website",
+  "labels": { "name": "Name", "biz": "Business", "type": "Type", "goals": "Bot should", "channels": "Channels", "volume": "Messages a day", "current": "Current setup", "notes": "Notes" },
+  "summary": "This is the message we'll receive:",
+  "ending": "I'd like to book a free call."
+}
+</script>

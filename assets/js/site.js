@@ -178,6 +178,130 @@
     }
   })();
 
+  // ---- /start intake: 3 steps -> WhatsApp message -> booking -------------
+  (function () {
+    var form = $('[data-intake]'), i18nEl = $('#intake-i18n');
+    if (!form || !i18nEl) return;
+    var t;
+    try { t = JSON.parse(i18nEl.textContent); } catch (e) { return; }
+    var steps = $$('.intake-step', form), done = $('[data-done]', form);
+    var send = $('[data-send]', form), summary = $('[data-summary]', form);
+    var stepNum = $('[data-stepnum]', form), bar = $('[data-progress]', form);
+    var otherField = $('[data-other-field]', form);
+    var waBase = send.getAttribute('href').split('?')[0];   // https://wa.me/<number>
+    var current = 0;
+
+    function val(name) {
+      var el = form.elements[name];
+      if (!el) return '';
+      if (el.length !== undefined && el.tagName !== 'SELECT') {   // radio / checkbox group
+        return Array.prototype.filter.call(el, function (x) { return x.checked; }).map(function (x) { return x.value; }).join(root.lang === 'ar' ? '، ' : ', ');
+      }
+      return (el.value || '').trim();
+    }
+    function bizType() {
+      var v = val('type');
+      var other = $('[data-other]', form);
+      if (other && other.checked) v = val('type_other') || v;
+      return v;
+    }
+    function message() {
+      var L = t.labels, lines = ['*' + t.title + '*', ''];
+      var rows = [['name', val('name')], ['biz', val('biz')], ['type', bizType()], ['goals', val('goals')],
+                  ['channels', val('channels')], ['volume', val('volume')], ['current', val('current')], ['notes', val('notes')]];
+      rows.forEach(function (r) { if (r[1]) lines.push(L[r[0]] + ': ' + r[1]); });
+      lines.push('', t.ending);
+      return lines.join('\n');
+    }
+    function refresh() {
+      var msg = message();
+      send.setAttribute('href', waBase + '?text=' + encodeURIComponent(msg));
+      if (summary) {
+        summary.textContent = '';
+        var h = document.createElement('b'); h.textContent = t.summary;
+        summary.appendChild(h);
+        summary.appendChild(document.createTextNode(msg.replace(/\*/g, '')));
+      }
+    }
+    function showErr(step, text) {
+      var e = $('[data-err]', step);
+      if (!e) return;
+      e.textContent = text || '';
+      e.hidden = !text;
+    }
+    function check(i) {
+      var step = steps[i], msg = '';
+      if (i === 0) {
+        if (!bizType()) msg = t.need_type;
+        else if (!val('name')) msg = t.need_name;
+      } else if (i === 1) {
+        if (!val('goals')) msg = t.need_goals;
+      }
+      showErr(step, msg);
+      if (msg) { track('form_error', { step: i + 1 }); }
+      return !msg;
+    }
+    function go(i) {
+      current = i;
+      steps.forEach(function (s, k) { s.classList.toggle('is-active', k === i); });
+      if (stepNum) stepNum.textContent = t.step.replace('{n}', i + 1);
+      if (bar) bar.style.width = ((i + 1) / steps.length * 100) + '%';
+      refresh();
+      var top = form.getBoundingClientRect().top + window.scrollY - 100;
+      if (window.scrollY > top) window.scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
+      var first = $('input, textarea, button', steps[i]);
+      if (first && finePointer) first.focus({ preventScroll: true });
+      track('form_step', { step: i + 1 });
+    }
+    function finish() {
+      steps.forEach(function (s) { s.classList.remove('is-active'); s.hidden = true; });
+      $('.intake-top', form).hidden = true;
+      done.hidden = false;
+      try { localStorage.setItem('mz_intake_sent', '1'); } catch (e) {}
+    }
+
+    form.addEventListener('change', function (e) {
+      if (e.target.name === 'type' && otherField) {
+        var other = $('[data-other]', form);
+        otherField.hidden = !(other && other.checked);
+        if (!otherField.hidden && finePointer) otherField.focus();
+      }
+      showErr(steps[current], '');
+      refresh();
+    });
+    form.addEventListener('input', refresh);
+    form.addEventListener('submit', function (e) { e.preventDefault(); });
+    $$('[data-next]', form).forEach(function (b) { b.addEventListener('click', function () { if (check(current)) go(current + 1); }); });
+    $$('[data-back]', form).forEach(function (b) { b.addEventListener('click', function () { go(current - 1); }); });
+    form.addEventListener('keydown', function (e) {   // Enter moves forward instead of submitting
+      if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); var n = $('[data-next]', steps[current]); if (n) n.click(); }
+    });
+    send.addEventListener('click', function (e) {
+      if (!check(0)) { e.preventDefault(); go(0); check(0); return; }
+      if (!check(1)) { e.preventDefault(); go(1); check(1); return; }
+      refresh();
+      track('form_submit', { business: bizType(), goals: val('goals') });
+      setTimeout(finish, 400);
+    });
+    $('[data-again]', form).addEventListener('click', function () {
+      done.hidden = true; $('.intake-top', form).hidden = false;
+      steps.forEach(function (s) { s.hidden = false; });
+      try { localStorage.removeItem('mz_intake_sent'); } catch (e) {}
+      go(0);
+    });
+
+    // A visitor who already sent the request goes straight to booking.
+    var sent = false;
+    try { sent = localStorage.getItem('mz_intake_sent') === '1'; } catch (e) {}
+    if (sent) finish(); else { refresh(); }
+  })();
+
+  // Count clicks that lead into the form (top of the funnel).
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-start]');
+    if (a) track('start_click', { link_location: a.getAttribute('data-start'), page_path: location.pathname });
+  });
+
   // ---- Footer year ----------------------------------------------------
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

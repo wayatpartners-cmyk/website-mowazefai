@@ -96,7 +96,7 @@ while ($listener.IsListening) {
           "font-src 'self' https://fonts.gstatic.com; " +
           "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com https://www.facebook.com; " +
           "connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://connect.facebook.net https://www.facebook.com; " +
-          "base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'"))
+          "base-uri 'self'; form-action 'self' https://www.facebook.com; frame-src 'self' https://www.facebook.com; frame-ancestors 'self'; object-src 'none'"))
       }
     }
     else {

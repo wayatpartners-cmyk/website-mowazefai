@@ -99,6 +99,8 @@ $(cat "src/partials/footer.$lang.html")"
   if [[ $lang == ar ]]; then sub page '{{SITE_NAME}}' "موظف AI"; else sub page '{{SITE_NAME}}' "Mowazef AI"; fi
   sub page '{{SITE}}' "$SITE"
   sub page '{{EMAIL}}' "$EMAIL"
+  # Every "book" button goes to the intake form first; only the form links to the calendar.
+  if [[ $lang == en ]]; then sub page '{{START}}' "/en/start"; else sub page '{{START}}' "/start"; fi
   sub page '{{BOOKING}}' "$BOOKING_URL"
   if [[ "$META_PIXEL_ID" =~ ^[0-9]{10,20}$ ]]; then
     PIXEL_HEAD="<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','$META_PIXEL_ID');fbq('track','PageView');</script><noscript><img height=\"1\" width=\"1\" style=\"display:none\" alt=\"\" src=\"https://www.facebook.com/tr?id=$META_PIXEL_ID&amp;ev=PageView&amp;noscript=1\"></noscript>"

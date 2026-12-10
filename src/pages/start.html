@@ -1,0 +1,127 @@
+<!--
+title: احجز مكالمة مجانية: صمّم البوت تبعك | موظف AI
+description: جاوب على 3 أسئلة سريعة عن شغلك وشو بدك البوت يعمل، وبعدين اختار موعد مكالمة مجانية مع موظف AI. أقل من دقيقتين.
+path: /start
+alt: /en/start
+-->
+<main id="main">
+<section class="start">
+  <div class="container start-grid">
+
+    <aside class="start-side">
+      <p class="eyebrow">مكالمة مجانية</p>
+      <h1 class="start-title">خلّينا نفهم شغلك، وبعدين نحكي.</h1>
+      <p class="lead">جاوب على 3 أسئلة سريعة عن شغلك وشو بدك البوت يعمل. هيك بتكون المكالمة عن شغلك إنت، مش كلام عام.</p>
+      <ol class="start-steps">
+        <li><b>1</b><div><strong>عبّي الطلب</strong><span>أقل من دقيقتين، وأغلبه كبسات.</span></div></li>
+        <li><b>2</b><div><strong>ابعته على واتساب</strong><span>بيوصلنا كامل، وبنجهّز حالنا قبل المكالمة.</span></div></li>
+        <li><b>3</b><div><strong>اختار موعد المكالمة</strong><span>مجانية وبدون أي التزام.</span></div></li>
+      </ol>
+      <p class="start-trust">{{i:shield}} إجاباتك ما بتنحفظ على الموقع، بتوصلنا بس لما تبعتها إنت على واتساب.</p>
+    </aside>
+
+    <form class="intake" data-intake novalidate aria-label="طلب بوت">
+      <div class="intake-top">
+        <span class="intake-stepnum" data-stepnum>الخطوة 1 من 3</span>
+        <div class="intake-bar" aria-hidden="true"><span data-progress></span></div>
+      </div>
+
+      <!-- Step 1 -->
+      <fieldset class="intake-step is-active" data-step="1">
+        <legend>عن شغلك</legend>
+        <p class="q">شو نوع شغلك؟ <em>*</em></p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="type" value="عيادة أسنان"><span>{{i:tooth}} عيادة أسنان</span></label>
+          <label class="opt"><input type="radio" name="type" value="تجميل وليزر"><span>{{i:sparkles}} تجميل وليزر</span></label>
+          <label class="opt"><input type="radio" name="type" value="عيادة طبية"><span>{{i:pulse}} عيادة طبية</span></label>
+          <label class="opt"><input type="radio" name="type" value="متجر أونلاين"><span>{{i:store}} متجر أونلاين</span></label>
+          <label class="opt"><input type="radio" name="type" value="مطعم أو كافيه"><span>{{i:chat}} مطعم أو كافيه</span></label>
+          <label class="opt"><input type="radio" name="type" value="شركة خدمات"><span>{{i:users}} شركة خدمات</span></label>
+          <label class="opt"><input type="radio" name="type" value="غير ذلك" data-other><span>{{i:layers}} غير ذلك</span></label>
+        </div>
+        <input class="field field-other" type="text" name="type_other" placeholder="اكتب نوع شغلك" data-other-field hidden>
+        <div class="row2">
+          <label class="fl"><span>اسمك <em>*</em></span><input class="field" type="text" name="name" autocomplete="name" placeholder="مثلاً: د. سارة"></label>
+          <label class="fl"><span>اسم الشغل</span><input class="field" type="text" name="biz" autocomplete="organization" placeholder="مثلاً: عيادة الابتسامة"></label>
+        </div>
+        <p class="intake-err" data-err role="alert" hidden></p>
+        <div class="intake-nav"><button type="button" class="btn btn-primary" data-next>التالي</button></div>
+      </fieldset>
+
+      <!-- Step 2 -->
+      <fieldset class="intake-step" data-step="2">
+        <legend>شو بدك البوت يعمل</legend>
+        <p class="q">شو بدك البوت يعمل؟ <em>*</em> <small>اختار كل اللي بيلزمك</small></p>
+        <div class="opts opts--check">
+          <label class="opt"><input type="checkbox" name="goals" value="يجاوب عن الأسعار والخدمات"><span>يجاوب عن الأسعار والخدمات</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="يحجز مواعيد"><span>يحجز مواعيد</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="ياخد طلبات"><span>ياخد طلبات</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="يسجّل العملاء المهتمين"><span>يسجّل العملاء المهتمين</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="يذكّر ويتابع العملاء"><span>يذكّر ويتابع العملاء</span></label>
+          <label class="opt"><input type="checkbox" name="goals" value="يحوّل لموظف لما يلزم"><span>يحوّل لموظف لما يلزم</span></label>
+        </div>
+        <p class="q">وين بدك يرد؟</p>
+        <div class="opts opts--check">
+          <label class="opt"><input type="checkbox" name="channels" value="واتساب"><span>{{i:whatsapp}} واتساب</span></label>
+          <label class="opt"><input type="checkbox" name="channels" value="إنستغرام"><span>{{i:instagram}} إنستغرام</span></label>
+          <label class="opt"><input type="checkbox" name="channels" value="ماسنجر"><span>{{i:messenger}} ماسنجر</span></label>
+          <label class="opt"><input type="checkbox" name="channels" value="الموقع"><span>{{i:browser}} الموقع</span></label>
+          <label class="opt"><input type="checkbox" name="channels" value="مكالمات هاتفية"><span>{{i:phone}} مكالمات</span></label>
+        </div>
+        <p class="q">كم رسالة تقريباً بتوصلك باليوم؟</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="volume" value="أقل من 20"><span>أقل من 20</span></label>
+          <label class="opt"><input type="radio" name="volume" value="20 لـ 50"><span>20 لـ 50</span></label>
+          <label class="opt"><input type="radio" name="volume" value="50 لـ 100"><span>50 لـ 100</span></label>
+          <label class="opt"><input type="radio" name="volume" value="أكثر من 100"><span>أكثر من 100</span></label>
+        </div>
+        <p class="intake-err" data-err role="alert" hidden></p>
+        <div class="intake-nav"><button type="button" class="btn btn-ghost" data-back>رجوع</button><button type="button" class="btn btn-primary" data-next>التالي</button></div>
+      </fieldset>
+
+      <!-- Step 3 -->
+      <fieldset class="intake-step" data-step="3">
+        <legend>آخر خطوة</legend>
+        <p class="q">كيف بتنظّم عملاءك ومواعيدك هلأ؟</p>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="current" value="دفتر أو ورق"><span>دفتر أو ورق</span></label>
+          <label class="opt"><input type="radio" name="current" value="Excel أو Google Sheets"><span>Excel أو Sheets</span></label>
+          <label class="opt"><input type="radio" name="current" value="نظام حجز أو CRM"><span>نظام حجز أو CRM</span></label>
+          <label class="opt"><input type="radio" name="current" value="ولا إشي"><span>ولا إشي</span></label>
+        </div>
+        <label class="fl fl-full"><span>بدك تضيف إشي؟ <small>(اختياري)</small></span><textarea class="field" name="notes" rows="3" placeholder="مثلاً: أكثر سؤال بيوصلنا هو عن الأسعار والعروض"></textarea></label>
+        <div class="intake-summary" data-summary aria-live="polite"></div>
+        <p class="intake-err" data-err role="alert" hidden></p>
+        <div class="intake-nav intake-nav--send">
+          <button type="button" class="btn btn-ghost" data-back>رجوع</button>
+          <a class="btn btn-primary" href="wa:مرحبا، بدي أطلب بوت لشغلي وأحجز مكالمة مجانية" data-send data-wa="start-form" target="_blank" rel="noopener">{{i:whatsapp}} ابعت الطلب على واتساب</a>
+        </div>
+        <p class="intake-hint">بيفتحلك واتساب والرسالة جاهزة، بس اكبس «إرسال». بعدها بتختار موعد المكالمة.</p>
+      </fieldset>
+
+      <!-- Done -->
+      <div class="intake-done" data-done hidden>
+        <span class="done-ico">{{i:check}}</span>
+        <h2>ممتاز، خطوة أخيرة!</h2>
+        <p>تأكد إنك كبست «إرسال» بواتساب. هلأ اختار الوقت اللي بيناسبك للمكالمة المجانية.</p>
+        <a class="btn btn-primary btn-block" href="{{BOOKING}}" data-book="start-form" target="_blank" rel="noopener">{{i:calendar}} اختار موعد المكالمة</a>
+        <button type="button" class="intake-again" data-again>بدي أعدّل إجاباتي</button>
+      </div>
+    </form>
+
+  </div>
+</section>
+</main>
+
+<script type="application/json" id="intake-i18n">
+{
+  "step": "الخطوة {n} من 3",
+  "need_type": "اختار نوع شغلك.",
+  "need_name": "اكتب اسمك عشان نعرف مين بنحكي.",
+  "need_goals": "اختار إشي واحد على الأقل بدك البوت يعمله.",
+  "title": "طلب بوت جديد من موقع موظف AI",
+  "labels": { "name": "الاسم", "biz": "الشغل", "type": "النوع", "goals": "المطلوب من البوت", "channels": "القنوات", "volume": "الرسائل باليوم", "current": "التنظيم الحالي", "notes": "ملاحظات" },
+  "summary": "هيك رح توصلنا رسالتك:",
+  "ending": "بدي أحجز مكالمة مجانية."
+}
+</script>
