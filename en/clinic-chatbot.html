@@ -731,8 +731,11 @@ html[dir="rtl"] .pc-price small { order: -1; }
 html.offer-ended .o-on, html.offer-ended .offer, html.offer-ended [data-offer-bar] { display: none !important; }
 html.offer-ended .o-off { display: inline; }
 .opts--plan .opt span { min-height: 42px; }
-@media (max-width: 639px) { .topbar { font-size: .78rem; } .offer { border-radius: 16px; } .countdown span { min-width: 48px; } }</style>
-<script src="/assets/js/site.js?v=202612102249" defer></script>
+@media (max-width: 639px) { .topbar { font-size: .78rem; } .offer { border-radius: 16px; } .countdown span { min-width: 48px; } }
+.nav-login { display: none; font-size: .92rem; font-weight: 500; color: var(--muted); padding: 8px 10px; transition: color .2s; }
+.nav-login:hover { color: var(--accent); }
+@media (min-width: 1024px) { .nav-login { display: inline-block; } }</style>
+<script src="/assets/js/site.js?v=202612110403" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="290 291 499 499"><path pathLength="1" d="M297 782V540A242 242 0 1 1 539 782Z"/><path pathLength="1" d="M539 387C539 467 612 540 692 540C612 540 539 613 539 693C539 613 466 540 386 540C466 540 539 467 539 387Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
@@ -749,6 +752,7 @@ html.offer-ended .o-off { display: inline; }
       <a href="/en#faq" data-nav="faq">FAQ</a>
     </nav>
     <div class="nav-actions">
+      <a class="nav-login" href="https://chat.mowazefai.com/app/login" data-login="header">Log in</a>
       <a class="icon-btn lang-btn" href="/clinic-chatbot" hreflang="ar" lang="ar" aria-label="النسخة العربية">ع</a>
       <a class="btn btn-primary btn-sm nav-cta" href="/en/pricing" data-start="header">Get started</a>
       <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
@@ -764,6 +768,7 @@ html.offer-ended .o-off { display: inline; }
   <a href="/en#stack">Integrations</a>
   <a href="/en/pricing">Packages</a>
   <a href="/en#faq">FAQ</a>
+  <a href="https://chat.mowazefai.com/app/login" data-login="mobile-menu">Log in to your dashboard</a>
   <a class="btn btn-primary btn-block" href="/en/start" data-start="mobile-menu"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> Book a discovery call</a>
 </nav>
 <main id="main">
@@ -916,6 +921,7 @@ html.offer-ended .o-off { display: inline; }
           <li><a href="/en#process">How we work</a></li>
           <li><a href="/en#faq">FAQ</a></li>
           <li><a href="/en/privacy">Privacy policy</a></li>
+          <li><a href="/en/terms">Terms &amp; refunds</a></li>
         </ul>
       </div>
       <div class="footer-col">
@@ -941,6 +947,7 @@ html.offer-ended .o-off { display: inline; }
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Mowazef AI. All rights reserved.</span>
       <span><a href="/en/whatsapp-chatbot-jordan">WhatsApp chatbot for businesses in Jordan</a> Â· <a href="/en/clinic-chatbot">Clinic chatbot for appointment booking</a> Â· <a href="/en/ai-voice-agent">AI voice agent to answer calls</a></span>
+      <a href="/en/terms">Terms &amp; refunds</a>
       <a href="/en/privacy">Privacy policy</a>
     </div>
   </div>

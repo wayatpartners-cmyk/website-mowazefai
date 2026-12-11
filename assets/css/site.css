@@ -717,3 +717,7 @@ html.offer-ended .o-on, html.offer-ended .offer, html.offer-ended [data-offer-ba
 html.offer-ended .o-off { display: inline; }
 .opts--plan .opt span { min-height: 42px; }
 @media (max-width: 639px) { .topbar { font-size: .78rem; } .offer { border-radius: 16px; } .countdown span { min-width: 48px; } }
+/* dashboard login link in header */
+.nav-login { display: none; font-size: .92rem; font-weight: 500; color: var(--muted); padding: 8px 10px; transition: color .2s; }
+.nav-login:hover { color: var(--accent); }
+@media (min-width: 1024px) { .nav-login { display: inline-block; } }
