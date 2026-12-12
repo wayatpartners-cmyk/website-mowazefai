@@ -25,11 +25,11 @@ PHONE_TEL="+96265236672"
 EMAIL="info@mowazefai.com"
 BOOKING_URL="https://calendar.app.google/QCg3ed2EMQw46RcA7"   # Google Calendar booking page (discovery call)
 # Whop checkout links per plan (paste each plan's checkout URL). Empty = button opens the intake form with that plan.
-CHECKOUT_LAUNCH="https://whop.com/aya-academy/mowazef-ai-launch/?d=LAUNCH30"
-CHECKOUT_CORE="https://whop.com/aya-academy/mowazef-ai-core/?d=LAUNCH30"
-CHECKOUT_PRO="https://whop.com/aya-academy/mowazef-ai-pro/?d=LAUNCH30"
-CHECKOUT_GROWTH="https://whop.com/aya-academy/mowazef-ai-growth/?d=LAUNCH30"
-CHECKOUT_SCALE="https://whop.com/aya-academy/mowazef-ai-scale/?d=LAUNCH30"
+CHECKOUT_LAUNCH="https://whop.com/aya-academy/mowazef-ai-launch/"
+CHECKOUT_CORE="https://whop.com/aya-academy/mowazef-ai-core/"
+CHECKOUT_PRO="https://whop.com/aya-academy/mowazef-ai-pro/"
+CHECKOUT_GROWTH="https://whop.com/aya-academy/mowazef-ai-growth/"
+CHECKOUT_SCALE="https://whop.com/aya-academy/mowazef-ai-scale/"
 META_PIXEL_ID="1147993700942138"   # Meta Pixel ID (digits only). Empty = Pixel not loaded at all.
 META_DOMAIN_VERIFY=""   # Meta Business Manager > Brand safety > Domains > "Meta-tag" code (only the content value). Empty = no tag.
 GA_ID=""           # Google Analytics 4 Measurement ID (G-XXXXXXX). Empty = GA not loaded.
