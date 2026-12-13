@@ -115,7 +115,7 @@
     if (!dataEl || !body || !chips || !typesBox) return;
     var data;
     try { data = JSON.parse(dataEl.textContent); } catch (e) { return; }
-    var nameEl = $('[data-demo-name]'), busy = false, run = 0;
+    var nameEl = $('[data-demo-name]'), busy = false, run = 0, auto = !reduce;
 
     function add(cls, text) {
       var d = document.createElement('div');
@@ -136,11 +136,11 @@
       t.qa.forEach(function (qa) {
         var c = document.createElement('button');
         c.type = 'button'; c.className = 'demo-chip'; c.textContent = qa.q;
-        c.addEventListener('click', function () { ask(qa, c); });
+        c.addEventListener('click', function (e) { if (e.isTrusted) auto = false; ask(qa, c, e.isTrusted); });
         chips.appendChild(c);
       });
     }
-    function ask(qa, chip) {
+    function ask(qa, chip, byUser) {
       if (busy) return;
       busy = true; chip.disabled = true;
       var mine = run;
@@ -154,26 +154,46 @@
         add('dmsg-bot', qa.a);
         if (qa.log) add('dmsg-log', '✓ ' + qa.log);
         busy = false;
-        track('demo_question', { business: $('.demo-type[aria-selected="true"]', typesBox).textContent });
+        if (byUser) track('demo_question', { business: $('.demo-type[aria-selected="true"]', typesBox).textContent });
       }, reduce ? 200 : 1100);
     }
     data.types.forEach(function (t, i) {
       var b = document.createElement('button');
       b.type = 'button'; b.className = 'demo-type'; b.setAttribute('role', 'tab'); b.textContent = t.label;
-      b.addEventListener('click', function () { select(i); });
+      b.addEventListener('click', function (e) { if (e.isTrusted) auto = false; select(i); });
       typesBox.appendChild(b);
     });
     select(0);
-    // Play the first question once on first view, so the box never looks empty.
+    // Plays like a short video once on screen: every question of a business type, then the next type.
+    // Stops for good as soon as the visitor clicks a type or a question.
+    function playType(i) {
+      if (!auto) return;
+      select(i);
+      var my = run, cs = $$('.demo-chip', chips), k = 0;
+      (function next() {
+        if (!auto || my !== run) return;
+        if (k >= cs.length) {
+          setTimeout(function () { if (auto && my === run) playType((i + 1) % data.types.length); }, 2600);
+          return;
+        }
+        var c = cs[k++];
+        setTimeout(function () {
+          if (!auto || my !== run) return;
+          c.click();
+          setTimeout(next, 1500);
+        }, 900);
+      })();
+    }
     if ('IntersectionObserver' in window) {
       var dio = new IntersectionObserver(function (en) {
         if (!en[0].isIntersecting) return;
         dio.disconnect();
-        setTimeout(function () {
+        if (auto) setTimeout(function () { playType(0); }, 500);
+        else setTimeout(function () {
           var first = $('.demo-chip', chips);
           if (first && !first.disabled && body.querySelectorAll('.dmsg').length === 1) first.click();
         }, 700);
-      }, { threshold: 0.5 });
+      }, { threshold: 0.4 });
       dio.observe(body);
     }
   })();
