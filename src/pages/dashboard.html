@@ -95,12 +95,36 @@ robots: noindex, nofollow
         <h3>البوت تبعك</h3>
         <span class="dash-badge" data-bot-status>مسودة</span>
       </div>
-      <ol class="dash-steps">
-        <li>عبّي معلومات شغلك تحت واحفظها.</li>
-        <li>جرّب البوت: احكي معه كأنك زبون، أو خلّي زبون افتراضي يحكي معه.</li>
-        <li data-paid-only>إذا عجبك، اكبس «موافق، شغّل البوت» وبنربطه بصفحاتك.</li>
-        <li data-trial hidden>إذا عجبك، اشترك وبنربطه بصفحاتك.</li>
-      </ol>
+      <p><b>شو نوع شغلك؟</b> اختار، وبنعبّيلك مثال جاهز وبتشوف فوراً كيف البوت بيرد على زبون.</p>
+      <div class="biz-types" data-biz-types role="group" aria-label="نوع الشغل"></div>
+      <p class="dash-note">بعدها غيّر المعلومات لمعلومات شغلك الحقيقية، وجرّب كمان مرة.</p>
+    </div>
+
+    <div class="dash-card dash-sim" data-sim>
+      <div class="dash-usage-top">
+        <h3>جرّب البوت</h3>
+        <button class="btn btn-ghost" type="button" data-sim-reset>محادثة جديدة</button>
+      </div>
+      <p class="dash-note">هاي محاكاة بنفس البوت اللي رح يرد على زباينك، وما بتنخصم من باقتك.</p>
+      <div class="sim-chat" data-sim-chat aria-live="polite"></div>
+      <form class="sim-input" data-sim-form>
+        <input class="field" name="text" placeholder="اكتب كأنك زبون… مثلاً: قديش السعر؟" autocomplete="off" maxlength="1500">
+        <button class="btn btn-primary" type="submit">ابعت</button>
+      </form>
+      <div class="dash-actions">
+        <button class="btn btn-ghost" type="button" data-sim-auto>خلّي زبون افتراضي يحكي معه</button>
+        <button class="btn btn-primary" type="button" data-bot-approve>موافق، شغّل البوت</button>
+        <a class="btn btn-primary" href="/pricing" data-trial hidden>اشترك وشغّل البوت</a>
+      </div>
+      <p class="dash-note" data-sim-msg role="status"></p>
+      <div class="dash-pay" data-trial hidden>
+        <p><b>عجبك؟</b> اشترك، وبيشتغل نفس البوت على واتساب تبعك خلال دقايق: بتمسح رمز QR من هون وخلص.</p>
+        <div class="dash-actions">
+          <a class="btn btn-primary" href="/checkout?plan=launch">انطلاقة $49 بالشهر</a>
+          <a class="btn btn-ghost" href="/checkout?plan=core">أساس $99 بالشهر</a>
+          <a class="btn btn-ghost" href="/pricing">كل الباقات</a>
+        </div>
+      </div>
     </div>
 
     <form class="dash-card dash-form" data-bot-form>
@@ -133,32 +157,26 @@ robots: noindex, nofollow
       </div>
     </form>
 
-    <div class="dash-card dash-sim" data-sim>
+    <div class="dash-card" data-paid-only id="whatsapp">
       <div class="dash-usage-top">
-        <h3>جرّب البوت</h3>
-        <button class="btn btn-ghost" type="button" data-sim-reset>محادثة جديدة</button>
+        <h3>اربط واتساب</h3>
+        <span class="dash-badge" data-wa-status>مش مربوط</span>
       </div>
-      <p class="dash-note">هاي محاكاة بنفس البوت اللي رح يرد على زباينك، وما بتنخصم من باقتك.</p>
-      <div class="sim-chat" data-sim-chat aria-live="polite"></div>
-      <form class="sim-input" data-sim-form>
-        <input class="field" name="text" placeholder="اكتب كأنك زبون… مثلاً: قديش السعر؟" autocomplete="off" maxlength="1500">
-        <button class="btn btn-primary" type="submit">ابعت</button>
-      </form>
+      <p>افتح واتساب بزنس على تلفون الشغل، بعدين «الأجهزة المرتبطة»، بعدين «ربط جهاز»، وامسح الرمز. رقمك بضل معك وبتقدر ترد منه عادي.</p>
+      <div class="wa-qr" data-wa-qr hidden><img alt="رمز QR لربط واتساب" data-wa-img></div>
       <div class="dash-actions">
-        <button class="btn btn-ghost" type="button" data-sim-auto>خلّي زبون افتراضي يحكي معه</button>
-        <button class="btn btn-primary" type="button" data-bot-approve>موافق، شغّل البوت</button>
-        <a class="btn btn-primary" href="/pricing" data-trial hidden>اشترك وشغّل البوت</a>
+        <button class="btn btn-primary" type="button" data-wa-connect>اعرض رمز الربط</button>
       </div>
-      <p class="dash-note" data-sim-msg role="status"></p>
+      <p class="dash-note" data-wa-msg role="status"></p>
     </div>
 
     <div class="dash-card" data-paid-only id="connect">
       <h3>كيف نربط البوت بصفحاتك</h3>
       <ol class="dash-steps dash-connect">
-        <li><b>فيسبوك وإنستغرام:</b> من Meta Business Suite افتح الإعدادات، بعدين «الأشخاص»، وضيف <span dir="ltr">aya986411@gmail.com</span> بصلاحية كاملة على صفحة فيسبوك وحساب إنستغرام. حساب إنستغرام لازم يكون احترافي (Business) ومربوط بالصفحة.</li>
-        <li><b>واتساب:</b> بنبعتلك رمز QR على واتساب. افتح واتساب بزنس على التلفون، بعدين «الأجهزة المرتبطة»، بعدين «ربط جهاز»، وامسح الرمز. رقمك بضل معك وبتقدر ترد منه عادي.</li>
+        <li><b>صفحات فيسبوك وإنستغرام:</b> من Meta Business Suite افتح الإعدادات، بعدين «الأشخاص»، وضيف <span dir="ltr">aya986411@gmail.com</span> بصلاحية كاملة على صفحة فيسبوك وحساب إنستغرام. حساب إنستغرام لازم يكون احترافي (Business) ومربوط بالصفحة.</li>
+        <li><b>واتساب:</b> امسح رمز الربط من فوق، وبيشتغل البوت على رقمك أول ما توافق عليه.</li>
         <li><b>جرّب ووافق:</b> جرّب البوت فوق، واكبس «موافق، شغّل البوت».</li>
-        <li><b>بنشغّله ونبعتلك:</b> بنربطه خلال 24 ساعة. بعدها بتشوف كل المحادثات وبترد بنفسك وقت ما بدك من تطبيق Chatwoot.</li>
+        <li><b>فيسبوك وإنستغرام:</b> بنربطهم خلال 24 ساعة من إضافتك إلنا. بتشوف كل المحادثات وبترد بنفسك وقت ما بدك من تطبيق Chatwoot.</li>
       </ol>
     </div>
 
@@ -197,6 +215,14 @@ robots: noindex, nofollow
 .dash-badge { border-radius: 99px; padding: 4px 12px; font-size: .85rem; font-weight: 600; background: rgba(0,0,0,.06); }
 .dash-badge.is-approved { background: #e7f6ec; color: #1d7a3e; }
 .dash-badge.is-live { background: #e6f0ff; color: #1f5fbf; }
+.biz-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.biz-types button { border: 1px solid rgba(0,0,0,.12); background: #fff; border-radius: 99px; padding: 8px 14px; font: inherit; cursor: pointer; }
+.biz-types button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dash-pay { margin-top: 14px; padding: 14px; border-radius: 14px; background: #fff5f5; border: 1px solid rgba(225,29,46,.25); }
+.dash-pay p { margin: 0 0 10px; }
+.wa-qr { display: flex; justify-content: center; margin: 14px 0; }
+.wa-qr img { width: 260px; height: 260px; border-radius: 12px; border: 1px solid rgba(0,0,0,.1); background: #fff; }
+.dash-badge.is-wa { background: #e7f6ec; color: #1d7a3e; }
 .dash-perks { margin: 12px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: rgba(0,0,0,.75); }
 .dash-trial { border-color: rgba(232,163,23,.5); background: #fffaf0; }
 .dash-connect { gap: 10px; }
