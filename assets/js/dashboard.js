@@ -85,7 +85,7 @@
     });
     show('app');
     setupBot(u);
-    if (!trial) loadLeads(u.client_id);
+    if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); }
     if (!trial) setupWa();
   }
 
@@ -129,7 +129,7 @@
       location: 'أونلاين. في استلام من خلدا بموعد مسبق.',
       booking: 'الزبونة بتبعت اسم القطعة والمقاس واللون والعنوان. الدفع كاش عند الاستلام أو CliQ. التوصيل خلال يوم أو يومين.',
       faq: 'س: المقاسات؟ ج: من S لـ XXL.\nس: في استبدال؟ ج: آه خلال 3 أيام إذا القطعة بحالتها.\nس: في خصم على أكثر من قطعة؟ ج: قطعتين وأكثر التوصيل مجاني.',
-      rules: 'لا تعطي خصومات غير المكتوبة. إذا سألت عن قطعة مش موجودة، اقترح أقرب إشي إلها.', handoff_contact: 'خدمة العملاء' } },
+      rules: 'لا تعطي خصومات غير المكتوبة. إذا سألت عن قطعة مش موجودة، اقترح أقرب إشي إلها.', handoff_contact: 'خدمة العملاء', booking_enabled: false } },
     { key: 'clinic', label: 'عيادة', v: { business_name: 'عيادة الابتسامة لطب الأسنان', business_type: 'عيادة أسنان', city: 'عمّان',
       about: 'عيادة أسنان بخلدا فيها طبيبين وأجهزة حديثة، ومتخصصين بتجميل الأسنان.',
       services: 'تنظيف وتلميع\nحشوات تجميلية\nعلاج عصب\nتبييض\nتقويم شفاف\nزراعة',
@@ -138,7 +138,8 @@
       location: 'خلدا، شارع وصفي التل، مجمع النخيل، الطابق الثاني. في مواقف.',
       booking: 'الحجز بإرسال الاسم ورقم التلفون والوقت المناسب، والعيادة بتأكد الموعد.',
       faq: 'س: بتقبلوا تأمين؟ ج: آه، نات هيلث وميدنت.\nس: التبييض بيوجع؟ ج: لا، ممكن حساسية خفيفة يوم أو يومين.',
-      rules: 'لا تعطي تشخيص طبي. أي ألم شديد أو ورم: انصح بالحضور فوراً وحوّل للعيادة.', handoff_contact: 'سكرتيرة العيادة' } },
+      rules: 'لا تعطي تشخيص طبي. أي ألم شديد أو ورم: انصح بالحضور فوراً وحوّل للعيادة.', handoff_contact: 'سكرتيرة العيادة',
+      booking_enabled: true, slot_minutes: 30, slot_capacity: 1, work_hours: { '6': ['10:00', '20:00'], '0': ['10:00', '20:00'], '1': ['10:00', '20:00'], '2': ['10:00', '20:00'], '3': ['10:00', '20:00'], '4': ['10:00', '20:00'] } } },
     { key: 'restaurant', label: 'مطعم أو كافيه', v: { business_name: 'بيت الزعتر', business_type: 'مطعم فطور ومناقيش', city: 'إربد',
       about: 'مطعم فطور أردني ومناقيش على الصاج، وعنا قعدة عائلية.',
       services: 'مناقيش زعتر وجبنة ولحمة\nفطور عائلي\nفول وحمص وفلافل\nعصائر طبيعية\nتوصيل وطلبات خارجية',
@@ -147,7 +148,7 @@
       location: 'إربد، شارع الجامعة، جنب دوار القبة.',
       booking: 'الطلب بإرسال الأصناف والعنوان. حجز طاولة للعائلات قبلها بيوم.',
       faq: 'س: في خيارات نباتية؟ ج: آه، كل المناقيش والفول والحمص.\nس: بتعملوا طلبات للمناسبات؟ ج: آه، قبلها بيومين.',
-      rules: '', handoff_contact: 'مدير المطعم' } },
+      rules: '', handoff_contact: 'مدير المطعم', booking_enabled: false } },
     { key: 'salon', label: 'صالون تجميل', v: { business_name: 'صالون لمسة جمال', business_type: 'صالون تجميل نسائي', city: 'عمّان',
       about: 'صالون نسائي بعبدون، متخصص بالشعر والمكياج والأظافر.',
       services: 'قص وصبغة\nبروتين وكيراتين\nمكياج سهرة وعرايس\nأظافر وجل\nتنظيف بشرة',
@@ -156,7 +157,8 @@
       location: 'عبدون، شارع القاهرة، بناية 12.',
       booking: 'الحجز بموعد: الاسم والخدمة والوقت. بنأكد الموعد على واتساب.',
       faq: 'س: في عروض عرايس؟ ج: آه، باكج كامل بنحكي عنه بالتفصيل.\nس: بتستخدموا منتجات خالية من الفورمالين؟ ج: آه.',
-      rules: '', handoff_contact: 'إدارة الصالون' } },
+      rules: '', handoff_contact: 'إدارة الصالون',
+      booking_enabled: true, slot_minutes: 60, slot_capacity: 2, work_hours: { '6': ['10:00', '21:00'], '0': ['10:00', '21:00'], '1': ['10:00', '21:00'], '2': ['10:00', '21:00'], '3': ['10:00', '21:00'], '4': ['10:00', '21:00'] } } },
     { key: 'realestate', label: 'عقارات', v: { business_name: 'دار للعقارات', business_type: 'مكتب عقاري', city: 'عمّان',
       about: 'مكتب عقاري ببيع وإيجار شقق وأراضي بغرب عمّان.',
       services: 'شقق للبيع\nشقق للإيجار\nأراضي سكنية\nتقييم عقار',
@@ -165,7 +167,7 @@
       location: 'الصويفية، شارع باريس.',
       booking: 'الزبون بيحكي المنطقة والميزانية وعدد الغرف، وبنرتب زيارة للعقار.',
       faq: 'س: في تمويل؟ ج: بنساعد بالتواصل مع البنوك.\nس: الشقق مفروشة؟ ج: في مفروش وفاضي.',
-      rules: 'لا تأكد توفر عقار معيّن، قول إنه الموظف رح يتأكد ويرجعله.', handoff_contact: 'المستشار العقاري' } },
+      rules: 'لا تأكد توفر عقار معيّن، قول إنه الموظف رح يتأكد ويرجعله.', handoff_contact: 'المستشار العقاري', booking_enabled: false } },
     { key: 'travel', label: 'سياحة وسفر', v: { business_name: 'رحلات الأفق', business_type: 'مكتب سياحة وسفر', city: 'عمّان',
       about: 'مكتب سياحة بينظّم رحلات داخلية وخارجية وعمرة.',
       services: 'رحلات العقبة والبتراء ووادي رم\nرحلات تركيا وجورجيا\nعمرة\nحجوزات فنادق وطيران',
@@ -174,7 +176,7 @@
       location: 'عمّان، الشميساني، شارع عبدالحميد شومان.',
       booking: 'الحجز بعربون 30% وباقي المبلغ قبل الرحلة بأسبوع. الدفع CliQ أو بالمكتب.',
       faq: 'س: الأسعار شاملة؟ ج: شاملة الإقامة والمواصلات والفطور.\nس: في خصم للأطفال؟ ج: تحت 6 سنين 50%.',
-      rules: '', handoff_contact: 'موظف الحجوزات' } },
+      rules: '', handoff_contact: 'موظف الحجوزات', booking_enabled: false } },
     { key: 'training', label: 'مركز تدريب', v: { business_name: 'أكاديمية المهارات', business_type: 'مركز تدريب ودورات', city: 'الزرقاء',
       about: 'مركز دورات باللغات والبرمجة والتصميم، حضوري وأونلاين.',
       services: 'إنجليزي محادثة\nبرمجة للمبتدئين\nتصميم جرافيك\nتسويق رقمي\nدورات للأطفال',
@@ -183,15 +185,59 @@
       location: 'الزرقاء الجديدة، شارع 36.',
       booking: 'التسجيل بالاسم والدورة والرقم، وبيوصله موعد أول محاضرة.',
       faq: 'س: في شهادة؟ ج: آه شهادة معتمدة من المركز.\nس: بقدر أدفع على دفعات؟ ج: آه للدورات فوق 100 دينار.',
-      rules: '', handoff_contact: 'إدارة المركز' } }
+      rules: '', handoff_contact: 'إدارة المركز', booking_enabled: false } }
   ];
+
+
+  // ---- Booking settings (work hours per weekday) ----
+  var DAYS = [['6', 'السبت'], ['0', 'الأحد'], ['1', 'الإثنين'], ['2', 'الثلاثاء'], ['3', 'الأربعاء'], ['4', 'الخميس'], ['5', 'الجمعة']];
+  function buildWh() {
+    var box = $('[data-wh]'); if (!box || box.childNodes.length) return;
+    DAYS.forEach(function (d) {
+      var row = document.createElement('div'); row.className = 'wh-row';
+      row.innerHTML = '<label><input type="checkbox" data-wh-on="' + d[0] + '"> ' + d[1] + '</label>' +
+        '<input class="field" type="time" data-wh-from="' + d[0] + '" value="10:00" aria-label="من">' +
+        '<input class="field" type="time" data-wh-to="' + d[0] + '" value="18:00" aria-label="لحد">';
+      box.appendChild(row);
+    });
+  }
+  function setBooking(form, v) {
+    buildWh();
+    form.elements.booking_enabled.checked = !!v.booking_enabled;
+    if (v.slot_minutes) form.elements.slot_minutes.value = String(v.slot_minutes);
+    if (v.slot_capacity) form.elements.slot_capacity.value = String(v.slot_capacity);
+    var wh = v.work_hours || null;
+    if (wh) DAYS.forEach(function (d) {
+      var on = wh[d[0]] && wh[d[0]].length === 2;
+      $('[data-wh-on="' + d[0] + '"]').checked = !!on;
+      if (on) { $('[data-wh-from="' + d[0] + '"]').value = wh[d[0]][0]; $('[data-wh-to="' + d[0] + '"]').value = wh[d[0]][1]; }
+    });
+    $('[data-book-fields]').hidden = !form.elements.booking_enabled.checked;
+  }
+  function readBooking(form) {
+    buildWh();
+    var wh = {};
+    DAYS.forEach(function (d) {
+      if ($('[data-wh-on="' + d[0] + '"]').checked) {
+        var a = $('[data-wh-from="' + d[0] + '"]').value, b = $('[data-wh-to="' + d[0] + '"]').value;
+        if (a && b && a < b) wh[d[0]] = [a, b];
+      }
+    });
+    return { booking_enabled: !!form.elements.booking_enabled.checked, work_hours: wh,
+      slot_minutes: Number(form.elements.slot_minutes.value) || 30,
+      slot_capacity: Math.min(20, Math.max(1, Number(form.elements.slot_capacity.value) || 1)) };
+  }
+  var DEFAULT_WH = { '6': ['10:00', '18:00'], '0': ['10:00', '18:00'], '1': ['10:00', '18:00'], '2': ['10:00', '18:00'], '3': ['10:00', '18:00'], '4': ['10:00', '18:00'] };
 
   function fillForm(form, v) {
     BOT_FIELDS.forEach(function (k) { if (form.elements[k] && v[k] != null) form.elements[k].value = v[k]; });
+    if (v.booking_enabled != null) setBooking(form, v);
   }
   function saveForm(form) {
     var row = { client_id: botClientId };
     BOT_FIELDS.forEach(function (k) { if (form.elements[k]) row[k] = form.elements[k].value.trim(); });
+    var bk = readBooking(form);
+    Object.keys(bk).forEach(function (k) { row[k] = bk[k]; });
     return sb.from('bot_configs').upsert(row, { onConflict: 'client_id' });
   }
 
@@ -210,7 +256,6 @@
         $('[data-bot-saved]').textContent = 'عبّينالك مثال. غيّر المعلومات لمعلومات شغلك واحفظ.';
         saveForm(form).then(function (r) {
           if (r.error) { simMsg('ما زبط نحفظ المثال: ' + r.error.message); return; }
-          setBotStatus('draft');
           newSession();
           var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
           autoChat(0, isTrial ? 3 : 4, 0);
@@ -222,7 +267,13 @@
       var c = (r && r.data) || {};
       if (!c.business_name) c.business_name = u.name;
       BOT_FIELDS.forEach(function (k) { if (form.elements[k] && c[k] != null) form.elements[k].value = c[k]; });
+      setBooking(form, c);
       setBotStatus(c.status || 'draft');
+    });
+    form.elements.booking_enabled.addEventListener('change', function () {
+      buildWh();
+      if (form.elements.booking_enabled.checked && !$$('[data-wh-on]:checked').length) setBooking(form, { booking_enabled: true, work_hours: DEFAULT_WH });
+      $('[data-book-fields]').hidden = !form.elements.booking_enabled.checked;
     });
     if (isTrial) sb.rpc('use_sim', { p_count: false }).then(function (r) { if (r.data) setLeft(r.data.remaining); });
 
@@ -231,8 +282,8 @@
       var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
       saveForm(form).then(function (r) {
         btn.disabled = false;
-        $('[data-bot-saved]').textContent = r.error ? 'ما انحفظت: ' + r.error.message : 'انحفظت. جرّب البوت تحت عشان تشوف الرد الجديد.';
-        if (!r.error) { setBotStatus('draft'); newSession(); }
+        $('[data-bot-saved]').textContent = r.error ? 'ما انحفظت: ' + r.error.message : 'انحفظت. جرّب البوت فوق عشان تشوف الرد الجديد.';
+        if (!r.error) newSession();
       });
     });
 
@@ -289,6 +340,128 @@
           box.appendChild(li);
         });
       });
+  }
+
+  // ---- Appointments the bot booked ----
+  function apptTime(d) {
+    try { return new Date(d).toLocaleString('ar-JO', { timeZone: 'Asia/Amman', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+    catch (e) { return String(d); }
+  }
+  function loadAppts(cid) {
+    sb.from('appointments').select('id,starts_at,name,phone,service,status').eq('client_id', cid).eq('status', 'booked')
+      .gte('starts_at', new Date(Date.now() - 3600e3).toISOString()).order('starts_at', { ascending: true }).limit(50).then(function (r) {
+        var box = $('[data-appts]'); box.textContent = '';
+        var rows = (r && r.data) || [];
+        $('[data-appts-count]').textContent = rows.length ? num(rows.length) + ' موعد' : '';
+        if (!rows.length) { var e = document.createElement('li'); e.className = 'leads-empty'; e.textContent = 'ما في مواعيد جاية.'; box.appendChild(e); return; }
+        rows.forEach(function (a) {
+          var li = document.createElement('li');
+          var top = document.createElement('div');
+          var b = document.createElement('b'); b.textContent = apptTime(a.starts_at); top.appendChild(b);
+          var t = document.createElement('span'); t.textContent = ' · ' + (a.name || 'بدون اسم') + (a.service ? ' · ' + a.service : ''); top.appendChild(t);
+          var x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn-ghost'; x.textContent = 'إلغاء';
+          x.addEventListener('click', function () {
+            if (!window.confirm('متأكد بدك تلغي هالموعد؟ الوقت برجع فاضي للحجز.')) return;
+            sb.rpc('cancel_my_appointment', { p_id: a.id }).then(function () { loadAppts(cid); });
+          });
+          top.appendChild(x); li.appendChild(top);
+          var ph = String(a.phone || '').replace(/\D/g, '');
+          if (ph) { var l = document.createElement('a'); l.href = 'https://wa.me/' + ph; l.target = '_blank'; l.rel = 'noopener'; l.textContent = 'كلّمه على واتساب (' + ph + ')'; li.appendChild(l); }
+          box.appendChild(li);
+        });
+      });
+  }
+
+  // ---- Account: team (Chatwoot agents), CRM integrations, Google Sheets ----
+  var ACCOUNT_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-account';
+  var accountReady = false;
+  function acct(action, extra) {
+    return sb.auth.getSession().then(function (r) {
+      var token = r.data && r.data.session && r.data.session.access_token;
+      if (!token) throw new Error('signin');
+      var body = { token: token, action: action };
+      Object.keys(extra || {}).forEach(function (k) { body[k] = extra[k]; });
+      return fetch(ACCOUNT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok) throw new Error(j.error || ('HTTP ' + res.status)); return j; });
+    });
+  }
+  function renderTeam(agents) {
+    var box = $('[data-team]'); box.textContent = '';
+    if (!agents.length) { var e = document.createElement('li'); e.className = 'leads-empty'; e.textContent = 'لسا ما ضفت موظفين.'; box.appendChild(e); return; }
+    agents.forEach(function (a) {
+      var li = document.createElement('li');
+      var b = document.createElement('b'); b.textContent = a.name; li.appendChild(b);
+      var s = document.createElement('span');
+      s.textContent = ' · ' + a.email + ' · ' + (a.role === 'administrator' ? 'مدير' : 'موظف') + (a.confirmed ? '' : ' · لسا ما فعّل حسابه');
+      li.appendChild(s);
+      if (a.role === 'agent') {
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn-ghost'; x.textContent = 'شيله';
+        x.addEventListener('click', function () {
+          if (!window.confirm('متأكد بدك تشيل ' + a.name + ' من فريقك؟')) return;
+          acct('team_remove', { id: a.id }).then(function (j) { renderTeam(j.agents || []); }).catch(function () { $('[data-team-msg]').textContent = 'ما زبط. جرّب كمان شوي.'; });
+        });
+        li.appendChild(x);
+      }
+      box.appendChild(li);
+    });
+  }
+  function teamError(e) {
+    var m = { no_team_account: 'حساب فريقك بيتجهّز بعد أول دفعة. إذا ضل هيك، احكي معنا على واتساب.', email_taken: 'هالإيميل مستعمل بحساب ثاني.', 'bad input': 'تأكد من الاسم والإيميل.' };
+    $('[data-team-msg]').textContent = m[e.message] || 'ما زبط. جرّب كمان شوي.';
+  }
+  function setupAccount() {
+    if (accountReady) return; accountReady = true;
+    acct('team_list').then(function (j) { renderTeam(j.agents || []); }).catch(teamError);
+    $('[data-team-form]').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, btn = f.querySelector('button'); btn.disabled = true;
+      $('[data-team-msg]').textContent = '';
+      acct('team_invite', { name: f.elements.name.value.trim(), email: f.elements.email.value.trim() }).then(function (j) {
+        btn.disabled = false; f.reset(); renderTeam(j.agents || []);
+        $('[data-team-msg]').textContent = 'تمام. بعتناله إيميل عشان يفعّل حسابه.';
+      }).catch(function (err) { btn.disabled = false; teamError(err); });
+    });
+
+    var intForm = $('[data-int-form]');
+    var INT = ['hubspot_token', 'odoo_url', 'odoo_db', 'odoo_login', 'odoo_key', 'webhook_url'];
+    sb.from('client_integrations').select('*').maybeSingle().then(function (r) {
+      var c = (r && r.data) || {};
+      INT.forEach(function (k) { if (c[k]) intForm.elements[k].value = c[k]; });
+    });
+    intForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var row = { client_id: botClientId, updated_at: new Date().toISOString() };
+      INT.forEach(function (k) { row[k] = intForm.elements[k].value.trim() || null; });
+      if (row.webhook_url && !/^https:\/\//.test(row.webhook_url)) { $('[data-int-msg]').textContent = 'رابط الـWebhook لازم يبلّش بـ https://'; return; }
+      if (row.odoo_url && !/^https:\/\//.test(row.odoo_url)) { $('[data-int-msg]').textContent = 'رابط Odoo لازم يبلّش بـ https://'; return; }
+      sb.from('client_integrations').upsert(row, { onConflict: 'client_id' }).then(function (r) {
+        $('[data-int-msg]').textContent = r.error ? 'ما انحفظت: ' + r.error.message : 'انحفظت. اكبس «جرّب الربط» عشان نبعت عميل تجربة.';
+      });
+    });
+    $('[data-int-test]').addEventListener('click', function () {
+      var msg = $('[data-int-msg]'); msg.textContent = 'عم نبعت عميل تجربة…';
+      acct('int_test').then(function (j) {
+        var ok = (j.pushed || []).map(function (x) { return { webhook: 'Webhook', hubspot: 'HubSpot', odoo: 'Odoo' }[x] || x; });
+        var bad = Object.keys(j.errors || {});
+        msg.textContent = (ok.length ? 'وصل عميل التجربة لـ: ' + ok.join('، ') + '. ' : '') +
+          (bad.length ? 'ما زبط مع: ' + bad.join('، ') + ' (تأكد من المعلومات).' : '') +
+          (!ok.length && !bad.length ? 'ما في أي تكامل محفوظ لسا.' : '');
+      }).catch(function () { msg.textContent = 'ما قدرنا نجرّب هلأ. جرّب كمان شوي.'; });
+    });
+
+    $('[data-sheets]').addEventListener('click', function () {
+      sb.rpc('my_export_token').then(function (r) {
+        if (!r.data) return;
+        var base = location.origin + '/api/leads-csv?k=' + r.data;
+        $('[data-sheet-leads]').value = '=IMPORTDATA("' + base + '")';
+        $('[data-sheet-appts]').value = '=IMPORTDATA("' + base + '&type=appointments")';
+        $('[data-dl-leads]').href = base + '&download=1';
+        $('[data-dl-appts]').href = base + '&type=appointments&download=1';
+        $('[data-sheets-box]').hidden = false;
+      });
+    });
+    $$('[data-sheet-leads],[data-sheet-appts]').forEach(function (i) { i.addEventListener('focus', function () { i.select(); }); });
   }
 
   // ---- WhatsApp: each client links their own number by scanning a QR code (Evolution API via n8n) ----
@@ -368,6 +541,10 @@
         var L = j.lead;
         if (L && (L.name || L.phone || L.request)) {
           bubble('note lead', '📋 هون البوت سجّل عميل محتمل وبيبعتلك إياه على واتساب: ' + [L.name, L.phone, L.request].filter(Boolean).join(' · '));
+        }
+        var B = j.booking;
+        if (B && B.slot) {
+          bubble('note book', '📅 هون البوت بيحجز الموعد بجدولك وبيبعتلك إياه: ' + [B.slot, B.name, B.service].filter(Boolean).join(' · '));
         }
       });
     }).catch(function (e) {
