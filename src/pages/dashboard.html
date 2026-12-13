@@ -74,6 +74,67 @@ robots: noindex, nofollow
       </div>
     </div>
 
+    <!-- Bot setup: business info → simulated chat → approve -->
+    <div class="dash-card" id="bot">
+      <div class="dash-usage-top">
+        <h3>البوت تبعك</h3>
+        <span class="dash-badge" data-bot-status>مسودة</span>
+      </div>
+      <ol class="dash-steps">
+        <li>عبّي معلومات شغلك تحت واحفظها.</li>
+        <li>جرّب البوت: احكي معه كأنك زبون، أو خلّي زبون افتراضي يحكي معه.</li>
+        <li>إذا عجبك، اكبس «موافق، شغّل البوت» وبنربطه بصفحاتك.</li>
+      </ol>
+    </div>
+
+    <form class="dash-card dash-form" data-bot-form>
+      <h3>معلومات شغلك</h3>
+      <p class="dash-note">البوت بيجاوب بس من هاي المعلومات. كل ما كانت أوضح، كان الرد أدق.</p>
+      <div class="dash-fields">
+        <label>اسم الشغل<input class="field" name="business_name" required maxlength="120"></label>
+        <label>نوع الشغل<input class="field" name="business_type" placeholder="عيادة أسنان، متجر ملابس، مطعم…" maxlength="120"></label>
+        <label>المدينة<input class="field" name="city" placeholder="عمّان" maxlength="80"></label>
+        <label>طريقة الحكي
+          <select class="field" name="tone">
+            <option>أردنية ودودة</option><option>أردنية رسمية ومحترمة</option><option>خليجية ودودة</option><option>فصحى بسيطة</option>
+          </select>
+        </label>
+      </div>
+      <label>عن الشغل<textarea class="field" name="about" rows="2" placeholder="سطرين عن شغلك وشو بيميّزك" maxlength="1500"></textarea></label>
+      <label>الخدمات أو المنتجات<textarea class="field" name="services" rows="4" placeholder="كل خدمة أو منتج بسطر" maxlength="4000"></textarea></label>
+      <label>الأسعار<textarea class="field" name="prices" rows="4" placeholder="مثلاً: تنظيف أسنان 25 دينار" maxlength="4000"></textarea></label>
+      <div class="dash-fields">
+        <label>ساعات الدوام<textarea class="field" name="hours" rows="2" placeholder="السبت للخميس 10 الصبح لـ 8 المسا" maxlength="600"></textarea></label>
+        <label>الموقع والعنوان<textarea class="field" name="location" rows="2" placeholder="المنطقة، الشارع، رابط الخريطة" maxlength="600"></textarea></label>
+      </div>
+      <label>كيف الزبون بيحجز أو بيطلب؟<textarea class="field" name="booking" rows="2" placeholder="رابط حجز، أو الخطوات" maxlength="1500"></textarea></label>
+      <label>أسئلة متكررة وأجوبتها<textarea class="field" name="faq" rows="5" placeholder="س: في توصيل؟ ج: آه، لكل عمّان بدينارين" maxlength="6000"></textarea></label>
+      <label>قواعد خاصة للبوت<textarea class="field" name="rules" rows="3" placeholder="مثلاً: لا تعطي خصومات، وحوّل أي سؤال طبي للدكتور" maxlength="2000"></textarea></label>
+      <label>لمين يحوّل البوت لما ما يعرف الجواب؟<input class="field" name="handoff_contact" placeholder="الاسم ورقم الواتساب" maxlength="200"></label>
+      <div class="dash-actions">
+        <button class="btn btn-primary" type="submit">احفظ المعلومات</button>
+        <span class="dash-note" data-bot-saved role="status"></span>
+      </div>
+    </form>
+
+    <div class="dash-card dash-sim" data-sim>
+      <div class="dash-usage-top">
+        <h3>جرّب البوت</h3>
+        <button class="btn btn-ghost" type="button" data-sim-reset>محادثة جديدة</button>
+      </div>
+      <p class="dash-note">هاي محاكاة بنفس البوت اللي رح يرد على زباينك، وما بتنخصم من باقتك.</p>
+      <div class="sim-chat" data-sim-chat aria-live="polite"></div>
+      <form class="sim-input" data-sim-form>
+        <input class="field" name="text" placeholder="اكتب كأنك زبون… مثلاً: قديش السعر؟" autocomplete="off" maxlength="1500">
+        <button class="btn btn-primary" type="submit">ابعت</button>
+      </form>
+      <div class="dash-actions">
+        <button class="btn btn-ghost" type="button" data-sim-auto>خلّي زبون افتراضي يحكي معه</button>
+        <button class="btn btn-primary" type="button" data-bot-approve>موافق، شغّل البوت</button>
+      </div>
+      <p class="dash-note" data-sim-msg role="status"></p>
+    </div>
+
     <p class="dash-note">بدك مساعدة؟ <a href="wa:مرحبا، عندي سؤال عن لوحة العميل" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
   </div>
 
@@ -106,6 +167,23 @@ robots: noindex, nofollow
 .dash-days { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding-top: 10px; }
 .dash-days div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; font-size: .72rem; color: rgba(0,0,0,.55); }
 .dash-days i { display: block; width: 100%; min-height: 2px; background: var(--accent); opacity: .85; border-radius: 4px 4px 0 0; }
+.dash-badge { border-radius: 99px; padding: 4px 12px; font-size: .85rem; font-weight: 600; background: rgba(0,0,0,.06); }
+.dash-badge.is-approved { background: #e7f6ec; color: #1d7a3e; }
+.dash-badge.is-live { background: #e6f0ff; color: #1f5fbf; }
+.dash-steps { margin: 6px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; }
+.dash-form label { display: grid; gap: 6px; margin-top: 12px; font-weight: 600; font-size: .95rem; }
+.dash-form textarea.field { resize: vertical; font-weight: 400; }
+.dash-form .field { font-weight: 400; width: 100%; }
+.dash-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+.dash-form .dash-actions { margin-top: 16px; align-items: center; }
+.sim-chat { background: #efeae2; border-radius: 14px; padding: 14px; min-height: 260px; max-height: 460px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.sim-chat .m { max-width: 78%; padding: 8px 12px; border-radius: 12px; line-height: 1.55; white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+.sim-chat .m.customer { background: #d9fdd3; align-self: flex-start; }
+.sim-chat .m.bot { background: #fff; align-self: flex-end; }
+.sim-chat .m.note { align-self: center; background: transparent; box-shadow: none; color: rgba(0,0,0,.55); font-size: .85rem; }
+.sim-chat .m.typing { opacity: .6; }
+.sim-input { display: flex; gap: 8px; margin-bottom: 12px; }
+.sim-input .field { flex: 1; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
 <script src="/assets/js/dashboard.js?v={{VERSION}}" defer></script>
