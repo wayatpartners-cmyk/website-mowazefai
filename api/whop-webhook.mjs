@@ -10,6 +10,7 @@
 //   WHOP_API_KEY              optional: lets a cancellation suspend the account automatically
 //   SUPABASE_URL              optional: https://<project>.supabase.co (client dashboard + usage limits)
 //   SUPABASE_SERVICE_ROLE_KEY optional: service role key, server side only
+//   CHATWOOT_OWNER_USER_ID    optional: Aya's Chatwoot user id, added to every client account (default 1)
 //
 // No dependencies: Web Crypto + fetch only.
 
@@ -125,6 +126,18 @@ async function setClientStatus(membershipId, status) {
   return status;
 }
 
+// Team: the client's Chatwoot account is saved on their Supabase row (their WhatsApp conversations and
+// staff invites use it), and Aya is added as an administrator so the automations can work in it.
+async function linkChatwoot(clientKey, accountId) {
+  if (SB && SB_KEY && clientKey) {
+    await sb(`clients?client_key=eq.${encodeURIComponent(clientKey)}`, 'PATCH', { chatwoot_account_id: Number(accountId) })
+      .catch((e) => console.error('supabase chatwoot id', e.message));
+  }
+  const owner = process.env.CHATWOOT_OWNER_USER_ID || '1';
+  await cw(`/platform/api/v1/accounts/${accountId}/account_users`, 'POST', { user_id: Number(owner), role: 'administrator' })
+    .catch((e) => console.warn('chatwoot owner', e.message));
+}
+
 async function tagMembership(membershipId, accountId) {
   if (!process.env.WHOP_API_KEY || !membershipId) return;
   const r = await fetch(`https://api.whop.com/api/v1/memberships/${membershipId}`, {
@@ -157,6 +170,7 @@ export async function onPayment(d) {
   if (existing) {
     await cw(`/platform/api/v1/accounts/${existing.id}`, 'PATCH', { status: 'active', custom_attributes: attrs });
     await tagMembership(d.membership_id, existing.id);
+    await linkChatwoot(usage.client_key, existing.id);
     return { reactivated: existing.id, plan, ...usage };
   }
 
@@ -171,6 +185,7 @@ export async function onPayment(d) {
     body: JSON.stringify({ email, redirect_url: `${CW}/app/login` }),
   });
   await tagMembership(d.membership_id, account.id);
+  await linkChatwoot(usage.client_key, account.id);
   return { created: account.id, user: user.id, plan, ...usage };
 }
 
