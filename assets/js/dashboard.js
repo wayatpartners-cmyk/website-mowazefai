@@ -85,6 +85,10 @@
     });
     show('app');
     setupBot(u);
+    loadFeatures().then(function () {
+      setupKb(); applyFollowLock(); setupSimAgents();
+      if (!trial) { setupReports(); setupAgents(); }
+    });
     if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); }
     if (!trial) setupWa();
   }
@@ -238,6 +242,8 @@
     BOT_FIELDS.forEach(function (k) { if (form.elements[k]) row[k] = form.elements[k].value.trim(); });
     var bk = readBooking(form);
     Object.keys(bk).forEach(function (k) { row[k] = bk[k]; });
+    var fl = readFollow(form);
+    Object.keys(fl).forEach(function (k) { row[k] = fl[k]; });
     return sb.from('bot_configs').upsert(row, { onConflict: 'client_id' });
   }
 
@@ -268,6 +274,7 @@
       if (!c.business_name) c.business_name = u.name;
       BOT_FIELDS.forEach(function (k) { if (form.elements[k] && c[k] != null) form.elements[k].value = c[k]; });
       setBooking(form, c);
+      setFollow(form, c);
       setBotStatus(c.status || 'draft');
     });
     form.elements.booking_enabled.addEventListener('change', function () {
@@ -464,54 +471,374 @@
     $$('[data-sheet-leads],[data-sheet-appts]').forEach(function (i) { i.addEventListener('focus', function () { i.select(); }); });
   }
 
+  // ---- Plan features (from my_bot): knowledge base size, agents, follow-ups, reports ----
+  var FEAT = { kb_mb: 5, agents: 1, followups: false, reports: 'basic' };
+  var simAgent = 1, agentLabels = {};
+  function loadFeatures() {
+    return sb.rpc('my_bot').then(function (r) { if (r && r.data && r.data.features) FEAT = r.data.features; }).catch(function () {});
+  }
+
+  // ---- Follow-ups and reminders (Growth and Scale) ----
+  var FOLLOW = ['followup_enabled', 'followup_hours', 'followup_text', 'reminder_enabled', 'reminder_hours'];
+  function setFollow(form, v) {
+    FOLLOW.forEach(function (k) {
+      var el = form.elements[k]; if (!el || v[k] == null) return;
+      if (el.type === 'checkbox') el.checked = !!v[k]; else el.value = String(v[k]);
+    });
+  }
+  function readFollow(form) {
+    if (!FEAT.followups) return {};
+    return { followup_enabled: !!form.elements.followup_enabled.checked, followup_hours: Number(form.elements.followup_hours.value) || 24,
+      followup_text: form.elements.followup_text.value.trim() || null,
+      reminder_enabled: !!form.elements.reminder_enabled.checked, reminder_hours: Number(form.elements.reminder_hours.value) || 24 };
+  }
+  function applyFollowLock() {
+    var on = !!FEAT.followups;
+    $('[data-follow-lock]').hidden = on;
+    $$('[data-follow-fields] input, [data-follow-fields] select, [data-follow-fields] textarea').forEach(function (el) { el.disabled = !on; });
+    $('[data-follow-fields]').classList.toggle('is-locked', !on);
+  }
+
+  // ---- Knowledge base: files are read here in the browser, only their text is sent ----
+  var kbReady = false;
+  var CDN = 'https://cdn.jsdelivr.net/npm/';
+  var libs = {};
+  function loadScript(src) {
+    if (libs[src]) return libs[src];
+    libs[src] = new Promise(function (ok, no) {
+      var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { delete libs[src]; no(new Error('load')); };
+      document.head.appendChild(s);
+    });
+    return libs[src];
+  }
+  function pdfText(buf) {
+    return import(CDN + 'pdfjs-dist@4.10.38/build/pdf.min.mjs').then(function (pdfjs) {
+      pdfjs.GlobalWorkerOptions.workerSrc = CDN + 'pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      return pdfjs.getDocument({ data: buf }).promise;
+    }).then(function (doc) {
+      var out = [], n = Math.min(doc.numPages, 500), i = 0;
+      function next() {
+        if (++i > n) return out.join('\n\n');
+        return doc.getPage(i).then(function (p) { return p.getTextContent(); }).then(function (tc) {
+          var line = [], last = null;
+          tc.items.forEach(function (it) {
+            if (last !== null && Math.abs(it.transform[5] - last) > 2) { out.push(line.join(' ')); line = []; }
+            line.push(it.str); last = it.transform[5];
+          });
+          out.push(line.join(' '));
+          return next();
+        });
+      }
+      return next();
+    });
+  }
+  function fileText(f) {
+    var ext = (f.name.split('.').pop() || '').toLowerCase();
+    if (ext === 'txt' || ext === 'md' || ext === 'csv') return f.text();
+    return f.arrayBuffer().then(function (buf) {
+      if (ext === 'pdf') return pdfText(buf);
+      if (ext === 'docx') return loadScript(CDN + 'mammoth@1.13.1/mammoth.browser.min.js').then(function () {
+        return window.mammoth.extractRawText({ arrayBuffer: buf }).then(function (r) { return r.value; });
+      });
+      if (ext === 'xlsx' || ext === 'xls') return loadScript(CDN + 'xlsx@0.18.5/dist/xlsx.full.min.js').then(function () {
+        var wb = window.XLSX.read(buf, { type: 'array' });
+        return wb.SheetNames.map(function (n) { return '# ' + n + '\n' + window.XLSX.utils.sheet_to_csv(wb.Sheets[n]); }).join('\n\n');
+      });
+      throw new Error('type');
+    });
+  }
+  // About 1,200 characters a piece, cut at paragraph or line ends.
+  function chunks(text) {
+    var t = String(text || '').replace(/\r/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim();
+    var out = [], parts = t.split(/\n\n|\n/), cur = '';
+    parts.forEach(function (p) {
+      p = p.trim(); if (!p) return;
+      while (p.length > 1500) { if (cur) { out.push(cur); cur = ''; } out.push(p.slice(0, 1200)); p = p.slice(1200); }
+      if ((cur + '\n' + p).length > 1200 && cur) { out.push(cur); cur = p; } else cur = cur ? cur + '\n' + p : p;
+    });
+    if (cur) out.push(cur);
+    return out;
+  }
+  function mb(b) { var m = Number(b || 0) / 1048576; return (m < 10 ? m.toFixed(1) : Math.round(m)).toString().replace('.0', '') + ' MB'; }
+  function kbMsg(t) { $('[data-kb-msg]').textContent = t || ''; }
+  function kbAdd(name, bytes, text) {
+    var c = chunks(text);
+    if (!c.length) return Promise.reject(new Error('empty'));
+    var agent = Number(($('[data-kb-agent]') || {}).value || 0);
+    return sb.rpc('kb_add', { p_name: name, p_bytes: bytes, p_agent: agent, p_chunks: c }).then(function (r) {
+      if (r.error) throw new Error('save');
+      if (!r.data || !r.data.ok) throw new Error((r.data && r.data.reason) || 'save');
+      return r.data;
+    });
+  }
+  var KB_ERR = { quota: 'خلصت مساحة قاعدة المعرفة بباقتك. احذف ملف أو رقّي باقتك.', empty: 'ما لقينا نص بالملف. إذا الملف صور (سكان)، انسخ النص والصقه تحت.',
+    type: 'هاد نوع ملف ما بنقرأه. ارفع PDF أو Word أو Excel أو CSV أو TXT.', 'too many files': 'وصلت لحد عدد الملفات.', 'too big': 'الملف كبير كثير. قسّمه لأكثر من ملف.', load: 'ما قدرنا نفتح الملف هلأ. جرّب كمان شوي.' };
+  function loadKb() {
+    sb.from('kb_docs').select('id,name,bytes,chars,agent,created_at').order('created_at', { ascending: false }).then(function (r) {
+      var rows = (r && r.data) || [], used = 0, box = $('[data-kb-list]'); box.textContent = '';
+      rows.forEach(function (d) { used += Number(d.bytes || 0); });
+      var lim = Number(FEAT.kb_mb || 5) * 1048576;
+      $('[data-kb-usage]').textContent = mb(used) + ' من ' + mb(lim);
+      $('[data-kb-fill]').style.width = Math.min(100, Math.round(used / lim * 100)) + '%';
+      if (!rows.length) { var e = document.createElement('li'); e.className = 'leads-empty'; e.textContent = 'لسا ما رفعت ملفات.'; box.appendChild(e); return; }
+      rows.forEach(function (d) {
+        var li = document.createElement('li');
+        var b = document.createElement('b'); b.textContent = d.name; li.appendChild(b);
+        var s = document.createElement('span');
+        s.textContent = ' · ' + mb(d.bytes) + ' · ' + num(d.chars) + ' حرف' + (FEAT.agents > 1 ? ' · ' + (d.agent ? (agentLabels[d.agent] || 'وكيل ' + d.agent) : 'كل الوكلاء') : '');
+        li.appendChild(s);
+        var x = document.createElement('button'); x.type = 'button'; x.className = 'btn btn-ghost'; x.textContent = 'احذف';
+        x.addEventListener('click', function () {
+          if (!window.confirm('متأكد بدك تحذف «' + d.name + '»؟ البوت ما رح يجاوب منه بعدها.')) return;
+          sb.from('kb_docs').delete().eq('id', d.id).then(function () { loadKb(); });
+        });
+        li.appendChild(x);
+        box.appendChild(li);
+      });
+    });
+  }
+  function fillAgentSelect(sel, withAll) {
+    if (!sel) return;
+    var cur = sel.value; sel.textContent = '';
+    if (withAll) { var o0 = document.createElement('option'); o0.value = '0'; o0.textContent = 'كل الوكلاء'; sel.appendChild(o0); }
+    for (var i = 1; i <= Number(FEAT.agents || 1); i++) {
+      var o = document.createElement('option'); o.value = String(i); o.textContent = agentLabels[i] || (i === 1 ? 'الوكيل الأساسي' : 'وكيل ' + i);
+      sel.appendChild(o);
+    }
+    if (cur) sel.value = cur;
+  }
+  function setupKb() {
+    if (kbReady) return; kbReady = true;
+    var many = Number(FEAT.agents || 1) > 1;
+    $('[data-kb-agent-wrap]').hidden = !many;
+    fillAgentSelect($('[data-kb-agent]'), true);
+    loadKb();
+    var input = $('[data-kb-file]');
+    input.addEventListener('change', function () {
+      var files = Array.prototype.slice.call(input.files || []); input.value = '';
+      var i = 0, okN = 0;
+      function next() {
+        if (i >= files.length) { if (okN) kbMsg(okN === 1 ? 'تمام، البوت صار بيجاوب من الملف. جرّبه فوق.' : 'تمام، انضافت ' + num(okN) + ' ملفات. جرّب البوت فوق.'); loadKb(); return; }
+        var f = files[i++];
+        if (f.size > 50 * 1048576) { kbMsg('«' + f.name + '» أكبر من 50 MB. قسّمه.'); return next(); }
+        kbMsg('عم نقرأ «' + f.name + '»…');
+        fileText(f).then(function (t) { return kbAdd(f.name, f.size, t); }).then(function () { okN++; next(); })
+          .catch(function (e) { kbMsg('«' + f.name + '»: ' + (KB_ERR[e.message] || 'ما زبط نضيفه.')); loadKb(); });
+      }
+      next();
+    });
+    $('[data-kb-padd]').addEventListener('click', function () {
+      var t = $('[data-kb-ptext]').value.trim(), n = $('[data-kb-pname]').value.trim() || 'نص';
+      if (!t) { kbMsg('الصق النص أول.'); return; }
+      kbAdd(n, new Blob([t]).size, t).then(function () {
+        $('[data-kb-ptext]').value = ''; $('[data-kb-pname]').value = '';
+        kbMsg('انضاف. البوت صار بيجاوب منه.'); loadKb();
+      }).catch(function (e) { kbMsg(KB_ERR[e.message] || 'ما زبط نضيفه.'); });
+    });
+  }
+
+  // ---- Reports ----
+  var repReady = false;
+  function pctChange(a, b) {
+    if (!b) return a ? '' : '';
+    var p = Math.round((a - b) / b * 100);
+    return (p >= 0 ? '▲ ' : '▼ ') + Math.abs(p) + '% عن قبل';
+  }
+  function tile(box, label, val, prev) {
+    var d = document.createElement('div');
+    var b = document.createElement('b'); b.textContent = num(val); d.appendChild(b);
+    var s = document.createElement('span'); s.textContent = label; d.appendChild(s);
+    if (prev != null) {
+      var c = pctChange(val, prev);
+      if (c) { var m = document.createElement('small'); m.className = val >= prev ? 'up' : 'down'; m.textContent = ' ' + c; d.appendChild(document.createElement('br')); d.appendChild(m); }
+    }
+    box.appendChild(d);
+  }
+  function loadReport(days) {
+    sb.rpc('my_report', { p_days: days }).then(function (r) {
+      var j = (r && r.data) || { level: 'basic' };
+      var locked = j.level !== 'weekly' && j.level !== 'detailed';
+      $('[data-rep-lock]').hidden = !locked; $('[data-rep-body]').hidden = locked;
+      $('[data-rep-range]').hidden = j.level !== 'detailed';
+      if (locked) return;
+      var t = $('[data-rep-tiles]'); t.textContent = '';
+      tile(t, 'محادثة', j.conv, j.conv_prev);
+      tile(t, 'زبون', j.customers);
+      tile(t, 'زبون رجع حكى', j.returning);
+      tile(t, 'عميل محتمل', j.leads, j.leads_prev);
+      tile(t, 'موعد انحجز', j.appts, j.appts_prev);
+      var conv = j.conv ? Math.round(j.leads / j.conv * 100) : 0;
+      var d0 = document.createElement('div'); var b0 = document.createElement('b'); b0.textContent = conv + '%'; d0.appendChild(b0);
+      var s0 = document.createElement('span'); s0.textContent = 'من المحادثات صاروا عملاء'; d0.appendChild(s0); t.appendChild(d0);
+      var box = $('[data-rep-daily]'); box.textContent = '';
+      var daily = j.daily || [], max = Math.max.apply(null, daily.map(function (x) { return x.conv; }).concat([1]));
+      var every = daily.length > 31 ? 7 : (daily.length > 14 ? 3 : 1);
+      daily.forEach(function (x, i) {
+        var col = document.createElement('div');
+        var cnt = document.createElement('span'); cnt.textContent = daily.length <= 14 && x.conv ? num(x.conv) : '';
+        var bar = document.createElement('i'); bar.style.height = Math.round(x.conv / max * 80) + '%';
+        var lab = document.createElement('span'); lab.textContent = i % every === 0 ? x.d.slice(8) + '/' + x.d.slice(5, 7) : '';
+        col.title = x.d + ': ' + x.conv + ' محادثة، ' + x.leads + ' عميل محتمل، ' + x.appts + ' موعد';
+        col.appendChild(cnt); col.appendChild(bar); col.appendChild(lab); box.appendChild(col);
+      });
+      var det = j.level === 'detailed';
+      $('[data-rep-detailed]').hidden = !det;
+      if (!det) return;
+      var hb = $('[data-rep-hours]'); hb.textContent = '';
+      var hrs = j.hours || [], hm = Math.max.apply(null, hrs.concat([1]));
+      hrs.forEach(function (n, h) { var i = document.createElement('i'); i.style.height = Math.max(2, Math.round(n / hm * 100)) + '%'; i.title = h + ':00 · ' + n + ' محادثة'; hb.appendChild(i); });
+      var lab = hb.nextElementSibling;
+      if (!lab || !lab.classList.contains('rep-hours-l')) {
+        lab = document.createElement('div'); lab.className = 'rep-hours-l';
+        for (var h = 0; h < 24; h++) { var s = document.createElement('span'); s.textContent = h % 3 === 0 ? String(h) : ''; lab.appendChild(s); }
+        hb.parentNode.insertBefore(lab, hb.nextSibling);
+      }
+      var w = $('[data-rep-words]'); w.textContent = '';
+      (j.words || []).forEach(function (x) { var s = document.createElement('span'); s.textContent = x; w.appendChild(s); });
+      if (!(j.words || []).length) w.textContent = 'لسا ما في طلبات كفاية.';
+      var parts = [];
+      var ch = j.channels || {}; Object.keys(ch).forEach(function (k) { parts.push(k + ': ' + num(ch[k])); });
+      var ag = j.agents || {};
+      if (Number(FEAT.agents) > 1) Object.keys(ag).forEach(function (k) { parts.push((agentLabels[k] || (k === '1' ? 'الوكيل الأساسي' : 'وكيل ' + k)) + ': ' + num(ag[k])); });
+      $('[data-rep-split]').textContent = parts.length ? 'المحادثات حسب القناة والرقم: ' + parts.join(' · ') : '';
+    });
+  }
+  function setupReports() {
+    if (repReady) return; repReady = true;
+    loadReport(7);
+    $$('[data-rep-range] button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        $$('[data-rep-range] button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        loadReport(Number(b.getAttribute('data-days')));
+      });
+    });
+  }
+
+  // ---- Extra agents, each with its own WhatsApp number ----
+  var AGENT_FIELDS = [['label', 'اسم الوكيل (مثلاً: فرع الزرقاء)', 'input'], ['business_name', 'اسم الشغل', 'input'], ['about', 'عن الشغل', 'area'],
+    ['services', 'الخدمات أو المنتجات', 'area'], ['prices', 'الأسعار', 'area'], ['hours', 'ساعات الدوام', 'area'], ['location', 'الموقع والعنوان', 'area'],
+    ['booking', 'كيف الزبون بيحجز أو بيطلب؟', 'area'], ['faq', 'أسئلة متكررة وأجوبتها', 'area'], ['rules', 'قواعد خاصة', 'area'], ['handoff_contact', 'لمين يحوّل', 'input']];
+  var agentsReady = false;
+  function setupSimAgents() {
+    var sel = $('[data-sim-agent]');
+    sel.hidden = Number(FEAT.agents || 1) < 2;
+    fillAgentSelect(sel, false);
+    sel.value = String(simAgent);
+  }
+  function setupAgents() {
+    if (agentsReady) return; agentsReady = true;
+    var n = Number(FEAT.agents || 1);
+    $('[data-agents-lock]').hidden = n > 1; $('[data-agents-note]').hidden = n < 2;
+    var sel = $('[data-sim-agent]');
+    sel.addEventListener('change', function () { simAgent = Number(sel.value) || 1; newSession(); });
+    if (n < 2) return;
+    sb.from('bot_agents').select('*').then(function (r) {
+      var rows = {}; ((r && r.data) || []).forEach(function (a) { rows[a.slot] = a; if (a.label) agentLabels[a.slot] = a.label; });
+      var box = $('[data-agents]'); box.textContent = '';
+      for (var slot = 2; slot <= n; slot++) box.appendChild(agentBox(slot, rows[slot] || {}));
+      setupSimAgents(); fillAgentSelect($('[data-kb-agent]'), true); loadKb();
+    });
+  }
+  function agentBox(slot, a) {
+    var d = document.createElement('details'); d.className = 'agent-box'; if (!a.label) d.open = true;
+    var sm = document.createElement('summary'); sm.textContent = (a.label || 'وكيل ' + slot) + ' · رقم واتساب ' + slot; d.appendChild(sm);
+    var f = document.createElement('form'); f.className = 'dash-form';
+    AGENT_FIELDS.forEach(function (x) {
+      var l = document.createElement('label'); l.textContent = x[1];
+      var el = document.createElement(x[2] === 'area' ? 'textarea' : 'input'); el.className = 'field'; el.name = x[0];
+      if (x[2] === 'area') el.rows = 2;
+      el.maxLength = x[0] === 'faq' ? 6000 : 4000;
+      if (x[0] !== 'label') el.placeholder = 'فاضي = نفس الوكيل الأساسي';
+      if (a[x[0]] != null) el.value = a[x[0]];
+      l.appendChild(el); f.appendChild(l);
+    });
+    var act = document.createElement('div'); act.className = 'dash-actions';
+    var sv = document.createElement('button'); sv.className = 'btn btn-primary'; sv.type = 'submit'; sv.textContent = 'احفظ';
+    var tr = document.createElement('button'); tr.className = 'btn btn-ghost'; tr.type = 'button'; tr.textContent = 'جرّب هالوكيل';
+    var msg = document.createElement('span'); msg.className = 'dash-note'; msg.setAttribute('role', 'status');
+    act.appendChild(sv); act.appendChild(tr); act.appendChild(msg); f.appendChild(act);
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var row = { client_id: botClientId, slot: slot, updated_at: new Date().toISOString() };
+      AGENT_FIELDS.forEach(function (x) { row[x[0]] = f.elements[x[0]].value.trim() || null; });
+      sb.from('bot_agents').upsert(row, { onConflict: 'client_id,slot' }).then(function (r) {
+        msg.textContent = r.error ? 'ما انحفظ: ' + r.error.message : 'انحفظ.';
+        if (!r.error) { agentLabels[slot] = row.label || ''; sm.textContent = (row.label || 'وكيل ' + slot) + ' · رقم واتساب ' + slot; setupSimAgents(); fillAgentSelect($('[data-kb-agent]'), true); }
+      });
+    });
+    tr.addEventListener('click', function () {
+      simAgent = slot; setupSimAgents(); newSession();
+      var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    d.appendChild(f);
+    // This agent's own WhatsApp number
+    var wa = document.createElement('div'); wa.className = 'int-block';
+    var h = document.createElement('h4'); h.textContent = 'رقم واتساب ' + slot + ' '; var bd = document.createElement('span'); bd.className = 'dash-badge'; bd.setAttribute('data-wa-status', ''); bd.textContent = 'مش مربوط';
+    h.appendChild(bd); wa.appendChild(h);
+    var q = document.createElement('div'); q.className = 'wa-qr'; q.setAttribute('data-wa-qr', ''); q.hidden = true;
+    var img = document.createElement('img'); img.alt = 'رمز QR لربط واتساب'; img.setAttribute('data-wa-img', ''); q.appendChild(img); wa.appendChild(q);
+    var a2 = document.createElement('div'); a2.className = 'dash-actions';
+    var cb = document.createElement('button'); cb.className = 'btn btn-primary'; cb.type = 'button'; cb.setAttribute('data-wa-connect', ''); cb.textContent = 'اعرض رمز الربط';
+    a2.appendChild(cb); wa.appendChild(a2);
+    var wm = document.createElement('p'); wm.className = 'dash-note'; wm.setAttribute('data-wa-msg', ''); wm.setAttribute('role', 'status'); wa.appendChild(wm);
+    d.appendChild(wa);
+    setupWaFor(wa, slot);
+    return d;
+  }
+
   // ---- WhatsApp: each client links their own number by scanning a QR code (Evolution API via n8n) ----
+  // One number per agent: agent 1 is the card above, agents 2 and 3 have their own boxes.
   var WA_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-wa';
-  var waReady = false, waTimer = null;
-  function waCall(action) {
+  var waReady = false;
+  function waCall(action, agent) {
     return sb.auth.getSession().then(function (r) {
       var token = r.data && r.data.session && r.data.session.access_token;
       if (!token) throw new Error('signin');
-      return fetch(WA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: token, action: action }) });
+      return fetch(WA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: token, action: action, agent: agent || 1 }) });
     }).then(function (res) {
       return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok) throw new Error(j.error || ('HTTP ' + res.status)); return j; });
     });
   }
-  function waShow(j) {
-    var badge = $('[data-wa-status]'), box = $('[data-wa-qr]'), msg = $('[data-wa-msg]'), btn = $('[data-wa-connect]');
+  function waShow(root, j) {
+    var badge = $('[data-wa-status]', root), box = $('[data-wa-qr]', root), msg = $('[data-wa-msg]', root), btn = $('[data-wa-connect]', root);
     if (j.state === 'open') {
       badge.textContent = 'مربوط' + (j.number ? ' · ' + j.number : ''); badge.className = 'dash-badge is-wa';
-      box.hidden = true; btn.textContent = 'اربط رقم ثاني';
+      box.hidden = true; btn.textContent = 'اربط رقم ثاني'; btn.setAttribute('data-linked', '1');
       msg.textContent = 'واتساب مربوط. البوت بيرد على زباينك أول ما توافق عليه من فوق.';
-      if (waTimer) { clearInterval(waTimer); waTimer = null; }
+      if (root._waTimer) { clearInterval(root._waTimer); root._waTimer = null; }
       return true;
     }
     badge.textContent = 'مش مربوط'; badge.className = 'dash-badge';
     if (j.qr) {
-      $('[data-wa-img]').src = j.qr; box.hidden = false;
+      $('[data-wa-img]', root).src = j.qr; box.hidden = false;
       msg.textContent = 'امسح الرمز خلال دقيقة. إذا انتهى، اكبس «اعرض رمز الربط» كمان مرة.';
     }
     return false;
   }
-  function setupWa() {
-    if (waReady) return; waReady = true;
-    var btn = $('[data-wa-connect]');
-    waCall('status').then(waShow).catch(function () {});
+  function setupWaFor(root, agent) {
+    var btn = $('[data-wa-connect]', root);
+    waCall('status', agent).then(function (j) { waShow(root, j); }).catch(function () {});
     btn.addEventListener('click', function () {
-      btn.disabled = true; $('[data-wa-msg]').textContent = 'عم نجهّز رمز الربط…';
-      waCall(btn.textContent === 'اربط رقم ثاني' ? 'reset' : 'connect').then(function (j) {
-        btn.disabled = false;
-        if (waShow(j)) return;
+      btn.disabled = true; $('[data-wa-msg]', root).textContent = 'عم نجهّز رمز الربط…';
+      waCall(btn.getAttribute('data-linked') ? 'reset' : 'connect', agent).then(function (j) {
+        btn.disabled = false; btn.removeAttribute('data-linked');
+        if (waShow(root, j)) return;
         var n = 0;
-        if (waTimer) clearInterval(waTimer);
-        waTimer = setInterval(function () {
-          if (++n > 40) { clearInterval(waTimer); waTimer = null; return; }
-          waCall('status').then(function (k) { if (k.state === 'open') waShow(k); }).catch(function () {});
+        if (root._waTimer) clearInterval(root._waTimer);
+        root._waTimer = setInterval(function () {
+          if (++n > 40) { clearInterval(root._waTimer); root._waTimer = null; return; }
+          waCall('status', agent).then(function (k) { if (k.state === 'open') waShow(root, k); }).catch(function () {});
         }, 4000);
       }).catch(function (e) {
         btn.disabled = false;
-        $('[data-wa-msg]').textContent = e.message === 'subscribe_first' ? 'الربط بيتفعّل بعد الاشتراك.' : 'ما قدرنا نجهّز الرمز هلأ. جرّب كمان شوي.';
+        $('[data-wa-msg]', root).textContent = e.message === 'subscribe_first' ? 'الربط بيتفعّل بعد الاشتراك.'
+          : e.message === 'plan_limit' ? 'هالرقم مش ضمن باقتك. رقّي باقتك عشان تضيف أرقام.' : 'ما قدرنا نجهّز الرمز هلأ. جرّب كمان شوي.';
       });
     });
+  }
+  function setupWa() {
+    if (waReady) return; waReady = true;
+    setupWaFor($('#whatsapp'), 1);
   }
 
   function say(role, text) { transcript.push({ role: role, text: text }); bubble(role, text); return Promise.resolve(); }
@@ -520,7 +847,7 @@
     return sb.auth.getSession().then(function (r) {
       var token = r.data && r.data.session && r.data.session.access_token;
       if (!token) throw new Error('signin');
-      payload.token = token; payload.session = simSession;
+      payload.token = token; payload.session = simSession; payload.agent = simAgent;
       // text/plain keeps this a simple CORS request (no preflight).
       return fetch(SIM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
     }).then(function (res) {
