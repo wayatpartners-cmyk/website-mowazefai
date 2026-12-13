@@ -112,7 +112,10 @@ robots: noindex, nofollow
     <div class="dash-card dash-sim" data-sim>
       <div class="dash-usage-top">
         <h3>جرّب البوت</h3>
-        <button class="btn btn-ghost" type="button" data-sim-reset>محادثة جديدة</button>
+        <div class="sim-top">
+          <select class="field" data-sim-agent hidden aria-label="أي وكيل"></select>
+          <button class="btn btn-ghost" type="button" data-sim-reset>محادثة جديدة</button>
+        </div>
       </div>
       <p class="dash-note">هاي محاكاة بنفس البوت اللي رح يرد على زباينك، وما بتنخصم من باقتك.</p>
       <div class="sim-chat" data-sim-chat aria-live="polite"></div>
@@ -174,11 +177,84 @@ robots: noindex, nofollow
           </div>
         </div>
       </fieldset>
+      <fieldset class="dash-book dash-follow" data-follow>
+        <legend>متابعات تلقائية وتذكير بالمواعيد</legend>
+        <p class="dash-note" data-follow-lock hidden>متوفرة بباقة نمو ومؤسسات: البوت بيرجع يحكي مع الزبون اللي سأل وما حجز، وبيذكّر الزباين بمواعيدهم. <a href="/pricing">شوف الباقات</a></p>
+        <div data-follow-fields>
+          <label class="dash-check"><input type="checkbox" name="followup_enabled"> تابع العملاء المحتملين اللي ما حجزوا ولا رجعوا حكوا</label>
+          <div class="dash-fields">
+            <label>بعد قديش؟
+              <select class="field" name="followup_hours"><option value="6">6 ساعات</option><option value="12">12 ساعة</option><option value="24" selected>يوم</option><option value="48">يومين</option><option value="72">3 أيام</option></select>
+            </label>
+          </div>
+          <label>رسالة المتابعة<textarea class="field" name="followup_text" rows="3" maxlength="600" placeholder="مرحبا {الاسم} 🌷 معك {الشغل}. حبينا نطمّن عليك: لسا مهتم بـ{الطلب}؟ إذا بتحب نساعدك أو نحجزلك، احكيلنا هون."></textarea></label>
+          <p class="dash-note">إذا خلّيتها فاضية، بنبعت الرسالة اللي فوق. {الاسم} و{الشغل} و{الطلب} بيتعبّوا لحالهم. بتنبعت مرة وحدة بس لكل زبون، ومن رقم الواتساب اللي حكى عليه.</p>
+          <label class="dash-check"><input type="checkbox" name="reminder_enabled"> ذكّر الزبون بموعده على واتساب</label>
+          <div class="dash-fields">
+            <label>قبل الموعد بـ
+              <select class="field" name="reminder_hours"><option value="2">ساعتين</option><option value="3">3 ساعات</option><option value="6">6 ساعات</option><option value="12">12 ساعة</option><option value="24" selected>يوم</option><option value="48">يومين</option></select>
+            </label>
+          </div>
+        </div>
+      </fieldset>
       <div class="dash-actions">
         <button class="btn btn-primary" type="submit">احفظ المعلومات</button>
         <span class="dash-note" data-bot-saved role="status"></span>
       </div>
     </form>
+
+    <div class="dash-card" id="kb">
+      <div class="dash-usage-top">
+        <h3>قاعدة المعرفة</h3>
+        <span class="dash-note" data-kb-usage></span>
+      </div>
+      <p class="dash-note">ارفع ملفات شغلك: قائمة الأسعار، المنيو، الكتالوج، الشروط، أي إشي. البوت بيقرأها وبيجاوب منها. بنقبل PDF و Word و Excel و CSV و TXT.</p>
+      <div class="dash-bar" data-kb-bar><span data-kb-fill></span></div>
+      <div class="kb-up">
+        <label class="btn btn-primary kb-pick">اختار ملفات<input type="file" data-kb-file multiple accept=".pdf,.docx,.xlsx,.xls,.csv,.txt,.md" hidden></label>
+        <label class="kb-agent" data-kb-agent-wrap hidden>لـ
+          <select class="field" data-kb-agent><option value="0">كل الوكلاء</option></select>
+        </label>
+      </div>
+      <details class="kb-paste">
+        <summary>أو الصق نص</summary>
+        <input class="field" data-kb-pname placeholder="اسم (مثلاً: سياسة الاسترجاع)" maxlength="120">
+        <textarea class="field" data-kb-ptext rows="5" maxlength="200000" placeholder="الصق النص هون"></textarea>
+        <button class="btn btn-ghost" type="button" data-kb-padd>ضيفه</button>
+      </details>
+      <p class="dash-note" data-kb-msg role="status"></p>
+      <ul class="leads" data-kb-list></ul>
+    </div>
+
+    <div class="dash-card" data-paid-only id="reports">
+      <div class="dash-usage-top">
+        <h3>التقارير</h3>
+        <div class="seg" data-rep-range hidden role="group" aria-label="الفترة">
+          <button type="button" data-days="7" aria-pressed="true">أسبوع</button><button type="button" data-days="30" aria-pressed="false">شهر</button><button type="button" data-days="90" aria-pressed="false">3 شهور</button>
+        </div>
+      </div>
+      <p class="dash-note" data-rep-lock hidden>الإحصائيات الأسبوعية من باقة أساس، والتقارير المفصّلة من باقة محترف. <a href="/pricing">شوف الباقات</a></p>
+      <div data-rep-body hidden>
+        <div class="rep-tiles" data-rep-tiles></div>
+        <h4>كل يوم</h4>
+        <div class="dash-days rep-days" data-rep-daily></div>
+        <div data-rep-detailed hidden>
+          <h4>أكثر ساعات بيحكوا فيها الزباين</h4>
+          <div class="rep-hours" data-rep-hours></div>
+          <h4>أكثر إشي بيطلبوه</h4>
+          <p class="rep-words" data-rep-words></p>
+          <p class="dash-note" data-rep-split></p>
+        </div>
+        <p class="dash-note">كل يوم أحد الصبح بيوصلك ملخص الأسبوع على رقم الواتساب المربوط.</p>
+      </div>
+    </div>
+
+    <div class="dash-card" data-paid-only id="agents">
+      <h3>الوكلاء والأرقام</h3>
+      <p class="dash-note" data-agents-lock hidden>وكيل AI ثاني برقم واتساب ثاني (لفرع ثاني أو قسم ثاني) متوفر بباقة نمو، وثلاث وكلاء بباقة مؤسسات. <a href="/pricing">شوف الباقات</a></p>
+      <p class="dash-note" data-agents-note hidden>الوكيل الأول هو البوت اللي فوق. كل وكيل زيادة إله رقم واتساب لحاله، وبياخد كل معلومة بتخليها فاضية من الوكيل الأول. عبّي بس اللي بيختلف (مثلاً العنوان والدوام لفرع ثاني).</p>
+      <div data-agents></div>
+    </div>
 
     <div class="dash-card" data-paid-only id="appointments">
       <div class="dash-usage-top">
@@ -307,6 +383,32 @@ robots: noindex, nofollow
 .leads li a { font-weight: 600; font-size: .9rem; }
 .leads li.leads-empty { color: rgba(0,0,0,.55); border-style: dashed; }
 .sim-chat .m.note.lead { background: #fff8e1; color: #7a5b00; border-radius: 10px; padding: 6px 10px; max-width: 92%; }
+.dash-follow textarea { margin-top: 6px; }
+.kb-up { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+.kb-pick { cursor: pointer; }
+.kb-agent { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.kb-paste { margin: 6px 0 10px; }
+.kb-paste summary { cursor: pointer; font-weight: 600; }
+.kb-paste .field { margin-top: 8px; width: 100%; }
+.kb-paste .btn { margin-top: 8px; }
+.seg { display: inline-flex; border: 1px solid rgba(0,0,0,.12); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; background: none; padding: 6px 14px; cursor: pointer; font: inherit; }
+.seg button[aria-pressed=true] { background: #111; color: #fff; }
+.rep-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin: 10px 0 16px; }
+.rep-tiles div { border: 1px solid rgba(0,0,0,.08); border-radius: 14px; padding: 12px; }
+.rep-tiles b { display: block; font-size: 1.6rem; }
+.rep-tiles small { color: #666; }
+.rep-tiles .up { color: #1d7a3a; } .rep-tiles .down { color: #b3261e; }
+.rep-hours { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; align-items: end; height: 90px; direction: ltr; }
+.rep-hours i { display: block; background: #e8443a; border-radius: 3px 3px 0 0; min-height: 2px; }
+.rep-hours-l { display: grid; grid-template-columns: repeat(24, 1fr); font-size: .7rem; color: #777; direction: ltr; text-align: center; }
+.rep-words span { display: inline-block; background: #f3f3f3; border-radius: 999px; padding: 4px 10px; margin: 3px; }
+.agent-box { border-top: 1px solid rgba(0,0,0,.08); padding-top: 14px; margin-top: 14px; }
+.agent-box summary { cursor: pointer; font-weight: 700; }
+.agent-box textarea, .agent-box input { width: 100%; }
+.sim-top { display: flex; gap: 8px; align-items: center; }
+.sim-top select { width: auto; }
+
 .dash-book { border: 1px solid rgba(0,0,0,.1); border-radius: 14px; padding: 12px 14px 14px; margin: 16px 0 0; }
 .dash-book legend { font-weight: 700; padding: 0 6px; }
 .dash-check { display: flex !important; align-items: center; gap: 8px; font-weight: 600; }
