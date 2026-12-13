@@ -8,17 +8,20 @@
 //   CHATWOOT_PLATFORM_TOKEN   Super Admin → Platform Apps → access token
 //   CHATWOOT_URL              optional, default https://chat.mowazefai.com
 //   WHOP_API_KEY              optional: lets a cancellation suspend the account automatically
+//   SUPABASE_URL              optional: https://<project>.supabase.co (client dashboard + usage limits)
+//   SUPABASE_SERVICE_ROLE_KEY optional: service role key, server side only
 //
 // No dependencies: Web Crypto + fetch only.
 
 const CW = (process.env.CHATWOOT_URL || 'https://chat.mowazefai.com').replace(/\/$/, '');
 
 export const PLANS = {
-  launch: { name: 'انطلاقة', conversations: 1000 },
-  core:   { name: 'أساس',    conversations: 2500 },
-  pro:    { name: 'محترف',   conversations: 5000 },
-  growth: { name: 'نمو',     conversations: 10000 },
-  scale:  { name: 'مؤسسات',  conversations: 20000 },
+  // Same monthly conversation limits as the pricing page.
+  launch: { name: 'انطلاقة', conversations: 600 },
+  core:   { name: 'أساس',    conversations: 1350 },
+  pro:    { name: 'محترف',   conversations: 2900 },
+  growth: { name: 'نمو',     conversations: 5500 },
+  scale:  { name: 'مؤسسات',  conversations: 8750 },
 };
 
 const enc = new TextEncoder();
@@ -64,6 +67,57 @@ async function cw(path, method, body) {
   return text ? JSON.parse(text) : {};
 }
 
+// ---- Supabase: one row per paying client (plan, limit, billing period) ----
+const SB = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+const SB_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
+
+async function sb(path, method = 'GET', body, prefer) {
+  const r = await fetch(`${SB}/rest/v1/${path}`, {
+    method,
+    headers: {
+      apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}`, 'Content-Type': 'application/json',
+      ...(prefer ? { Prefer: prefer } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const text = await r.text();
+  if (!r.ok) throw new Error(`Supabase ${method} ${path.split('?')[0]} → ${r.status} ${text.slice(0, 200)}`);
+  return text ? JSON.parse(text) : null;
+}
+
+async function findClient(membershipId, email) {
+  if (membershipId) {
+    const a = await sb(`clients?select=id,client_key&whop_membership_id=eq.${encodeURIComponent(membershipId)}&limit=1`);
+    if (a && a[0]) return a[0];
+  }
+  if (email) {
+    const b = await sb(`clients?select=id,client_key&owner_email=eq.${encodeURIComponent(email)}&order=created_at.desc&limit=1`);
+    if (b && b[0]) return b[0];
+  }
+  return null;
+}
+
+// A new payment or a renewal starts a fresh 30-day period, so usage resets to 0.
+export async function upsertClient({ email, name, plan, membershipId }) {
+  if (!SB || !SB_KEY) return { skipped: 'supabase not configured' };
+  const row = { plan, status: 'active', period_start: new Date().toISOString(), conv_limit: null };
+  if (membershipId) row.whop_membership_id = membershipId;
+  const found = await findClient(membershipId, email);
+  if (found) {
+    await sb(`clients?id=eq.${found.id}`, 'PATCH', row);
+    return { supabase: 'updated', client_key: found.client_key };
+  }
+  const key = 'c_' + Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => b.toString(16).padStart(2, '0')).join('');
+  await sb('clients', 'POST', { ...row, client_key: key, name, owner_email: email }, 'return=minimal');
+  return { supabase: 'created', client_key: key };
+}
+
+async function setClientStatus(membershipId, status) {
+  if (!SB || !SB_KEY || !membershipId) return null;
+  await sb(`clients?whop_membership_id=eq.${encodeURIComponent(membershipId)}`, 'PATCH', { status });
+  return status;
+}
+
 async function tagMembership(membershipId, accountId) {
   if (!process.env.WHOP_API_KEY || !membershipId) return;
   const r = await fetch(`https://api.whop.com/api/v1/memberships/${membershipId}`, {
@@ -75,11 +129,15 @@ async function tagMembership(membershipId, accountId) {
 }
 
 export async function onPayment(d) {
-  if (d.billing_reason === 'subscription_cycle') return { skipped: 'renewal' };
   const email = (d.customer_email || '').trim().toLowerCase();
   if (!email) throw new Error('payment has no customer_email (webhook needs member:email:read)');
   const plan = planFrom(d) || 'launch';
   const name = (d.user && (d.user.name || d.user.username)) || email.split('@')[0];
+  // Supabase first: a renewal only needs the new billing period there.
+  // A Supabase problem is logged but never blocks opening the customer's account.
+  const usage = await upsertClient({ email, name, plan, membershipId: d.membership_id || '' })
+    .catch((e) => { console.error('supabase', e.message); return { supabase_error: e.message.slice(0, 200) }; });
+  if (d.billing_reason === 'subscription_cycle') return { renewal: true, plan, ...usage };
   const attrs = {
     plan, plan_name: PLANS[plan].name, conversations_limit: PLANS[plan].conversations,
     whop_membership_id: d.membership_id || '', whop_email: email,
@@ -91,7 +149,7 @@ export async function onPayment(d) {
   if (existing) {
     await cw(`/platform/api/v1/accounts/${existing.id}`, 'PATCH', { status: 'active', custom_attributes: attrs });
     await tagMembership(d.membership_id, existing.id);
-    return { reactivated: existing.id, plan };
+    return { reactivated: existing.id, plan, ...usage };
   }
 
   const account = await cw('/platform/api/v1/accounts', 'POST', {
@@ -105,15 +163,18 @@ export async function onPayment(d) {
     body: JSON.stringify({ email, redirect_url: `${CW}/app/login` }),
   });
   await tagMembership(d.membership_id, account.id);
-  return { created: account.id, user: user.id, plan };
+  return { created: account.id, user: user.id, plan, ...usage };
 }
 
 export async function onMembership(d) {
-  const id = d.metadata && d.metadata.chatwoot_account_id;
-  if (!id) return { skipped: 'no chatwoot_account_id' };
   const off = ['canceled', 'expired', 'completed', 'unresolved'].includes(d.status);
   const on = ['active', 'trialing'].includes(d.status);
   if (!off && !on) return { skipped: d.status };
+  // The bot stops replying for a cancelled client (Supabase status), and starts again if they come back.
+  const sbStatus = await setClientStatus(d.id, off ? 'cancelled' : 'active')
+    .catch((e) => { console.error('supabase', e.message); return 'error'; });
+  const id = d.metadata && d.metadata.chatwoot_account_id;
+  if (!id) return { skipped: 'no chatwoot_account_id', supabase: sbStatus };
   await cw(`/platform/api/v1/accounts/${id}`, 'PATCH', { status: off ? 'suspended' : 'active' });
   return { account: id, status: off ? 'suspended' : 'active' };
 }
