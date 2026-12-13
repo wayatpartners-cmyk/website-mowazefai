@@ -28,6 +28,8 @@
         <a class="btn btn-ghost btn-block" href="{{BUY:launch}}" data-start="plan-launch">اشترك بانطلاقة</a>
         <ul>
           <li>{{i:check}} <b>600</b> محادثة بالشهر</li>
+          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
+          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
           <li>{{i:check}} وكيل AI واحد</li>
           <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
           <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
@@ -45,6 +47,8 @@
         <a class="btn btn-ghost btn-block" href="{{BUY:core}}" data-start="plan-core">اشترك بأساس</a>
         <ul>
           <li>{{i:check}} <b>1,350</b> محادثة بالشهر</li>
+          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
+          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
           <li>{{i:check}} وكيل AI واحد</li>
           <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
           <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
@@ -62,6 +66,8 @@
         <a class="btn btn-ghost btn-block" href="{{BUY:pro}}" data-start="plan-pro">اشترك بمحترف</a>
         <ul>
           <li>{{i:check}} <b>2,900</b> محادثة بالشهر</li>
+          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
+          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
           <li>{{i:check}} وكيل AI واحد</li>
           <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
           <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
@@ -81,6 +87,8 @@
         <a class="btn btn-primary btn-block" href="{{BUY:growth}}" data-start="plan-growth">اشترك بنمو</a>
         <ul>
           <li>{{i:check}} <b>5,500</b> محادثة بالشهر</li>
+          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
+          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
           <li>{{i:check}} وكيلين AI</li>
           <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
           <li>{{i:check}} رقمين أو صفحتين لكل قناة</li>
@@ -99,6 +107,8 @@
         <a class="btn btn-ghost btn-block" href="{{BUY:scale}}" data-start="plan-scale">اشترك بمؤسسات</a>
         <ul>
           <li>{{i:check}} <b>8,750</b> محادثة بالشهر</li>
+          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
+          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
           <li>{{i:check}} 3 وكلاء AI</li>
           <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
           <li>{{i:check}} 3 أرقام أو صفحات لكل قناة</li>
@@ -109,6 +119,31 @@
         </ul>
       </article>
     </div>
+
+    <div class="conv-compare">
+      <h3>بنحسب المحادثة كاملة، مش كل رد</h3>
+      <p>منصات كثيرة بتحسب كل رد بيبعته البوت، يعني زبون سأل 5 أسئلة بياخد 5 من رصيدك. عنا كل رسائل الزبون خلال 24 ساعة محادثة وحدة، مهما كثرت.</p>
+      <div class="cc-grid">
+        <div class="cc-them"><small>منصة بتحسب بالرد، $49</small><b>600 رد</b><span>≈ 120 زبون بالشهر</span></div>
+        <div class="cc-us"><small>موظف AI، نفس السعر</small><b>600 محادثة</b><span>= 600 زبون بالشهر</span></div>
+      </div>
+      <p class="cc-note">على أساس 5 ردود بالمحادثة بالمتوسط.</p>
+    </div>
+
+<style>
+.conv-compare { margin: 36px auto 0; max-width: 760px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 20px; padding: 26px; text-align: center; }
+.conv-compare h3 { margin: 0 0 8px; }
+.conv-compare p { margin: 0 auto 16px; max-width: 600px; color: rgba(0,0,0,.7); }
+.cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cc-grid > div { border-radius: 16px; padding: 18px 12px; display: grid; gap: 4px; }
+.cc-them { background: rgba(0,0,0,.04); }
+.cc-us { background: #fff1f2; border: 2px solid var(--accent); }
+.cc-grid b { font-size: 1.6rem; }
+.cc-grid span { font-weight: 600; }
+.cc-us span { color: var(--accent); }
+.conv-compare .cc-note { font-size: .85rem; margin: 12px auto 0; }
+@media (max-width: 520px) { .cc-grid { grid-template-columns: 1fr; } }
+</style>
 
     <div class="pricing-foot">
       <p>{{i:refresh}} <b>استرجاع كامل خلال 7 أيام</b> من أول دفعة، وإلغاء بأي وقت. <a href="/terms#refund">التفاصيل</a></p>
