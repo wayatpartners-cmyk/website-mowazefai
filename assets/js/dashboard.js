@@ -26,7 +26,7 @@
     auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' }
   });
 
-  $('[data-login]').addEventListener('submit', function (e) {
+  $('form[data-login]').addEventListener('submit', function (e) {
     e.preventDefault();
     var email = e.target.email.value.trim();
     var msg = $('[data-login-msg]');
