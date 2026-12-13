@@ -1,0 +1,71 @@
+<!--
+title: الاشتراك والدفع | موظف AI
+description: اشترك بموظف AI وادفع بأمان بالبطاقة أو Apple Pay أو Google Pay، من غير ما تطلع من الموقع.
+path: /checkout
+alt: /checkout
+robots: noindex, nofollow
+-->
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow" data-co-plan-label>الاشتراك</p>
+    <h1 data-co-title>اشترك بموظف AI</h1>
+    <p class="lead">ادفع بأمان بالبطاقة أو Apple Pay أو Google Pay. اشتراك شهري، وبتقدر تلغي بأي وقت.</p>
+  </div>
+</section>
+
+<section class="container co">
+  <div class="co-grid">
+    <aside class="co-card co-summary">
+      <h2 data-co-name>الباقة</h2>
+      <p class="co-price"><b data-co-price></b> <span>/ شهرياً</span></p>
+      <p class="co-note" data-co-convs></p>
+      <ul class="co-list">
+        <li>بعد الدفع بيوصلك على واتساب فورم معلومات شغلك وروابط صفحاتك.</li>
+        <li>بنبني البوت على نظامنا وبتجرّبه بنفسك، وما بيشتغل على صفحاتك إلا بعد ما توافق.</li>
+        <li>بتتابع استهلاكك من <a href="/dashboard">لوحة العميل</a> بنفس الإيميل اللي بتدفع فيه.</li>
+        <li>استرجاع كامل خلال 7 أيام من أول دفعة. <a href="/terms#refund">التفاصيل</a></li>
+      </ul>
+      <div class="co-plans" data-co-plans></div>
+    </aside>
+
+    <div class="co-card co-pay">
+      <div id="checkout" data-co-mount></div>
+      <p class="co-note" data-co-loading>عم نجهّز صفحة الدفع…</p>
+      <div data-co-fallback hidden>
+        <p>إذا ما ظهرت صفحة الدفع، كمّل الدفع من هون:</p>
+        <a class="btn btn-primary btn-block" data-co-fallback-link href="/pricing" rel="noopener">كمّل الدفع</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="co-card co-done" data-co-done hidden>
+    <h2>وصلت دفعتك، أهلاً فيك!</h2>
+    <p>بيوصلك هلأ إيميل تأكيد من Whop. وخلال دقائق بيوصلك على واتساب فورم معلومات شغلك.</p>
+    <div class="co-actions">
+      <a class="btn btn-primary" href="/dashboard">افتح لوحة العميل</a>
+      <a class="btn btn-ghost" href="wa:مرحبا، دفعت اشتراك موظف AI وبدي أبلّش" target="_blank" rel="noopener">احكي معنا على واتساب</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.co { padding-bottom: 72px; }
+.co-grid { display: grid; grid-template-columns: minmax(260px, 380px) 1fr; gap: 20px; align-items: start; }
+@media (max-width: 820px) { .co-grid { grid-template-columns: 1fr; } .co-pay { order: -1; } }
+.co-card { background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 18px; padding: 24px; }
+.co-card h2 { margin: 0 0 8px; }
+.co-price { margin: 0 0 4px; font-size: 1.1rem; }
+.co-price b { font-size: 2rem; }
+.co-note { color: rgba(0,0,0,.6); font-size: .93rem; margin: 6px 0 0; }
+.co-list { margin: 16px 0; padding-inline-start: 18px; display: grid; gap: 8px; }
+.co-plans { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.co-plans a { border: 1px solid rgba(0,0,0,.12); border-radius: 99px; padding: 6px 12px; font-size: .9rem; text-decoration: none; color: inherit; }
+.co-plans a[aria-current="true"] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.co-pay { min-height: 420px; }
+.co-done { max-width: 640px; margin: 0 auto; text-align: center; }
+.co-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+</style>
+<script src="https://cdn.whop.com/elements/amber/elements.js" data-whop-elements defer></script>
+<script src="/assets/js/checkout.js?v={{VERSION}}" defer></script>
