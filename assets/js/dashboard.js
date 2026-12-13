@@ -48,8 +48,14 @@
   function render(u, days) {
     var used = Number(u.conv_used || 0), limit = Number(u.conv_limit || 0);
     var pct = limit > 0 ? Math.min(100, Math.round(used / limit * 100)) : 0;
+    var trial = u.status === 'trial';
+    isTrial = trial;
+    $$('[data-trial]').forEach(function (el) { el.hidden = !trial; });
+    $$('[data-paid-only]').forEach(function (el) { el.hidden = trial; });
+    $$('[data-email]').forEach(function (el) { el.textContent = userEmail; });
+    if (trial) $('[data-bot-approve]').hidden = true;
     $('[data-name]').textContent = u.name;
-    $('[data-plan]').textContent = 'باقة ' + (u.plan_name || u.plan || '');
+    $('[data-plan]').textContent = trial ? 'تجربة مجانية' : 'باقة ' + (u.plan_name || u.plan || '');
     $('[data-used]').textContent = num(used);
     $('[data-limit]').textContent = limit > 0 ? num(limit) : 'بدون حد';
     var bar = $('[data-bar]');
@@ -84,7 +90,13 @@
   var SIM_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-sim';
   var BOT_FIELDS = ['business_name', 'business_type', 'city', 'tone', 'about', 'services', 'prices', 'hours', 'location', 'booking', 'faq', 'rules', 'handoff_contact'];
   var BOT_STATUS = { draft: ['مسودة', ''], approved: ['تمت الموافقة، عم نربطه بصفحاتك', 'is-approved'], live: ['شغّال على صفحاتك', 'is-live'] };
-  var botReady = false, simSession = '', transcript = [], simBusy = false;
+  var botReady = false, simSession = '', transcript = [], simBusy = false, isTrial = false, userEmail = '';
+  var LIMIT_MSG = {
+    trial_limit: 'خلصت ردودك التجريبية العشرة. اشترك من «اختار باقتك» عشان تكمّل وتشغّل البوت على صفحاتك.',
+    daily_limit: 'وصلت حد التجربة لليوم. بتقدر تكمّل بكرا.',
+    inactive: 'اشتراكك موقوف. جدّده من صفحة الباقات عشان ترجع تجرّب.'
+  };
+  function setLeft(n) { if (typeof n === 'number') $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); }); }
 
   function setBotStatus(st) {
     var b = $('[data-bot-status]'); var s = BOT_STATUS[st] || BOT_STATUS.draft;
@@ -112,6 +124,7 @@
       BOT_FIELDS.forEach(function (k) { if (form.elements[k] && c[k] != null) form.elements[k].value = c[k]; });
       setBotStatus(c.status || 'draft');
     });
+    if (isTrial) sb.rpc('use_sim', { p_count: false }).then(function (r) { if (r.data) setLeft(r.data.remaining); });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -146,6 +159,7 @@
       if (!transcript.some(function (m) { return m.role === 'bot'; })) { simMsg('جرّب البوت بمحادثة وحدة على الأقل قبل ما توافق.'); return; }
       if (!window.confirm('متأكد إنك راضي عن ردود البوت؟ بعد الموافقة بنربطه بصفحاتك.')) return;
       sb.rpc('approve_my_bot').then(function (r) {
+        if (r.data && r.data.reason === 'subscribe_first') { location.href = '/pricing'; return; }
         if (r.error || !r.data || !r.data.ok) { simMsg('ما زبطت الموافقة. احفظ معلومات شغلك أول، وجرّب كمان مرة.'); return; }
         setBotStatus('approved');
         simMsg('تمام! وصلتنا موافقتك، ورح نربط البوت بصفحاتك خلال 24 ساعة ونبعتلك لما يشتغل.');
@@ -175,10 +189,12 @@
     var typing = bubble('bot typing', 'عم يكتب…');
     return callSim({ role: 'bot', text: text }).then(function (j) {
       typing.remove(); simBusy = false;
+      if (isTrial) setLeft(j.remaining);
       return say('bot', j.reply || '…');
     }).catch(function (e) {
       typing.remove(); simBusy = false;
-      simMsg(e.message === 'signin' ? 'سجّل دخولك من جديد.' : 'ما قدرنا نوصل للبوت هلأ. جرّب كمان شوي.');
+      if (LIMIT_MSG[e.message] && isTrial) setLeft(0);
+      simMsg(e.message === 'signin' ? 'سجّل دخولك من جديد.' : (LIMIT_MSG[e.message] || 'ما قدرنا نوصل للبوت هلأ. جرّب كمان شوي.'));
       throw e;
     });
   }
@@ -195,7 +211,12 @@
       return say('customer', msg).then(function () { return botReply(msg); }).then(function () {
         setTimeout(function () { autoChat(turn + 1); }, 700);
       });
-    }).catch(function () { typing.remove(); simBusy = false; simMsg('ما قدرنا نكمّل المحادثة التجريبية. جرّب كمان شوي.'); });
+    }).catch(function (e) {
+      typing.remove(); simBusy = false;
+      if (LIMIT_MSG[e.message]) { if (isTrial) setLeft(0); simMsg(LIMIT_MSG[e.message]); return; }
+      if (e.message === 'signin') { simMsg('سجّل دخولك من جديد.'); return; }
+      simMsg('ما قدرنا نكمّل المحادثة التجريبية. جرّب كمان شوي.');
+    });
   }
 
   function load() {
@@ -221,10 +242,10 @@
   }
 
   sb.auth.getSession().then(function (r) {
-    if (r.data && r.data.session) load(); else show('login');
+    if (r.data && r.data.session) { userEmail = (r.data.session.user || {}).email || ''; load(); } else show('login');
   });
   sb.auth.onAuthStateChange(function (event, session) {
-    if (event === 'SIGNED_IN' && session) load();
+    if (event === 'SIGNED_IN' && session) { userEmail = (session.user || {}).email || ''; load(); }
   });
   }
 
