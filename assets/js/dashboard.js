@@ -212,7 +212,7 @@
           setBotStatus('draft');
           newSession();
           var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          autoChat(0, isTrial ? 3 : 4);
+          autoChat(0, isTrial ? 3 : 4, 0);
         });
       });
       types.appendChild(b);
@@ -346,18 +346,18 @@
     });
   }
 
-  function autoChat(turn, max) {
+  function autoChat(turn, max, goal) {
     max = max || 6;
     if (turn >= max) { bubble('note', isTrial ? 'هيك بيرد على زباينك. جرّب إنت اسأله أي سؤال تحت، أو غيّر المعلومات.' : 'خلصت المحادثة التجريبية.'); return; }
     simBusy = true;
     var typing = bubble('customer typing', 'الزبون عم يكتب…');
-    callSim({ role: 'customer', transcript: transcript }).then(function (j) {
+    callSim({ role: 'customer', transcript: transcript, goal: goal }).then(function (j) {
       typing.remove(); simBusy = false;
       var msg = String(j.message || '').trim();
       if (!msg || msg.indexOf('[انتهت]') === 0) { bubble('note', 'الزبون خلّص المحادثة.'); return; }
       msg = msg.replace('[انتهت]', '').trim();
       return say('customer', msg).then(function () { return botReply(msg); }).then(function () {
-        setTimeout(function () { autoChat(turn + 1, max); }, 700);
+        setTimeout(function () { autoChat(turn + 1, max, goal); }, 700);
       });
     }).catch(function (e) {
       typing.remove(); simBusy = false;
