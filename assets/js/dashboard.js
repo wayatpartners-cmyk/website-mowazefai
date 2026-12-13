@@ -87,7 +87,7 @@
     setupBot(u);
     loadFeatures().then(function () {
       setupKb(); applyFollowLock(); setupSimAgents();
-      if (!trial) { setupReports(); setupAgents(); }
+      if (!trial) { setupReports(); setupAgents(); setupWidget(); }
     });
     if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); }
     if (!trial) setupWa();
@@ -788,6 +788,44 @@
     d.appendChild(wa);
     setupWaFor(wa, slot);
     return d;
+  }
+
+  // ---- Chat widget for the client's own website ----
+  var widgetReady = false;
+  function setupWidget() {
+    if (widgetReady) return; widgetReady = true;
+    var f = $('[data-widget-form]'), code = $('[data-widget-code]'), msg = $('[data-widget-msg]'), wkey = '';
+    sb.rpc('my_widget_key').then(function (r) {
+      wkey = (r && r.data) || '';
+      if (wkey) code.value = '<script src="' + location.origin + '/widget.js" data-key="' + wkey + '" async></' + 'script>';
+    });
+    sb.from('bot_configs').select('widget_color,widget_greeting,widget_position').eq('client_id', botClientId).maybeSingle().then(function (r) {
+      var c = (r && r.data) || {};
+      if (c.widget_color) f.elements.widget_color.value = c.widget_color;
+      if (c.widget_position) f.elements.widget_position.value = c.widget_position;
+      if (c.widget_greeting) f.elements.widget_greeting.value = c.widget_greeting;
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var row = { widget_color: f.elements.widget_color.value, widget_position: f.elements.widget_position.value,
+        widget_greeting: f.elements.widget_greeting.value.trim() || null };
+      sb.from('bot_configs').update(row).eq('client_id', botClientId).then(function (r) {
+        msg.textContent = r.error ? 'ما انحفظ: ' + r.error.message : 'انحفظ. التغيير بيظهر على موقعك بأول زيارة جاية.';
+      });
+    });
+    $('[data-widget-copy]').addEventListener('click', function () {
+      code.select();
+      try { navigator.clipboard.writeText(code.value); } catch (e) { try { document.execCommand('copy'); } catch (x) {} }
+      msg.textContent = 'انتسخ. الصقه بموقعك.';
+    });
+    $('[data-widget-preview]').addEventListener('click', function () {
+      if (!wkey) return;
+      var old = document.querySelector('[data-mowazef-widget]'); if (old) old.remove();
+      try { delete window['__mzw_' + wkey]; } catch (e) { window['__mzw_' + wkey] = false; }
+      var s = document.createElement('script'); s.src = '/widget.js?v=' + Date.now(); s.setAttribute('data-key', wkey); s.setAttribute('data-preview', '1');
+      document.body.appendChild(s);
+      msg.textContent = 'الزر تحت على ' + (f.elements.widget_position.value === 'left' ? 'اليسار' : 'اليمين') + '. اكتبله كأنك زائر.';
+    });
   }
 
   // ---- WhatsApp: each client links their own number by scanning a QR code (Evolution API via n8n) ----
