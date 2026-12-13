@@ -89,6 +89,15 @@ robots: noindex, nofollow
       </div>
     </div>
 
+    <div class="dash-card" data-paid-only id="leads">
+      <div class="dash-usage-top">
+        <h3>العملاء المحتملين</h3>
+        <span class="dash-note" data-leads-count></span>
+      </div>
+      <p class="dash-note">كل زبون بيعطي البوت اسمه أو رقمه أو بيطلب حجز أو طلب، بيظهر هون وبيوصلك على واتساب كمان.</p>
+      <ul class="leads" data-leads></ul>
+    </div>
+
     <!-- Bot setup: business info → simulated chat → approve -->
     <div class="dash-card" id="bot">
       <div class="dash-usage-top">
@@ -223,6 +232,13 @@ robots: noindex, nofollow
 .wa-qr { display: flex; justify-content: center; margin: 14px 0; }
 .wa-qr img { width: 260px; height: 260px; border-radius: 12px; border: 1px solid rgba(0,0,0,.1); background: #fff; }
 .dash-badge.is-wa { background: #e7f6ec; color: #1d7a3e; }
+.leads { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.leads li { border: 1px solid rgba(0,0,0,.08); border-radius: 12px; padding: 10px 14px; }
+.leads li span { color: rgba(0,0,0,.55); font-size: .85rem; }
+.leads li p { margin: 4px 0; }
+.leads li a { font-weight: 600; font-size: .9rem; }
+.leads li.leads-empty { color: rgba(0,0,0,.55); border-style: dashed; }
+.sim-chat .m.note.lead { background: #fff8e1; color: #7a5b00; border-radius: 10px; padding: 6px 10px; max-width: 92%; }
 .dash-perks { margin: 12px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: rgba(0,0,0,.75); }
 .dash-trial { border-color: rgba(232,163,23,.5); background: #fffaf0; }
 .dash-connect { gap: 10px; }
