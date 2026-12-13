@@ -323,6 +323,36 @@ robots: noindex, nofollow
       <p class="dash-note" data-wa-msg role="status"></p>
     </div>
 
+    <div class="dash-card" data-paid-only id="web-widget">
+      <h3>البوت على موقعك</h3>
+      <p class="dash-note">نفس البوت بيرد على زوار موقعك الإلكتروني: بيجاوب، بيسجّل العملاء المحتملين، وبيحجز مواعيد. انسخ السطر تحت وحطه بموقعك مرة وحدة.</p>
+      <form class="dash-form" data-widget-form>
+        <div class="dash-fields">
+          <label>اللون<input class="field" type="color" name="widget_color" value="#e8443a"></label>
+          <label>مكان الزر
+            <select class="field" name="widget_position"><option value="right">يمين تحت</option><option value="left">يسار تحت</option></select>
+          </label>
+        </div>
+        <label>أول رسالة بيشوفها الزائر<input class="field" name="widget_greeting" maxlength="200" placeholder="أهلين 👋 كيف بنقدر نساعدك؟"></label>
+        <div class="dash-actions">
+          <button class="btn btn-primary" type="submit">احفظ</button>
+          <button class="btn btn-ghost" type="button" data-widget-preview>شوف كيف بيطلع</button>
+          <span class="dash-note" data-widget-msg role="status"></span>
+        </div>
+      </form>
+      <label class="dash-label">الكود<textarea class="field ltr" rows="2" readonly data-widget-code></textarea></label>
+      <div class="dash-actions"><button class="btn btn-ghost" type="button" data-widget-copy>انسخ الكود</button></div>
+      <details class="kb-paste">
+        <summary>وين بحطه؟</summary>
+        <ul class="dash-steps">
+          <li><b>ووردبريس:</b> نزّل إضافة WPCode، بعدين «Header &amp; Footer»، والصق الكود بخانة Footer.</li>
+          <li><b>Wix:</b> الإعدادات، بعدين «Custom Code»، بعدين «Add Code»، والصقه وخلّيه «Body - end» على كل الصفحات.</li>
+          <li><b>Shopify:</b> Online Store، بعدين Themes، بعدين Edit code، افتح theme.liquid والصقه قبل &lt;/body&gt;.</li>
+          <li><b>أي موقع ثاني:</b> الصقه قبل &lt;/body&gt; بكل صفحة، أو ابعته للمبرمج تبعك.</li>
+        </ul>
+      </details>
+    </div>
+
     <div class="dash-card" data-paid-only id="connect">
       <h3>كيف نربط البوت بصفحاتك</h3>
       <ol class="dash-steps dash-connect">
