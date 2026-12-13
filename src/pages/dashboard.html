@@ -1,0 +1,111 @@
+<!--
+title: لوحة العميل | موظف AI
+description: تابع استهلاك باقتك ومحادثات بوتك على موظف AI.
+path: /dashboard
+alt: /dashboard
+robots: noindex, nofollow
+-->
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <h1>لوحة العميل</h1>
+    <p class="lead" data-dash-sub>تابع استهلاك باقتك ومحادثات البوت تبعك.</p>
+  </div>
+</section>
+
+<section class="container dash">
+
+  <!-- Sign in -->
+  <div class="dash-card" data-view="login" hidden>
+    <h2>سجّل دخولك</h2>
+    <p>اكتب الإيميل اللي دفعت فيه، وبنبعتلك رابط دخول. ما في كلمة سر.</p>
+    <form class="dash-login" data-login>
+      <input class="field" type="email" name="email" required autocomplete="email" placeholder="name@example.com" aria-label="الإيميل">
+      <button class="btn btn-primary" type="submit">ابعتلي رابط الدخول</button>
+    </form>
+    <p class="dash-msg" data-login-msg role="status" hidden></p>
+  </div>
+
+  <!-- No subscription on this email -->
+  <div class="dash-card" data-view="none" hidden>
+    <h2>ما لقينا اشتراك على هاد الإيميل</h2>
+    <p>تأكد إنك داخل بنفس الإيميل اللي دفعت فيه على Whop. إذا لسا ما اشتركت، اختار باقتك من صفحة الأسعار.</p>
+    <div class="dash-actions">
+      <a class="btn btn-primary" href="/pricing">شوف الباقات</a>
+      <button class="btn btn-ghost" type="button" data-signout>دخول بإيميل ثاني</button>
+    </div>
+  </div>
+
+  <!-- Dashboard -->
+  <div data-view="app" hidden>
+    <div class="dash-head">
+      <div>
+        <p class="eyebrow" data-plan></p>
+        <h2 data-name></h2>
+      </div>
+      <button class="btn btn-ghost" type="button" data-signout>تسجيل خروج</button>
+    </div>
+
+    <div class="dash-card">
+      <div class="dash-usage-top">
+        <h3>المحادثات هالشهر</h3>
+        <p class="dash-big"><b data-used>0</b> من <span data-limit>0</span></p>
+      </div>
+      <div class="dash-bar" role="progressbar" aria-label="استهلاك الباقة" aria-valuemin="0" data-bar><span data-bar-fill></span></div>
+      <p class="dash-note" data-remaining></p>
+      <p class="dash-note">المحادثة هي كل رسائل نفس الشخص خلال 24 ساعة. إذا رجع بعد 24 ساعة، بتنحسب محادثة جديدة.</p>
+    </div>
+
+    <div class="dash-grid">
+      <div class="dash-card">
+        <h3>الاشتراك</h3>
+        <dl class="dash-dl">
+          <dt>الحالة</dt><dd data-status></dd>
+          <dt>بتتجدد الباقة</dt><dd data-renew></dd>
+        </dl>
+        <div class="dash-actions">
+          <a class="btn btn-primary" href="/pricing">ترقية الباقة</a>
+          <a class="btn btn-ghost" href="https://whop.com/@me/settings/memberships/" target="_blank" rel="noopener">إدارة الدفع</a>
+        </div>
+      </div>
+      <div class="dash-card">
+        <h3>آخر 14 يوم</h3>
+        <div class="dash-days" data-days></div>
+      </div>
+    </div>
+
+    <p class="dash-note">بدك مساعدة؟ <a href="wa:مرحبا، عندي سؤال عن لوحة العميل" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
+  </div>
+
+  <p class="dash-msg" data-error role="alert" hidden></p>
+</section>
+</main>
+
+<style>
+.dash { padding-bottom: 72px; max-width: 880px; }
+.dash-card { background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 18px; padding: 24px; margin-bottom: 18px; }
+.dash-card h2, .dash-card h3 { margin: 0 0 10px; }
+.dash-login { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.dash-login .field { flex: 1 1 240px; }
+.dash-msg { margin-top: 12px; }
+.dash-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.dash-head h2 { margin: 4px 0 0; }
+.dash-usage-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.dash-big { font-size: 1.15rem; margin: 0; }
+.dash-big b { font-size: 2rem; }
+.dash-bar { height: 14px; border-radius: 99px; background: rgba(0,0,0,.07); overflow: hidden; margin: 14px 0 10px; }
+.dash-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .6s; }
+.dash-bar.is-warn span { background: #E8A317; }
+.dash-note { color: rgba(0,0,0,.6); font-size: .93rem; margin: 6px 0 0; }
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.dash-grid .dash-card { margin-bottom: 0; }
+.dash-dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin: 0 0 16px; }
+.dash-dl dt { color: rgba(0,0,0,.6); }
+.dash-dl dd { margin: 0; font-weight: 600; }
+.dash-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.dash-days { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding-top: 10px; }
+.dash-days div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; font-size: .72rem; color: rgba(0,0,0,.55); }
+.dash-days i { display: block; width: 100%; min-height: 2px; background: var(--accent); opacity: .85; border-radius: 4px 4px 0 0; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
+<script src="/assets/js/dashboard.js?v={{VERSION}}" defer></script>
