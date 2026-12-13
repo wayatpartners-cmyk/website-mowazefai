@@ -85,6 +85,7 @@
     });
     show('app');
     setupBot(u);
+    if (!trial) loadLeads(u.client_id);
     if (!trial) setupWa();
   }
 
@@ -264,6 +265,32 @@
     });
   }
 
+  // ---- Leads the bot captured (bot_leads; Row Level Security shows only this client's) ----
+  function loadLeads(cid) {
+    sb.from('bot_leads').select('name,phone,request,channel,created_at').eq('client_id', cid)
+      .order('created_at', { ascending: false }).limit(30).then(function (r) {
+        var box = $('[data-leads]'); box.textContent = '';
+        var rows = (r && r.data) || [];
+        $('[data-leads-count]').textContent = rows.length ? 'آخر ' + num(rows.length) : '';
+        if (!rows.length) {
+          var e = document.createElement('li'); e.className = 'leads-empty';
+          e.textContent = 'لسا ما في. أول ما زبون يعطي البوت اسمه أو رقمه، بيظهر هون.';
+          box.appendChild(e); return;
+        }
+        rows.forEach(function (l) {
+          var li = document.createElement('li');
+          var top = document.createElement('div');
+          var b = document.createElement('b'); b.textContent = l.name || 'بدون اسم'; top.appendChild(b);
+          var t = document.createElement('span'); t.textContent = ' · ' + (l.channel || '') + ' · ' + fmtDate(l.created_at); top.appendChild(t);
+          li.appendChild(top);
+          if (l.request) { var q = document.createElement('p'); q.textContent = l.request; li.appendChild(q); }
+          var ph = String(l.phone || '').replace(/\D/g, '');
+          if (ph) { var a = document.createElement('a'); a.href = 'https://wa.me/' + ph; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'كلّمه على واتساب (' + ph + ')'; li.appendChild(a); }
+          box.appendChild(li);
+        });
+      });
+  }
+
   // ---- WhatsApp: each client links their own number by scanning a QR code (Evolution API via n8n) ----
   var WA_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-wa';
   var waReady = false, waTimer = null;
@@ -337,7 +364,12 @@
     return callSim({ role: 'bot', text: text }).then(function (j) {
       typing.remove(); simBusy = false;
       if (isTrial) setLeft(j.remaining);
-      return say('bot', j.reply || '…');
+      return say('bot', j.reply || '…').then(function () {
+        var L = j.lead;
+        if (L && (L.name || L.phone || L.request)) {
+          bubble('note lead', '📋 هون البوت سجّل عميل محتمل وبيبعتلك إياه على واتساب: ' + [L.name, L.phone, L.request].filter(Boolean).join(' · '));
+        }
+      });
     }).catch(function (e) {
       typing.remove(); simBusy = false;
       if (LIMIT_MSG[e.message] && isTrial) setLeft(0);
