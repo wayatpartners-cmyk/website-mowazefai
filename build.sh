@@ -24,12 +24,12 @@ PHONE_DISPLAY="+962 6 523 6672"
 PHONE_TEL="+96265236672"
 EMAIL="info@mowazefai.com"
 BOOKING_URL="https://wa.me/962789811729"   # Demo bot on WhatsApp (try the bot). No calls.
-# Whop checkout links per plan (paste each plan's checkout URL). Empty = button opens the intake form with that plan.
-CHECKOUT_LAUNCH="https://whop.com/aya-academy/mowazef-ai-launch/"
-CHECKOUT_CORE="https://whop.com/aya-academy/mowazef-ai-core/"
-CHECKOUT_PRO="https://whop.com/aya-academy/mowazef-ai-pro/"
-CHECKOUT_GROWTH="https://whop.com/aya-academy/mowazef-ai-growth/"
-CHECKOUT_SCALE="https://whop.com/aya-academy/mowazef-ai-scale/"
+# Plan buttons open the in-site checkout (/checkout, Whop embedded). Empty = button opens the intake form with that plan.
+CHECKOUT_LAUNCH="/checkout?plan=launch"
+CHECKOUT_CORE="/checkout?plan=core"
+CHECKOUT_PRO="/checkout?plan=pro"
+CHECKOUT_GROWTH="/checkout?plan=growth"
+CHECKOUT_SCALE="/checkout?plan=scale"
 META_PIXEL_ID="1147993700942138"   # Meta Pixel ID (digits only). Empty = Pixel not loaded at all.
 META_DOMAIN_VERIFY=""   # Meta Business Manager > Brand safety > Domains > "Meta-tag" code (only the content value). Empty = no tag.
 GA_ID=""           # Google Analytics 4 Measurement ID (G-XXXXXXX). Empty = GA not loaded.
