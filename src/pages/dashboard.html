@@ -160,11 +160,79 @@ robots: noindex, nofollow
       <label>أسئلة متكررة وأجوبتها<textarea class="field" name="faq" rows="5" placeholder="س: في توصيل؟ ج: آه، لكل عمّان بدينارين" maxlength="6000"></textarea></label>
       <label>قواعد خاصة للبوت<textarea class="field" name="rules" rows="3" placeholder="مثلاً: لا تعطي خصومات، وحوّل أي سؤال طبي للدكتور" maxlength="2000"></textarea></label>
       <label>لمين يحوّل البوت لما ما يعرف الجواب؟<input class="field" name="handoff_contact" placeholder="الاسم ورقم الواتساب" maxlength="200"></label>
+      <fieldset class="dash-book">
+        <legend>حجز المواعيد التلقائي</legend>
+        <label class="dash-check"><input type="checkbox" name="booking_enabled"> البوت بيحجز مواعيد بجدولك لحاله</label>
+        <div data-book-fields hidden>
+          <p class="dash-note">اختار أيام الدوام وساعاته. البوت بيعرض على الزبون الأوقات الفاضية بس، وبيحجزها وبيبعتلك إياها على واتساب.</p>
+          <div class="wh" data-wh></div>
+          <div class="dash-fields">
+            <label>مدة الموعد
+              <select class="field" name="slot_minutes"><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30" selected>30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option></select>
+            </label>
+            <label>كم زبون بنفس الوقت<input class="field" type="number" name="slot_capacity" min="1" max="20" value="1"></label>
+          </div>
+        </div>
+      </fieldset>
       <div class="dash-actions">
         <button class="btn btn-primary" type="submit">احفظ المعلومات</button>
         <span class="dash-note" data-bot-saved role="status"></span>
       </div>
     </form>
+
+    <div class="dash-card" data-paid-only id="appointments">
+      <div class="dash-usage-top">
+        <h3>المواعيد الجاية</h3>
+        <span class="dash-note" data-appts-count></span>
+      </div>
+      <p class="dash-note">المواعيد اللي حجزها البوت. فعّل الحجز من «معلومات شغلك» تحت.</p>
+      <ul class="leads" data-appts></ul>
+    </div>
+
+    <div class="dash-card" data-paid-only id="team">
+      <h3>فريقك</h3>
+      <p class="dash-note">ضيف موظفينك وبيوصلهم إيميل يعملوا فيه كلمة سر. بيشوفوا محادثات واتساب وبيردوا عليها من تطبيق Chatwoot أو من <a href="https://chat.mowazefai.com/app/login" target="_blank" rel="noopener">chat.mowazefai.com</a>. لما موظف يرد على زبون، البوت بيسكت عن هالزبون ساعة.</p>
+      <ul class="leads" data-team></ul>
+      <form class="dash-inline" data-team-form>
+        <input class="field" name="name" placeholder="اسم الموظف" maxlength="80" required>
+        <input class="field" type="email" name="email" placeholder="إيميله" maxlength="120" required>
+        <button class="btn btn-primary" type="submit">ضيف موظف</button>
+      </form>
+      <p class="dash-note" data-team-msg role="status"></p>
+    </div>
+
+    <div class="dash-card" data-paid-only id="integrations">
+      <h3>التكاملات</h3>
+      <div class="int-block">
+        <h4>Google Sheets</h4>
+        <p class="dash-note">جدول بيتحدّث لحاله بالعملاء المحتملين والمواعيد. افتح Google Sheets جديد، والصق هالمعادلة بأول خانة (A1).</p>
+        <div class="dash-actions"><button class="btn btn-ghost" type="button" data-sheets>اعرض رابط Google Sheets</button></div>
+        <div data-sheets-box hidden>
+          <label class="dash-label">العملاء المحتملين<input class="field ltr" readonly data-sheet-leads></label>
+          <label class="dash-label">المواعيد<input class="field ltr" readonly data-sheet-appts></label>
+          <p class="dash-note">أو نزّل ملف Excel: <a data-dl-leads href="#">العملاء</a> · <a data-dl-appts href="#">المواعيد</a>. الرابط خاص فيك، لا تشاركه.</p>
+        </div>
+      </div>
+      <form class="int-block" data-int-form>
+        <h4>ربط الـCRM</h4>
+        <p class="dash-note">كل عميل محتمل جديد بيوصل لنظامك لحاله. عبّي اللي بتستعمله بس.</p>
+        <label class="dash-label">HubSpot: مفتاح Private App<input class="field ltr" type="password" name="hubspot_token" autocomplete="off" placeholder="pat-..."></label>
+        <p class="dash-note">من HubSpot: الإعدادات، بعدين Integrations، بعدين Private Apps. اعمل App بصلاحية crm.objects.contacts.write، وانسخ المفتاح.</p>
+        <div class="dash-fields">
+          <label class="dash-label">Odoo: رابط النظام<input class="field ltr" name="odoo_url" placeholder="https://yourcompany.odoo.com"></label>
+          <label class="dash-label">Odoo: اسم قاعدة البيانات<input class="field ltr" name="odoo_db" placeholder="yourcompany"></label>
+          <label class="dash-label">Odoo: إيميل الدخول<input class="field ltr" name="odoo_login" autocomplete="off"></label>
+          <label class="dash-label">Odoo: مفتاح API<input class="field ltr" type="password" name="odoo_key" autocomplete="off"></label>
+        </div>
+        <label class="dash-label">Zoho أو أي نظام ثاني: رابط Webhook<input class="field ltr" name="webhook_url" placeholder="https://flow.zoho.com/..."></label>
+        <p class="dash-note">لـZoho CRM: اعمل Flow بـZoho Flow أوله «Webhook» وآخره «Create Lead»، والصق رابط الـWebhook هون. نفس الإشي مع Make أو Zapier.</p>
+        <div class="dash-actions">
+          <button class="btn btn-primary" type="submit">احفظ التكاملات</button>
+          <button class="btn btn-ghost" type="button" data-int-test>جرّب الربط</button>
+        </div>
+        <p class="dash-note" data-int-msg role="status"></p>
+      </form>
+    </div>
 
     <div class="dash-card" data-paid-only id="whatsapp">
       <div class="dash-usage-top">
@@ -239,6 +307,21 @@ robots: noindex, nofollow
 .leads li a { font-weight: 600; font-size: .9rem; }
 .leads li.leads-empty { color: rgba(0,0,0,.55); border-style: dashed; }
 .sim-chat .m.note.lead { background: #fff8e1; color: #7a5b00; border-radius: 10px; padding: 6px 10px; max-width: 92%; }
+.dash-book { border: 1px solid rgba(0,0,0,.1); border-radius: 14px; padding: 12px 14px 14px; margin: 16px 0 0; }
+.dash-book legend { font-weight: 700; padding: 0 6px; }
+.dash-check { display: flex !important; align-items: center; gap: 8px; font-weight: 600; }
+.wh { display: grid; gap: 6px; margin: 8px 0; }
+.wh-row { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 8px; align-items: center; }
+.wh-row label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; }
+.wh-row input[type=time] { padding: 6px 8px; }
+.dash-inline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.dash-inline .field { flex: 1 1 180px; }
+.int-block { border-top: 1px solid rgba(0,0,0,.08); padding-top: 14px; margin-top: 14px; }
+.int-block h4 { margin: 0 0 6px; }
+.dash-label { display: grid; gap: 6px; margin-top: 10px; font-weight: 600; font-size: .95rem; }
+.field.ltr { direction: ltr; text-align: left; }
+.leads li button { margin-inline-start: 8px; }
+.sim-chat .m.note.book { background: #e8f5e9; color: #1d5e2e; border-radius: 10px; padding: 6px 10px; max-width: 92%; }
 .dash-perks { margin: 12px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: rgba(0,0,0,.75); }
 .dash-trial { border-color: rgba(232,163,23,.5); background: #fffaf0; }
 .dash-connect { gap: 10px; }
