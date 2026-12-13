@@ -559,7 +559,11 @@
     if (cur) out.push(cur);
     return out;
   }
-  function mb(b) { var m = Number(b || 0) / 1048576; return (m < 10 ? m.toFixed(1) : Math.round(m)).toString().replace('.0', '') + ' MB'; }
+  function mb(b) {
+    var n = Number(b || 0);
+    if (n < 1048576) return Math.max(n ? 1 : 0, Math.round(n / 1024)) + ' KB';
+    var m = n / 1048576; return (m < 10 ? m.toFixed(1) : Math.round(m)).toString().replace('.0', '') + ' MB';
+  }
   function kbMsg(t) { $('[data-kb-msg]').textContent = t || ''; }
   function kbAdd(name, bytes, text) {
     var c = chunks(text);
