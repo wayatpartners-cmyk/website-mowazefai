@@ -13,6 +13,10 @@
   var q = new URLSearchParams(location.search);
   var key = PLANS[q.get('plan')] ? q.get('plan') : 'core';
   var plan = PLANS[key];
+  // Set by the dashboard: ties this payment to the account the customer tried the bot on.
+  var clientKey = '';
+  try { clientKey = localStorage.getItem('mz_client_key') || ''; } catch (e) {}
+  if (!/^c_[a-z0-9_]{4,40}$/.test(clientKey)) clientKey = '';
 
   // Back from an off-site step (3D Secure, bank page): Whop adds ?status=…
   var status = q.get('status');
@@ -57,7 +61,7 @@
     try {
       var checkout = window.WhopElements().checkout.create({
         plan: plan.id,
-        metadata: { source: 'mowazefai.com', plan_key: key },
+        metadata: clientKey ? { source: 'mowazefai.com', plan_key: key, client_key: clientKey } : { source: 'mowazefai.com', plan_key: key },
         returnUrl: location.origin + '/checkout?plan=' + key,
         onComplete: function (c) { if (c && c.result === 'payment') done(); }
       });
