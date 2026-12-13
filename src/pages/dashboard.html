@@ -1,6 +1,6 @@
 <!--
 title: لوحة العميل | موظف AI
-description: تابع استهلاك باقتك ومحادثات بوتك على موظف AI.
+description: جرّب بوت موظف AI على معلومات شغلك ببلاش، وتابع باقتك ومحادثاتك.
 path: /dashboard
 alt: /dashboard
 robots: noindex, nofollow
@@ -9,7 +9,7 @@ robots: noindex, nofollow
 <section class="page-hero">
   <div class="container">
     <h1>لوحة العميل</h1>
-    <p class="lead" data-dash-sub>تابع استهلاك باقتك ومحادثات البوت تبعك.</p>
+    <p class="lead" data-dash-sub>جرّب بوتك على معلومات شغلك ببلاش، وتابع باقتك ومحادثاتك من مكان واحد.</p>
   </div>
 </section>
 
@@ -17,19 +17,24 @@ robots: noindex, nofollow
 
   <!-- Sign in -->
   <div class="dash-card" data-view="login" hidden>
-    <h2>سجّل دخولك</h2>
-    <p>اكتب الإيميل اللي دفعت فيه، وبنبعتلك رابط دخول. ما في كلمة سر.</p>
+    <h2>ابدأ تجربتك المجانية</h2>
+    <p>اكتب إيميلك وبنبعتلك رابط دخول، وحسابك بينعمل لحاله. ما في كلمة سر ولا بطاقة. إذا مشترك، ادخل بنفس الإيميل اللي دفعت فيه.</p>
+    <ul class="dash-perks">
+      <li>بوت بيحكي عن شغلك إنت: خدماتك وأسعارك ودوامك.</li>
+      <li>10 ردود تجريبية ببلاش، إنت بتحكي معه أو زبون افتراضي بيحكي معه.</li>
+      <li>إذا عجبك، بتشترك وبنشغّله على واتساب وإنستغرام وفيسبوك تبعك.</li>
+    </ul>
     <form class="dash-login" data-login>
       <input class="field" type="email" name="email" required autocomplete="email" placeholder="name@example.com" aria-label="الإيميل">
-      <button class="btn btn-primary" type="submit">ابعتلي رابط الدخول</button>
+      <button class="btn btn-primary" type="submit">ابعتلي الرابط</button>
     </form>
     <p class="dash-msg" data-login-msg role="status" hidden></p>
   </div>
 
   <!-- No subscription on this email -->
   <div class="dash-card" data-view="none" hidden>
-    <h2>ما لقينا اشتراك على هاد الإيميل</h2>
-    <p>تأكد إنك داخل بنفس الإيميل اللي دفعت فيه على Whop. إذا لسا ما اشتركت، اختار باقتك من صفحة الأسعار.</p>
+    <h2>حسابك عم يتجهّز</h2>
+    <p>حدّث الصفحة بعد ثواني. إذا ضلّت هيك، احكي معنا على واتساب.</p>
     <div class="dash-actions">
       <a class="btn btn-primary" href="/pricing">شوف الباقات</a>
       <button class="btn btn-ghost" type="button" data-signout>دخول بإيميل ثاني</button>
@@ -46,7 +51,16 @@ robots: noindex, nofollow
       <button class="btn btn-ghost" type="button" data-signout>تسجيل خروج</button>
     </div>
 
-    <div class="dash-card">
+    <div class="dash-card dash-trial" data-trial hidden>
+      <h3>إنت بالتجربة المجانية</h3>
+      <p>ضايلك <b data-trial-left>10</b> من 10 ردود تجريبية. عبّي معلومات شغلك تحت وجرّب البوت، ولما تكون جاهز اشترك ونشغّله على صفحاتك.</p>
+      <div class="dash-actions">
+        <a class="btn btn-primary" href="/pricing">اختار باقتك</a>
+      </div>
+      <p class="dash-note">ادفع بنفس الإيميل اللي داخل فيه هون (<span data-email></span>) عشان يتحوّل حسابك لحاله.</p>
+    </div>
+
+    <div class="dash-card" data-paid-only>
       <div class="dash-usage-top">
         <h3>المحادثات هالشهر</h3>
         <p class="dash-big"><b data-used>0</b> من <span data-limit>0</span></p>
@@ -56,7 +70,7 @@ robots: noindex, nofollow
       <p class="dash-note">المحادثة هي كل رسائل نفس الشخص خلال 24 ساعة. إذا رجع بعد 24 ساعة، بتنحسب محادثة جديدة.</p>
     </div>
 
-    <div class="dash-grid">
+    <div class="dash-grid" data-paid-only>
       <div class="dash-card">
         <h3>الاشتراك</h3>
         <dl class="dash-dl">
@@ -66,6 +80,7 @@ robots: noindex, nofollow
         <div class="dash-actions">
           <a class="btn btn-primary" href="/pricing">ترقية الباقة</a>
           <a class="btn btn-ghost" href="https://whop.com/@me/settings/memberships/" target="_blank" rel="noopener">إدارة الدفع</a>
+          <a class="btn btn-ghost" href="https://chat.mowazefai.com/app/login" target="_blank" rel="noopener">افتح المحادثات</a>
         </div>
       </div>
       <div class="dash-card">
@@ -83,7 +98,8 @@ robots: noindex, nofollow
       <ol class="dash-steps">
         <li>عبّي معلومات شغلك تحت واحفظها.</li>
         <li>جرّب البوت: احكي معه كأنك زبون، أو خلّي زبون افتراضي يحكي معه.</li>
-        <li>إذا عجبك، اكبس «موافق، شغّل البوت» وبنربطه بصفحاتك.</li>
+        <li data-paid-only>إذا عجبك، اكبس «موافق، شغّل البوت» وبنربطه بصفحاتك.</li>
+        <li data-trial hidden>إذا عجبك، اشترك وبنربطه بصفحاتك.</li>
       </ol>
     </div>
 
@@ -131,8 +147,19 @@ robots: noindex, nofollow
       <div class="dash-actions">
         <button class="btn btn-ghost" type="button" data-sim-auto>خلّي زبون افتراضي يحكي معه</button>
         <button class="btn btn-primary" type="button" data-bot-approve>موافق، شغّل البوت</button>
+        <a class="btn btn-primary" href="/pricing" data-trial hidden>اشترك وشغّل البوت</a>
       </div>
       <p class="dash-note" data-sim-msg role="status"></p>
+    </div>
+
+    <div class="dash-card" data-paid-only id="connect">
+      <h3>كيف نربط البوت بصفحاتك</h3>
+      <ol class="dash-steps dash-connect">
+        <li><b>فيسبوك وإنستغرام:</b> من Meta Business Suite افتح الإعدادات، بعدين «الأشخاص»، وضيف <span dir="ltr">aya986411@gmail.com</span> بصلاحية كاملة على صفحة فيسبوك وحساب إنستغرام. حساب إنستغرام لازم يكون احترافي (Business) ومربوط بالصفحة.</li>
+        <li><b>واتساب:</b> بنبعتلك رمز QR على واتساب. افتح واتساب بزنس على التلفون، بعدين «الأجهزة المرتبطة»، بعدين «ربط جهاز»، وامسح الرمز. رقمك بضل معك وبتقدر ترد منه عادي.</li>
+        <li><b>جرّب ووافق:</b> جرّب البوت فوق، واكبس «موافق، شغّل البوت».</li>
+        <li><b>بنشغّله ونبعتلك:</b> بنربطه خلال 24 ساعة. بعدها بتشوف كل المحادثات وبترد بنفسك وقت ما بدك من تطبيق Chatwoot.</li>
+      </ol>
     </div>
 
     <p class="dash-note">بدك مساعدة؟ <a href="wa:مرحبا، عندي سؤال عن لوحة العميل" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
@@ -170,6 +197,9 @@ robots: noindex, nofollow
 .dash-badge { border-radius: 99px; padding: 4px 12px; font-size: .85rem; font-weight: 600; background: rgba(0,0,0,.06); }
 .dash-badge.is-approved { background: #e7f6ec; color: #1d7a3e; }
 .dash-badge.is-live { background: #e6f0ff; color: #1f5fbf; }
+.dash-perks { margin: 12px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: rgba(0,0,0,.75); }
+.dash-trial { border-color: rgba(232,163,23,.5); background: #fffaf0; }
+.dash-connect { gap: 10px; }
 .dash-steps { margin: 6px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; }
 .dash-form label { display: grid; gap: 6px; margin-top: 12px; font-weight: 600; font-size: .95rem; }
 .dash-form textarea.field { resize: vertical; font-weight: 400; }
