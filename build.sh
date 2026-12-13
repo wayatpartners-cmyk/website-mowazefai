@@ -23,7 +23,7 @@ WA_NUMBER="96265236672"
 PHONE_DISPLAY="+962 6 523 6672"
 PHONE_TEL="+96265236672"
 EMAIL="info@mowazefai.com"
-BOOKING_URL="https://calendar.app.google/QCg3ed2EMQw46RcA7"   # Google Calendar booking page (discovery call)
+BOOKING_URL="https://wa.me/962789811729"   # Demo bot on WhatsApp (try the bot). No calls.
 # Whop checkout links per plan (paste each plan's checkout URL). Empty = button opens the intake form with that plan.
 CHECKOUT_LAUNCH="https://whop.com/aya-academy/mowazef-ai-launch/"
 CHECKOUT_CORE="https://whop.com/aya-academy/mowazef-ai-core/"
@@ -35,7 +35,7 @@ META_DOMAIN_VERIFY=""   # Meta Business Manager > Brand safety > Domains > "Meta
 GA_ID=""           # Google Analytics 4 Measurement ID (G-XXXXXXX). Empty = GA not loaded.
 VERSION="$(date +%Y%m%d%H%M)"
 # Inlined into every page so the stylesheet never blocks first paint (comments and indentation stripped).
-CSS="$(perl -0pe 's|/\*.*?\*/||gs; s/^[ \t]+//mg; s/\n{2,}/\n/g' assets/css/site.css)"
+CSS="$(node -e 'process.stdout.write(require("fs").readFileSync("assets/css/site.css","utf8").replace(/\/\*[\s\S]*?\*\//g,"").replace(/^[ \t]+/gm,"").replace(/\n{2,}/g,"\n"))')"
 FONTS_AR="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap"
 FONTS_EN="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Manrope:wght@300;400;500;600;700&display=swap"
 
