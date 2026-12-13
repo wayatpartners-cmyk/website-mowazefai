@@ -85,7 +85,14 @@ async function sb(path, method = 'GET', body, prefer) {
   return text ? JSON.parse(text) : null;
 }
 
-async function findClient(membershipId, email) {
+async function findClient(membershipId, email, clientKey) {
+  email = email ? String(email).trim().toLowerCase() : email;
+  // The site's checkout sends the dashboard account's client_key, so a payment made with
+  // another email still upgrades the account the customer tried the bot on.
+  if (clientKey && /^c_[a-z0-9_]{4,40}$/.test(clientKey)) {
+    const k = await sb(`clients?select=id,client_key&client_key=eq.${encodeURIComponent(clientKey)}&limit=1`);
+    if (k && k[0]) return k[0];
+  }
   if (membershipId) {
     const a = await sb(`clients?select=id,client_key&whop_membership_id=eq.${encodeURIComponent(membershipId)}&limit=1`);
     if (a && a[0]) return a[0];
@@ -98,17 +105,17 @@ async function findClient(membershipId, email) {
 }
 
 // A new payment or a renewal starts a fresh 30-day period, so usage resets to 0.
-export async function upsertClient({ email, name, plan, membershipId }) {
+export async function upsertClient({ email, name, plan, membershipId, clientKey }) {
   if (!SB || !SB_KEY) return { skipped: 'supabase not configured' };
   const row = { plan, status: 'active', period_start: new Date().toISOString(), conv_limit: null };
   if (membershipId) row.whop_membership_id = membershipId;
-  const found = await findClient(membershipId, email);
+  const found = await findClient(membershipId, email, clientKey);
   if (found) {
     await sb(`clients?id=eq.${found.id}`, 'PATCH', row);
     return { supabase: 'updated', client_key: found.client_key };
   }
   const key = 'c_' + Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => b.toString(16).padStart(2, '0')).join('');
-  await sb('clients', 'POST', { ...row, client_key: key, name, owner_email: email }, 'return=minimal');
+  await sb('clients', 'POST', { ...row, client_key: key, name, owner_email: email ? String(email).trim().toLowerCase() : email }, 'return=minimal');
   return { supabase: 'created', client_key: key };
 }
 
@@ -135,7 +142,8 @@ export async function onPayment(d) {
   const name = (d.user && (d.user.name || d.user.username)) || email.split('@')[0];
   // Supabase first: a renewal only needs the new billing period there.
   // A Supabase problem is logged but never blocks opening the customer's account.
-  const usage = await upsertClient({ email, name, plan, membershipId: d.membership_id || '' })
+  const meta = d.metadata || (d.membership && d.membership.metadata) || {};
+  const usage = await upsertClient({ email, name, plan, membershipId: d.membership_id || '', clientKey: String(meta.client_key || '') })
     .catch((e) => { console.error('supabase', e.message); return { supabase_error: e.message.slice(0, 200) }; });
   if (d.billing_reason === 'subscription_cycle') return { renewal: true, plan, ...usage };
   const attrs = {
