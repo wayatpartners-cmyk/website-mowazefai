@@ -77,6 +77,125 @@
       box.appendChild(col);
     });
     show('app');
+    setupBot(u);
+  }
+
+  // ---- Bot setup: business info (bot_configs) → simulated chat → approve ----
+  var SIM_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-sim';
+  var BOT_FIELDS = ['business_name', 'business_type', 'city', 'tone', 'about', 'services', 'prices', 'hours', 'location', 'booking', 'faq', 'rules', 'handoff_contact'];
+  var BOT_STATUS = { draft: ['مسودة', ''], approved: ['تمت الموافقة، عم نربطه بصفحاتك', 'is-approved'], live: ['شغّال على صفحاتك', 'is-live'] };
+  var botReady = false, simSession = '', transcript = [], simBusy = false;
+
+  function setBotStatus(st) {
+    var b = $('[data-bot-status]'); var s = BOT_STATUS[st] || BOT_STATUS.draft;
+    b.textContent = s[0]; b.className = 'dash-badge ' + s[1];
+  }
+  function newSession() {
+    simSession = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    transcript = [];
+    var chat = $('[data-sim-chat]'); chat.textContent = '';
+    bubble('note', 'محادثة جديدة. اكتب كأنك زبون، أو خلّي الزبون الافتراضي يبلّش.');
+  }
+  function bubble(role, text) {
+    var chat = $('[data-sim-chat]');
+    var d = document.createElement('div'); d.className = 'm ' + role; d.textContent = text;
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d;
+  }
+  function simMsg(t) { $('[data-sim-msg]').textContent = t || ''; }
+
+  function setupBot(u) {
+    if (botReady) return; botReady = true;
+    var form = $('[data-bot-form]');
+    sb.from('bot_configs').select('*').eq('client_id', u.client_id).maybeSingle().then(function (r) {
+      var c = (r && r.data) || {};
+      if (!c.business_name) c.business_name = u.name;
+      BOT_FIELDS.forEach(function (k) { if (form.elements[k] && c[k] != null) form.elements[k].value = c[k]; });
+      setBotStatus(c.status || 'draft');
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var row = { client_id: u.client_id };
+      BOT_FIELDS.forEach(function (k) { if (form.elements[k]) row[k] = form.elements[k].value.trim(); });
+      var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+      sb.from('bot_configs').upsert(row, { onConflict: 'client_id' }).then(function (r) {
+        btn.disabled = false;
+        $('[data-bot-saved]').textContent = r.error ? 'ما انحفظت: ' + r.error.message : 'انحفظت. جرّب البوت تحت عشان تشوف الرد الجديد.';
+        if (!r.error) { setBotStatus('draft'); newSession(); }
+      });
+    });
+
+    newSession();
+    $('[data-sim-reset]').addEventListener('click', newSession);
+
+    $('[data-sim-form]').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = e.target.elements.text; var text = input.value.trim();
+      if (!text || simBusy) return;
+      input.value = '';
+      say('customer', text).then(function () { return botReply(text); });
+    });
+
+    $('[data-sim-auto]').addEventListener('click', function () {
+      if (simBusy) return;
+      newSession();
+      autoChat(0);
+    });
+
+    $('[data-bot-approve]').addEventListener('click', function () {
+      if (!transcript.some(function (m) { return m.role === 'bot'; })) { simMsg('جرّب البوت بمحادثة وحدة على الأقل قبل ما توافق.'); return; }
+      if (!window.confirm('متأكد إنك راضي عن ردود البوت؟ بعد الموافقة بنربطه بصفحاتك.')) return;
+      sb.rpc('approve_my_bot').then(function (r) {
+        if (r.error || !r.data || !r.data.ok) { simMsg('ما زبطت الموافقة. احفظ معلومات شغلك أول، وجرّب كمان مرة.'); return; }
+        setBotStatus('approved');
+        simMsg('تمام! وصلتنا موافقتك، ورح نربط البوت بصفحاتك خلال 24 ساعة ونبعتلك لما يشتغل.');
+      });
+    });
+  }
+
+  function say(role, text) { transcript.push({ role: role, text: text }); bubble(role, text); return Promise.resolve(); }
+
+  function callSim(payload) {
+    return sb.auth.getSession().then(function (r) {
+      var token = r.data && r.data.session && r.data.session.access_token;
+      if (!token) throw new Error('signin');
+      payload.token = token; payload.session = simSession;
+      // text/plain keeps this a simple CORS request (no preflight).
+      return fetch(SIM_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) });
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (j) {
+        if (!res.ok) throw new Error(j.error || ('HTTP ' + res.status));
+        return j;
+      });
+    });
+  }
+
+  function botReply(text) {
+    simBusy = true; simMsg('');
+    var typing = bubble('bot typing', 'عم يكتب…');
+    return callSim({ role: 'bot', text: text }).then(function (j) {
+      typing.remove(); simBusy = false;
+      return say('bot', j.reply || '…');
+    }).catch(function (e) {
+      typing.remove(); simBusy = false;
+      simMsg(e.message === 'signin' ? 'سجّل دخولك من جديد.' : 'ما قدرنا نوصل للبوت هلأ. جرّب كمان شوي.');
+      throw e;
+    });
+  }
+
+  function autoChat(turn) {
+    if (turn >= 6) { bubble('note', 'خلصت المحادثة التجريبية.'); return; }
+    simBusy = true;
+    var typing = bubble('customer typing', 'الزبون عم يكتب…');
+    callSim({ role: 'customer', transcript: transcript }).then(function (j) {
+      typing.remove(); simBusy = false;
+      var msg = String(j.message || '').trim();
+      if (!msg || msg.indexOf('[انتهت]') === 0) { bubble('note', 'الزبون خلّص المحادثة.'); return; }
+      msg = msg.replace('[انتهت]', '').trim();
+      return say('customer', msg).then(function () { return botReply(msg); }).then(function () {
+        setTimeout(function () { autoChat(turn + 1); }, 700);
+      });
+    }).catch(function () { typing.remove(); simBusy = false; simMsg('ما قدرنا نكمّل المحادثة التجريبية. جرّب كمان شوي.'); });
   }
 
   function load() {
