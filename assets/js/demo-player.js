@@ -290,7 +290,7 @@
   setSound(false); buildFeats();
   // Starts once the phone is on screen (silent until the visitor turns the sound on or picks a business).
   var started = false;
-  function start() { if (started) return; started = true; play(0); }
+  function start() { if (started || !auto) return; started = true; play(0); }  // not if the visitor already picked one
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); start(); } }, { threshold: 0.35 });
     io.observe(chat);
