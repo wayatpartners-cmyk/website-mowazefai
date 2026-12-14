@@ -36,15 +36,24 @@ robots: noindex, nofollow
       </div>
       <div data-auth-step="email">
         <h2 class="auth-title" data-auth-title>أهلاً فيك من جديد.</h2>
-        <p class="auth-sub" data-auth-sub>اكتب إيميلك وبنبعتلك رمز تحقق. ما في كلمة سر.</p>
+        <p class="auth-sub" data-auth-sub>ادخل بإيميلك وكلمة السر.</p>
         <form data-login novalidate>
           <label class="auth-label" for="auth-email">البريد الإلكتروني</label>
           <input class="field auth-input ltr" id="auth-email" type="email" name="email" required autocomplete="email" placeholder="name@example.com">
-          <button class="btn btn-primary auth-btn" type="submit">ابعتلي رمز التحقق</button>
+          <label class="auth-label auth-label-pass" for="auth-pass">كلمة السر</label>
+          <div class="auth-pass">
+            <input class="field auth-input ltr" id="auth-pass" type="password" name="password" required autocomplete="current-password">
+            <button class="auth-eye" type="button" data-eye aria-label="اعرض كلمة السر" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+          <p class="auth-hint" data-pass-hint hidden>8 أحرف أو أكثر. رح نبعتلك رمز مرة وحدة عشان نتأكد من إيميلك.</p>
+          <button class="btn btn-primary auth-btn" type="submit" data-auth-submit>تسجيل الدخول</button>
         </form>
+        <div class="auth-links" data-signin-only>
+          <button type="button" data-otp-login>نسيت كلمة السر؟ ادخل برمز على الإيميل</button>
+        </div>
       </div>
       <div data-auth-step="code" hidden>
-        <h2 class="auth-title">اكتب رمز التحقق.</h2>
+        <h2 class="auth-title" data-code-title>اكتب رمز التحقق.</h2>
         <p class="auth-sub">بعتنا رمز على <b class="ltr-inline" data-auth-email></b>. إذا ما لقيته، شيّك على الـSpam.</p>
         <form data-code novalidate>
           <div class="otp" data-otp dir="ltr" role="group" aria-label="رمز التحقق"></div>
@@ -87,6 +96,16 @@ robots: noindex, nofollow
       </div>
       <button class="btn btn-ghost" type="button" data-signout>تسجيل خروج</button>
     </div>
+
+    <details class="dash-card dash-pass" data-pass-box>
+      <summary>كلمة السر</summary>
+      <p class="dash-note">اعمل كلمة سر (أو غيّرها) عشان تدخل فيها المرة الجاية بدون رمز.</p>
+      <form class="dash-inline" data-pass-form>
+        <input class="field ltr" type="password" name="password" minlength="8" autocomplete="new-password" placeholder="كلمة سر جديدة (8 أحرف أو أكثر)" aria-label="كلمة سر جديدة" required>
+        <button class="btn btn-primary" type="submit">احفظ</button>
+      </form>
+      <p class="dash-note" data-pass-msg role="status"></p>
+    </details>
 
     <div class="dash-card dash-trial" data-trial hidden>
       <h3>إنت بالتجربة المجانية</h3>
@@ -455,6 +474,14 @@ robots: noindex, nofollow
 .auth-google svg { width: 20px; height: 20px; }
 .auth-fine { color: var(--faint); font-size: .85rem; margin: 22px 0 0; text-align: center; }
 .auth-fine a { color: inherit; }
+.auth-label-pass { margin-top: 14px; }
+.auth-pass { position: relative; direction: ltr; }
+.auth-pass .auth-input { padding-inline-end: 52px; }
+.auth-eye { position: absolute; top: 50%; transform: translateY(-50%); inset-inline-end: 8px; width: 38px; height: 38px; border: 0; background: none; color: var(--muted); cursor: pointer; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.auth-eye svg { width: 20px; height: 20px; }
+.auth-eye[aria-pressed=true] { color: var(--ink); }
+.auth-hint { color: var(--faint); font-size: .85rem; margin: 6px 0 0; }
+.dash-pass summary { cursor: pointer; font-weight: 700; }
 @media (max-width: 860px) {
   .auth { grid-template-columns: 1fr; min-height: 0; }
   .auth-brand { padding: 26px; gap: 10px; }
