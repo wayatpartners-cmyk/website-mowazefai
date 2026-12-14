@@ -14,6 +14,7 @@
 
   function show(view) {
     $$('[data-view]').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== view; });
+    document.body.classList.toggle('is-auth', view === 'login');
   }
   function fail(msg) {
     var el = $('[data-error]');
@@ -26,44 +27,117 @@
     auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' }
   });
 
-  // Sign-in: the email has a link and a code. The link works on any device or browser (token_hash, checked
-  // here), and the code can be typed on this page. Only the newest email works: a new one cancels the old one.
-  var loginEmail = '', resendTimer = null;
-  function loginMsg(t) { var m = $('[data-login-msg]'); m.hidden = !t; m.textContent = t || ''; }
-  function cooldown(btn) {
-    var n = 60; btn.disabled = true;
+  // Sign in / create account: the email has an 8-digit code (and a link that works on any device).
+  // A new email cancels the old one. Google sign-in shows only once it is switched on in Supabase.
+  var OTP_LEN = 8, authMode = 'signin', loginEmail = '', resendTimer = null;
+  function loginMsg(t, isErr) {
+    var m = $('[data-login-msg]'); m.hidden = !t; m.textContent = t || ''; m.classList.toggle('is-error', !!isErr);
+  }
+  function authStep(step) {
+    $$('[data-auth-step]').forEach(function (el) { el.hidden = el.getAttribute('data-auth-step') !== step; });
+  }
+  function setMode(mode) {
+    authMode = mode;
+    $$('[data-auth-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-auth-tab') === mode ? 'true' : 'false'); });
+    $('[data-auth-title]').textContent = mode === 'signup' ? 'أنشئ حسابك.' : 'أهلاً فيك من جديد.';
+    $('[data-auth-sub]').textContent = mode === 'signup'
+      ? 'جرّب بوت بيحكي عن شغلك إنت بأقل من دقيقة: 10 ردود ببلاش، بدون بطاقة.'
+      : 'اكتب إيميلك وبنبعتلك رمز تحقق. ما في كلمة سر.';
+    authStep('email'); loginMsg('');
+  }
+  $$('[data-auth-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { setMode(b.getAttribute('data-auth-tab')); });
+  });
+  // The code boxes: typing moves on, backspace moves back, pasting fills them all.
+  var otpBox = $('[data-otp]');
+  for (var oi = 0; oi < OTP_LEN; oi++) {
+    var bx = document.createElement('input');
+    bx.type = 'text'; bx.inputMode = 'numeric'; bx.maxLength = OTP_LEN; bx.autocomplete = oi === 0 ? 'one-time-code' : 'off';
+    bx.setAttribute('aria-label', 'الرقم ' + (oi + 1));
+    otpBox.appendChild(bx);
+  }
+  var boxes = $$('input', otpBox);
+  function otpValue() { return boxes.map(function (b) { return b.value; }).join(''); }
+  function fillOtp(digits, from) {
+    digits = String(digits).replace(/\D/g, '');
+    for (var i = 0; i < digits.length && from + i < OTP_LEN; i++) boxes[from + i].value = digits[i];
+    var next = Math.min(from + digits.length, OTP_LEN - 1); boxes[next].focus();
+    if (otpValue().length === OTP_LEN) $('form[data-code]').requestSubmit();
+  }
+  boxes.forEach(function (b, i) {
+    b.addEventListener('input', function () {
+      var v = b.value.replace(/\D/g, ''); b.value = '';
+      if (v) fillOtp(v, i);
+    });
+    b.addEventListener('keydown', function (e) {
+      if (e.key === 'Backspace' && !b.value && i > 0) { boxes[i - 1].value = ''; boxes[i - 1].focus(); e.preventDefault(); }
+      if (e.key === 'ArrowLeft' && i < OTP_LEN - 1) boxes[i + 1].focus();
+      if (e.key === 'ArrowRight' && i > 0) boxes[i - 1].focus();
+    });
+    b.addEventListener('paste', function (e) {
+      var t = (e.clipboardData || window.clipboardData).getData('text'); e.preventDefault(); fillOtp(t, 0);
+    });
+  });
+  function cooldown() {
+    var r = $('[data-resend]'), n = 60; r.disabled = true;
     if (resendTimer) clearInterval(resendTimer);
+    r.textContent = 'ابعت الرمز كمان مرة (' + n + ')';
     resendTimer = setInterval(function () {
-      if (--n <= 0) { clearInterval(resendTimer); resendTimer = null; btn.disabled = false; btn.textContent = 'ابعتلي رابط جديد'; return; }
-      btn.textContent = 'ابعت كمان مرة بعد ' + n;
+      if (--n <= 0) { clearInterval(resendTimer); resendTimer = null; r.disabled = false; r.textContent = 'ابعت الرمز كمان مرة'; return; }
+      r.textContent = 'ابعت الرمز كمان مرة (' + n + ')';
     }, 1000);
+  }
+  function sendCode(email, btn) {
+    if (btn) btn.disabled = true;
+    return sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: authMode === 'signup', emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
+      if (btn) btn.disabled = false;
+      if (r.error) {
+        var m = r.error.message || '';
+        if (/signups? not allowed|not found/i.test(m)) {
+          setMode('signup'); $('form[data-login]').elements.email.value = email;
+          loginMsg('ما لقينا حساب بهالإيميل. فتحنالك «إنشاء حساب»، اكبس «ابعتلي رمز التحقق» وبنعملك حساب جديد.', true);
+        } else if (/rate|seconds|security/i.test(m)) loginMsg('استنى دقيقة قبل ما تطلب رمز جديد، واستعمل آخر إيميل وصلك.', true);
+        else loginMsg('ما زبط نبعت الرمز: ' + m, true);
+        return false;
+      }
+      loginEmail = email;
+      $('[data-auth-email]').textContent = email;
+      boxes.forEach(function (b) { b.value = ''; });
+      authStep('code'); loginMsg(''); cooldown();
+      setTimeout(function () { boxes[0].focus(); }, 30);
+      return true;
+    });
   }
   $('form[data-login]').addEventListener('submit', function (e) {
     e.preventDefault();
     var email = e.target.elements.email.value.trim().toLowerCase();
-    var btn = e.target.querySelector('button');
-    btn.disabled = true;
-    sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
-      if (r.error) {
-        btn.disabled = false;
-        loginMsg(/rate|seconds|security/i.test(r.error.message) ? 'استنى دقيقة قبل ما تطلب رابط جديد، واستعمل آخر إيميل وصلك.' : 'ما زبط نبعت الرابط: ' + r.error.message);
-        return;
-      }
-      loginEmail = email;
-      cooldown(btn);
-      loginMsg('بعتنالك إيميل على ' + email + '. اكبس على الرابط اللي فيه (من أي جهاز)، أو اكتب الكود اللي فيه هون. إذا ما لقيته، شيّك على الـSpam. استعمل آخر إيميل بيوصلك بس.');
-      var cf = $('form[data-code]'); cf.hidden = false; cf.elements.code.value = ''; cf.elements.code.focus();
-    });
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { loginMsg('اكتب إيميل صحيح.', true); return; }
+    sendCode(email, e.target.querySelector('button'));
   });
+  $('[data-resend]').addEventListener('click', function () {
+    if (loginEmail) sendCode(loginEmail).then(function (ok) { if (ok) loginMsg('بعتنالك رمز جديد. استعمل هاد بس.'); });
+  });
+  $('[data-change-email]').addEventListener('click', function () { authStep('email'); loginMsg(''); $('form[data-login]').elements.email.focus(); });
   $('form[data-code]').addEventListener('submit', function (e) {
     e.preventDefault();
-    var code = String(e.target.elements.code.value || '').replace(/\D/g, '');
-    var email = loginEmail || $('form[data-login]').elements.email.value.trim().toLowerCase();
-    if (!email || code.length < 6) { loginMsg('اكتب إيميلك فوق، وبعدين الكود اللي وصلك.'); return; }
-    var btn = e.target.querySelector('button'); btn.disabled = true;
-    sb.auth.verifyOtp({ email: email, token: code, type: 'email' }).then(function (r) {
+    var code = otpValue();
+    if (code.length < OTP_LEN) { loginMsg('اكتب الرمز كامل (' + OTP_LEN + ' أرقام).', true); return; }
+    var btn = e.target.querySelector('button'); btn.disabled = true; loginMsg('');
+    sb.auth.verifyOtp({ email: loginEmail, token: code, type: 'email' }).then(function (r) {
       btn.disabled = false;
-      if (r.error) loginMsg('الكود غلط أو انتهى. تأكد إنه من آخر إيميل وصلك، أو اطلب واحد جديد.');
+      if (r.error) {
+        loginMsg('الرمز غلط أو انتهى. تأكد إنه من آخر إيميل وصلك، أو اطلب رمز جديد.', true);
+        boxes.forEach(function (b) { b.value = ''; }); boxes[0].focus();
+      }
+    });
+  });
+  // Google: only when the provider is switched on in Supabase.
+  fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: cfg.anonKey } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    if (j && j.external && j.external.google) $('[data-google-wrap]').hidden = false;
+  }).catch(function () {});
+  $('[data-google]').addEventListener('click', function () {
+    sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/dashboard' } }).then(function (r) {
+      if (r && r.error) loginMsg('ما زبط الدخول بـGoogle هلأ. ادخل بالإيميل.', true);
     });
   });
 
@@ -1000,7 +1074,7 @@
   function cleanUrl() { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   function linkFailed() {
     show('login');
-    loginMsg('رابط الدخول هاد انتهى أو انستعمل قبل (كل إيميل جديد بيلغي اللي قبله). اكتب إيميلك وبنبعتلك واحد جديد، وافتح آخر إيميل بيوصلك.');
+    loginMsg('رابط الدخول هاد انتهى أو انستعمل قبل (كل إيميل جديد بيلغي اللي قبله). اكتب إيميلك وبنبعتلك رمز جديد.', true);
   }
   var first = tokenHash
     ? sb.auth.verifyOtp({ token_hash: tokenHash, type: qs.get('type') || 'email' }).then(function (r) { cleanUrl(); if (r.error) { linkFailed(); return true; } })
