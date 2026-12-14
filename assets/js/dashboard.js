@@ -321,6 +321,7 @@
 
   // Ready-made examples per business type: the customer sees a working bot in seconds, then edits.
   var DRAFT_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-draft';
+  var READ_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-read';
   var EXAMPLES = [
     { key: 'store', label: 'متجر أونلاين', v: { business_name: 'متجر لمسة', business_type: 'متجر ملابس نسائية أونلاين', city: 'عمّان',
       about: 'متجر أونلاين لملابس نسائية محتشمة وعصرية، بنوصّل لكل الأردن.',
@@ -734,6 +735,25 @@
     return sb.from('bot_configs').upsert(row, { onConflict: 'client_id' });
   }
 
+  // Files picked on the homepage before sign-up (IndexedDB, this browser only); read once, then removed.
+  function takeOnboardFiles() {
+    return new Promise(function (resolve) {
+      if (!window.indexedDB) { resolve([]); return; }
+      try {
+        var rq = indexedDB.open('mz_onboard', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('files'); };
+        rq.onerror = function () { resolve([]); };
+        rq.onsuccess = function () {
+          try {
+            var tx = rq.result.transaction('files', 'readwrite'), st = tx.objectStore('files'), g = st.get('pending');
+            g.onsuccess = function () { var v = g.result || []; st.delete('pending'); resolve(Array.isArray(v) ? v : []); };
+            g.onerror = function () { resolve([]); };
+          } catch (e) { resolve([]); }
+        };
+      } catch (e) { resolve([]); }
+    });
+  }
+
   function setupBot(u) {
     if (botReady) return; botReady = true;
     botClientId = u.client_id;
@@ -796,6 +816,97 @@
           : 'ما زبط نكتب المسودة هلأ. جرّب كمان مرة، أو عبّي المعلومات تحت بإيدك.';
       });
     });
+    // Uploaded files or photos about the business (menu, price list, catalog): Claude reads them (n8n),
+    // fills the form, and what they say goes into the knowledge base so the bot answers from it.
+    var readMsg = $('[data-read-msg]'), readIn = $('[data-read-file]'), readDrop = $('[data-read-drop]');
+    function toB64(f) {
+      return new Promise(function (resolve, reject) {
+        if (typeof createImageBitmap !== 'function') { reject(new Error('img')); return; }
+        createImageBitmap(f).then(function (bmp) {
+          var k = Math.min(1, 1568 / Math.max(bmp.width, bmp.height));
+          var cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+          var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+          resolve(cv.toDataURL('image/jpeg', 0.82).split(',')[1]);
+        }).catch(function () { reject(new Error('img')); });
+      });
+    }
+    function readFiles(list) {
+      var files = Array.prototype.slice.call(list || []).slice(0, 8);
+      if (!files.length || simBusy && !demoActive) return Promise.resolve();
+      if (demoActive) newSession();
+      var imgs = [], texts = [], docs = [], i = 0, skipped = [];
+      readMsg.textContent = 'عم نقرأ ملفاتك… بتاخد حوالي 20 ثانية.';
+      function next() {
+        if (i >= files.length) return Promise.resolve();
+        var f = files[i++];
+        if (/^image\//.test(f.type)) {
+          if (imgs.length >= 4) { skipped.push(f.name); return next(); }
+          return toB64(f).then(function (d) { imgs.push({ type: 'image/jpeg', data: d, name: f.name, size: f.size }); }, function () { skipped.push(f.name); }).then(next);
+        }
+        if (f.size > 50 * 1048576) { skipped.push(f.name); return next(); }
+        return fileText(f).then(function (t) {
+          t = String(t || '').trim();
+          if (t) { texts.push('# ' + f.name + '\n' + t); docs.push({ name: f.name, size: f.size, text: t }); } else skipped.push(f.name);
+        }, function () { skipped.push(f.name); }).then(next);
+      }
+      return next().then(function () {
+        if (!imgs.length && !texts.length) throw new Error('nothing');
+        return sb.auth.getSession();
+      }).then(function (r) {
+        var token = r.data && r.data.session && r.data.session.access_token;
+        if (!token) throw new Error('signin');
+        return fetch(READ_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ token: token, text: texts.join('\n\n').slice(0, 15000), images: imgs.map(function (x) { return { type: x.type, data: x.data }; }) }) });
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok || !j.draft) throw new Error(j.error || ('HTTP ' + res.status)); return j; });
+      }).then(function (j) {
+        var d = {};
+        Object.keys(j.draft).forEach(function (k) { if (k !== 'booking_enabled' && String(j.draft[k] || '').trim()) d[k] = j.draft[k]; });
+        if (j.draft.booking_enabled && !form.elements.booking_enabled.checked) { d.booking_enabled = true; d.work_hours = DEFAULT_WH; }
+        $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+        if (custom) custom.hidden = true;
+        fillForm(form, d);
+        // The files' own text, and what Claude read in the photos, go to the knowledge base.
+        var kb = docs.map(function (x) { return kbAdd(x.name, x.size, x.text).catch(function () {}); });
+        if (j.kb_text) kb.push(kbAdd('من الصور: ' + imgs.map(function (x) { return x.name; }).join('، ').slice(0, 100),
+          imgs.reduce(function (a, x) { return a + Number(x.size || 0); }, 0) || new Blob([j.kb_text]).size, j.kb_text).catch(function () {}));
+        return Promise.all(kb).then(function () {
+          if (typeof loadKb === 'function' && $('[data-kb-list]')) loadKb();
+          return saveForm(form);
+        });
+      }).then(function (r) {
+        if (r && r.error) { readMsg.textContent = 'قرأنا الملفات بس ما زبط نحفظ: ' + r.error.message; return; }
+        readMsg.textContent = 'تمام ✅ قرأنا ملفاتك وعبّينا معلومات شغلك تحت' + (skipped.length ? ' (ما قدرنا نقرأ: ' + skipped.join('، ') + ')' : '') + '. راجعها، وشوف البوت كيف بيرد.';
+        $('[data-bot-saved]').textContent = 'عبّيناها من ملفاتك. راجع المعلومات وعدّل إذا في إشي ناقص.';
+        newSession(); demoKey = '';
+        var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        autoChat(0, 2, 0);
+      }).catch(function (err) {
+        var m = err && err.message;
+        readMsg.textContent = m === 'nothing' ? 'ما قدرنا نقرأ هالملفات. جرّب صورة أوضح، أو PDF أو Word أو Excel.'
+          : m === 'slow down' ? 'قرأت ملفات كثير هالساعة. جرّب كمان شوي.'
+          : m === 'signin' ? 'سجّل دخول من جديد وجرّب.'
+          : 'ما زبط نقرأ الملفات هلأ. جرّب كمان مرة.';
+      });
+    }
+    if (readIn) {
+      readIn.addEventListener('change', function () { var fl = readIn.files; readFiles(fl).then(function () { readIn.value = ''; }); });
+      ['dragenter', 'dragover'].forEach(function (ev) { readDrop.addEventListener(ev, function (e) { e.preventDefault(); readDrop.classList.add('is-over'); }); });
+      ['dragleave', 'drop'].forEach(function (ev) { readDrop.addEventListener(ev, function () { readDrop.classList.remove('is-over'); }); });
+      readDrop.addEventListener('drop', function (e) { e.preventDefault(); readFiles(e.dataTransfer && e.dataTransfer.files); });
+    }
+    // Started on the homepage: the business type and files they picked there (kept in this browser only).
+    var ob = null;
+    try { ob = JSON.parse(localStorage.getItem('mz_onboard') || 'null'); localStorage.removeItem('mz_onboard'); } catch (e) { ob = null; }
+    if (ob && Date.now() - Number(ob.ts || 0) < 6 * 3600e3) {
+      takeOnboardFiles().then(function (files) {
+        if (files && files.length) { var rb = $('[data-read-drop]'); if (rb && rb.scrollIntoView) rb.scrollIntoView({ behavior: 'smooth', block: 'center' }); readFiles(files); return; }
+        var map = { store: 'store', clinic: 'clinic', restaurant: 'restaurant', salon: 'salon' };
+        if (ob.type === 'other') { var ob2 = $$('button', types).filter(function (x) { return /شغل ثاني/.test(x.textContent); })[0]; if (ob2) ob2.click(); return; }
+        var ex = map[ob.type] && EXAMPLES.filter(function (x) { return x.key === map[ob.type]; })[0];
+        if (ex) { var btn = $$('button', types).filter(function (x) { return x.textContent === ex.label; })[0]; if (btn) setTimeout(function () { btn.click(); }, 600); }
+      });
+    }
     sb.from('bot_configs').select('*').eq('client_id', u.client_id).maybeSingle().then(function (r) {
       var c = (r && r.data) || {};
       if (!c.business_name) c.business_name = u.name;
@@ -1686,6 +1797,11 @@
   var tokenHash = qs.get('token_hash');
   var linkError = qs.get('error_description') || hs.get('error_description') || qs.get('error') || hs.get('error');
   function cleanUrl() { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  if (qs.get('start')) {
+    setMode('signup');
+    try { var obe = JSON.parse(localStorage.getItem('mz_onboard') || 'null'); if (obe && obe.email) loginForm.elements.email.value = obe.email; } catch (e) {}
+    cleanUrl();
+  }
   function linkFailed() {
     show('login');
     loginMsg('رابط الدخول هاد انتهى أو انستعمل قبل (كل إيميل جديد بيلغي اللي قبله). اكتب إيميلك وبنبعتلك رمز جديد.', true);
