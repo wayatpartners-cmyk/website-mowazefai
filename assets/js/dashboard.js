@@ -316,6 +316,7 @@
 
 
   // Ready-made examples per business type: the customer sees a working bot in seconds, then edits.
+  var DRAFT_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-draft';
   var EXAMPLES = [
     { key: 'store', label: 'متجر أونلاين', v: { business_name: 'متجر لمسة', business_type: 'متجر ملابس نسائية أونلاين', city: 'عمّان',
       about: 'متجر أونلاين لملابس نسائية محتشمة وعصرية، بنوصّل لكل الأردن.',
@@ -450,6 +451,7 @@
       b.addEventListener('click', function () {
         if (simBusy) return;
         $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        if (custom) custom.hidden = true;
         fillForm(form, ex.v);
         $('[data-bot-saved]').textContent = 'عبّينالك مثال. غيّر المعلومات لمعلومات شغلك واحفظ.';
         saveForm(form).then(function (r) {
@@ -460,6 +462,45 @@
         });
       });
       types.appendChild(b);
+    });
+    // Not in the list: the client describes their business, and Claude writes a first draft (n8n).
+    var custom = $('[data-biz-custom]'), cmsg = $('[data-biz-custom-msg]');
+    var other = document.createElement('button');
+    other.type = 'button'; other.textContent = 'شغل ثاني ✏️'; other.setAttribute('aria-pressed', 'false');
+    other.addEventListener('click', function () {
+      $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', x === other ? 'true' : 'false'); });
+      custom.hidden = false; custom.elements.desc.focus();
+    });
+    types.appendChild(other);
+    custom.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var desc = custom.elements.desc.value.trim();
+      if (desc.length < 3 || simBusy) { cmsg.textContent = 'اكتب شو شغلك بكلمتين على الأقل.'; return; }
+      var btn = custom.querySelector('button'); btn.disabled = true;
+      cmsg.textContent = 'عم نكتبلك مسودة عن شغلك… بتاخد حوالي 15 ثانية.';
+      sb.auth.getSession().then(function (r) {
+        var token = r.data && r.data.session && r.data.session.access_token;
+        if (!token) throw new Error('signin');
+        return fetch(DRAFT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: token, text: desc }) });
+      }).then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok || !j.draft) throw new Error(j.error || ('HTTP ' + res.status)); return j.draft; });
+      }).then(function (d) {
+        btn.disabled = false;
+        if (d.booking_enabled) d.work_hours = DEFAULT_WH;
+        fillForm(form, d);
+        cmsg.textContent = 'كتبنالك مسودة عن شغلك تحت. الأسعار والدوام والعنوان تقديرية: غيّرها لمعلوماتك الحقيقية واحفظ.';
+        $('[data-bot-saved]').textContent = 'هاي مسودة. غيّر الأسعار والدوام والعنوان لمعلومات شغلك واحفظ.';
+        return saveForm(form).then(function (r) {
+          if (r.error) { simMsg('ما زبط نحفظ المسودة: ' + r.error.message); return; }
+          newSession();
+          var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          autoChat(0, isTrial ? 3 : 4, 0);
+        });
+      }).catch(function (err) {
+        btn.disabled = false;
+        cmsg.textContent = err.message === 'slow down' ? 'كتبت مسودات كثير هالساعة. جرّب كمان شوي، أو عبّي المعلومات تحت بإيدك.'
+          : 'ما زبط نكتب المسودة هلأ. جرّب كمان مرة، أو عبّي المعلومات تحت بإيدك.';
+      });
     });
     sb.from('bot_configs').select('*').eq('client_id', u.client_id).maybeSingle().then(function (r) {
       var c = (r && r.data) || {};
