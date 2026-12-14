@@ -272,7 +272,7 @@
       setupKb(); applyFollowLock(); setupSimAgents();
       if (!trial) { setupReports(); setupAgents(); setupWidget(); }
     });
-    if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); }
+    if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); setupThreads(); }
     if (!trial) setupWa();
   }
 
@@ -303,6 +303,8 @@
     b.textContent = s[0]; b.className = 'dash-badge ' + s[1];
   }
   function newSession() {
+    if (demoActive) { demoRun++; demoActive = false; simBusy = false; }
+    if (typeof resetFeats === "function") resetFeats();
     simSession = 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
     transcript = [];
     var chat = $('[data-sim-chat]'); chat.textContent = '';
@@ -428,71 +430,169 @@
   var DEFAULT_WH = { '6': ['10:00', '18:00'], '0': ['10:00', '18:00'], '1': ['10:00', '18:00'], '2': ['10:00', '18:00'], '3': ['10:00', '18:00'], '4': ['10:00', '18:00'] };
 
   // Recorded demo conversations for the ready-made examples: they play like a video and cost no tokens.
-  // They show what the system really does: voice notes, photos, orders, bookings, and the owner's alert.
-  // The client's own questions still go to the real bot.
+  // Each one shows what the system really does (night replies, voice notes, photos, orders, bookings,
+  // reminders, English, handing over to staff, the owner's alert). The chat stays clean like WhatsApp;
+  // the features light up in the rail under it. The client's own questions still go to the real bot.
+  var FEATS = [
+    ['reply24', '⚡', 'بيرد بثواني، 24 ساعة'],
+    ['night', '🌙', 'بيرد بعد الدوام وبالليل'],
+    ['voice', '🎤', 'بيفهم الرسائل الصوتية'],
+    ['photo', '🖼️', 'بيفهم الصور'],
+    ['prices', '💰', 'بيعرف أسعارك وخدماتك'],
+    ['objection', '🤝', 'بيقنع المتردد وبيبيع أكثر'],
+    ['order', '🛒', 'بياخد الطلب كامل'],
+    ['book', '📅', 'بيحجز بجدولك'],
+    ['remind', '⏰', 'بيذكّر الزبون بموعده'],
+    ['notify', '🔔', 'بيبعتلك إشعار فوري'],
+    ['english', '🌍', 'بيرد بالإنجليزي كمان'],
+    ['handoff', '👤', 'بيحوّل لموظف وقت اللزوم']
+  ];
   var DEMOS = {
     store: [
-      { img: { e: '👗', t: 'فستان سهرة أسود طويل', bg: 'linear-gradient(135deg,#4a4a4a,#111)' }, c: 'هاد متوفر عندكم؟' },
-      { b: 'أهلين فيكِ 🌷 آه، هاد فستان السهرة الأسود الطويل. متوفر من S لـ XL وسعره 45 دينار. بتحبي أثبتلك قطعة؟' },
-      { voice: { t: 'آه بدي مقاس L، وابعتيه على إربد شارع الجامعة جنب مجمع الشيخ خليل. اسمي رنا ورقمي 0791234567، والدفع عند الاستلام', d: '0:09' } },
-      { b: 'تم يا رنا ✅ ثبّتلك فستان أسود مقاس L، المجموع 48 دينار مع توصيل إربد، والدفع عند الاستلام. بيوصلك خلال يوم أو يومين.' },
-      { lead: 'رنا · 0791234567 · فستان سهرة أسود مقاس L، توصيل لإربد' },
-      { notify: { t: '🔔 طلب جديد من البوت', d: 'رنا · فستان أسود L · 48 دينار · إربد' } }
+      { t: 'اليوم · 1:12 بالليل', f: 'night' },
+      { img: { e: '👗', t: 'فستان سهرة أسود طويل', bg: 'linear-gradient(135deg,#4a4a4a,#111)' }, c: 'هاد متوفر عندكم؟ 😍', f: 'photo' },
+      { b: 'أهلين فيكِ 🌷 آه حبيبتي، هاد فستان السهرة الأسود الطويل. متوفر من S لـ XXL وسعره 45 دينار.', f: 'prices' },
+      { c: 'حلو كثير بس شوي غالي 🙈' },
+      { b: 'بفهمك 💕 بس قماشه كريب ثقيل وما بيتجعّد، وبيضل معك سنين. ولو أخدتي معه قطعة ثانية التوصيل عليكِ ببلاش، وعنا عبايات يومية من 20 دينار بتلبق عليه.', f: 'objection' },
+      { voice: { t: 'طيب بدي الفستان مقاس L، وعباية سودا مقاس L كمان. اسمي رنا ورقمي 0791234567، والعنوان إربد شارع الجامعة جنب مجمع الشيخ خليل', d: '0:14' }, f: 'voice' },
+      { b: 'تم يا رنا ✅\n• فستان سهرة أسود L: 45 دينار\n• عباية يومية سودا L: 25 دينار\nالمجموع 70 دينار، والتوصيل لإربد مجاني 🎁\nالدفع كاش عند الاستلام أو CliQ، وبيوصلك خلال يوم أو يومين.', f: 'order' },
+      { notify: { t: '🛒 طلب جديد · 70 دينار', d: 'رنا · فستان أسود L + عباية L · إربد · كاش عند الاستلام' }, f: 'notify' },
+      { t: 'زبونة ثانية · 9:40 الصبح' },
+      { c: 'Hi! Can I exchange a dress if the size doesn\'t fit?' },
+      { b: 'Hi! 😊 Yes, you can exchange within 3 days as long as the item is in its original condition. Our sizes go from S to XXL.', f: 'english' },
+      { c: 'Thanks. Also I have a problem with an old order' },
+      { b: 'So sorry about that 🙏 I\'ve passed your chat to our customer service team, and someone will reply to you here shortly.', f: 'handoff' },
+      { notify: { t: '👤 زبونة بدها موظف', d: 'مشكلة بطلب قديم · المحادثة محوّلة لخدمة العملاء' } }
     ],
     clinic: [
-      { voice: { t: 'مرحبا، سني بوجعني من يومين، بدي احجز عند الدكتور بأقرب وقت', d: '0:05' } },
-      { b: 'سلامتك 🙏 أقرب موعد بكرا الساعة 11 الصبح أو 4 العصر، والكشفية 10 دنانير. أي وقت بناسبك؟' },
-      { c: 'الساعة 4، اسمي ليث ورقمي 0790000111' },
-      { b: 'تمام يا ليث ✅ حجزتلك كشف بكرا الساعة 4 العصر بعيادة الابتسامة بخلدا، شارع وصفي التل، مجمع النخيل. سلامتك!' },
-      { book: 'بكرا 16:00 · ليث · كشف (وجع سن)' },
-      { notify: { t: '📅 تم حجز موعد جديد', d: 'ليث · بكرا 4:00 العصر · كشف · 0790000111' } }
+      { t: 'اليوم · 11:40 بالليل', f: 'night' },
+      { voice: { t: 'مرحبا، ضرسي بوجعني كثير من يومين وما عم بقدر أنام، بدي احجز عند الدكتور بأقرب وقت', d: '0:07' }, f: 'voice' },
+      { b: 'سلامتك 🙏 أقرب موعد بكرا الساعة 10:30 الصبح أو 4 العصر، والكشفية 10 دنانير. وإذا صار في ورم أو الوجع زاد كثير، تعال أول ما نفتح الساعة 10.', f: 'prices' },
+      { img: { e: '🦷', t: 'صورة ضرس من قريب', bg: 'linear-gradient(135deg,#f3efe6,#c9b99a)' }, c: 'هاي صورته', f: 'photo' },
+      { b: 'وصلت الصورة 👍 مبيّن في تغيّر لون على طرف الضرس. التشخيص الأكيد بيكون من الدكتور بالكشف، وبنعطيك أول موعد. أثبتلك 10:30؟' },
+      { c: 'آه 10:30، اسمي ليث 0790000111. وبتقبلوا تأمين نات هيلث؟' },
+      { b: 'تم يا ليث ✅ موعدك بكرا الساعة 10:30 الصبح، كشف (وجع ضرس)، بعيادة الابتسامة: خلدا، شارع وصفي التل، مجمع النخيل، الطابق الثاني.\nوآه منقبل نات هيلث، جيب بطاقة التأمين معك 🙂', f: 'book' },
+      { notify: { t: '📅 تم حجز موعد جديد', d: 'ليث · بكرا 10:30 الصبح · كشف وجع ضرس · 0790000111 · تأمين نات هيلث' }, f: 'notify' },
+      { t: 'تاني يوم · 8:30 الصبح' },
+      { b: 'صباح الخير ليث 🌤️ تذكير بموعدك اليوم الساعة 10:30 بعيادة الابتسامة. إذا بدك تغيّر الموعد، ردّ علينا هون.', f: 'remind' },
+      { c: 'تمام جاي إن شاء الله، شكراً 🙏' },
+      { b: 'بنستناك، سلامتك! 🌷' },
+      { t: 'مريض ثاني · 2:15 الظهر' },
+      { c: 'Hello, do you do teeth whitening? Does it hurt?' },
+      { b: 'Hello! 😊 Yes, whitening is 120 JD. It doesn\'t hurt, though some people feel mild sensitivity for a day or two. Would you like to book a slot?', f: 'english' }
     ],
     restaurant: [
-      { c: 'صباح الخير، في توصيل لشارع الجامعة؟' },
-      { b: 'صباح النور 🌿 آه بنوصّل داخل إربد، والتوصيل بدينار. إحنا فاتحين كل يوم من 7 الصبح لـ 3 العصر.' },
-      { voice: { t: 'بدي 4 مناقيش زعتر و2 جبنة وصحن حمص، على شارع الجامعة عمارة 14 الطابق الثالث. أحمد، 0787654321', d: '0:08' } },
-      { b: 'وصل يا أحمد ✅ 4 زعتر و2 جبنة وحمص، المجموع 7 دنانير ومع التوصيل 8. بيوصلك سخن خلال 30 لـ 40 دقيقة. صحتين!' },
-      { lead: 'أحمد · 0787654321 · 4 زعتر و2 جبنة وحمص، توصيل شارع الجامعة' },
-      { notify: { t: '🔔 طلب توصيل جديد', d: 'أحمد · 4 زعتر، 2 جبنة، حمص · 8 دنانير' } }
+      { t: 'اليوم · 6:20 الصبح، قبل ما نفتح', f: 'night' },
+      { c: 'صباح الخير، فاتحين؟ بدي فطور للعيلة' },
+      { b: 'صباح النور 🌿 بنفتح الساعة 7، بس بتقدر تطلب هلأ وبنجهّزلك أول طلب. الفطور العائلي (4 أشخاص) بـ12 دينار، ومنقوشة الزعتر 0.75 والجبنة 1.25.', f: 'prices' },
+      { voice: { t: 'بدي فطور عائلي وزيدلي 4 مناقيش زعتر و2 جبنة، على شارع الجامعة عمارة 14 الطابق الثالث. أحمد، 0787654321', d: '0:11' }, f: 'voice' },
+      { b: 'تمام يا أحمد 👌 بتحب نزيدلك صحن حمص بـ1.5؟ مع فطور عيلة بيخلص بسرعة 😄', f: 'objection' },
+      { c: 'هههه آه زيد' },
+      { b: 'تم ✅\n• فطور عائلي: 12\n• 4 زعتر: 3\n• 2 جبنة: 2.5\n• صحن حمص: 1.5\n• توصيل: 1\nالمجموع 20 دينار. أول طلب بيطلع الساعة 7 وبيوصلك سخن 🔥', f: 'order' },
+      { notify: { t: '🛒 طلب توصيل جديد · 20 دينار', d: 'أحمد · فطور عائلي + 6 مناقيش + حمص · شارع الجامعة عمارة 14' }, f: 'notify' },
+      { t: 'زبون ثاني · 11:15 الصبح' },
+      { c: 'Hi! Do you have vegetarian options?' },
+      { b: 'Hi! 🌿 Yes, all our manakish, foul, hummus and falafel are vegetarian. Delivery inside Irbid is 1 JD. Would you like to order?', f: 'english' },
+      { c: 'Great. Can you cater a party of 30 people on Friday?' },
+      { b: 'Absolutely 🙌 Event orders need 2 days\' notice. I\'ve passed your chat to our manager to agree on the menu and the price with you.', f: 'handoff' },
+      { notify: { t: '👤 طلب مناسبة · 30 شخص', d: 'الجمعة · المحادثة محوّلة لمدير المطعم' } }
     ],
     salon: [
-      { img: { e: '💇‍♀️', t: 'قصة شعر قصيرة مع صبغة عسلي', bg: 'linear-gradient(135deg,#e0a96d,#7a4a1f)' }, c: 'بدي متل هيك، بتعملوها؟' },
-      { b: 'أكيد حبيبتي 💕 هاي قصة بوب قصيرة مع صبغة عسلي. القص والسشوار 15 دينار والصبغة من 35، يعني حوالي 50 دينار. بتحبي أحجزلك؟' },
-      { c: 'آه الخميس العصر، سارة 0795551234' },
-      { b: 'تم يا سارة ✅ حجزتلك قص وصبغة الخميس الساعة 4 العصر، بعبدون شارع القاهرة بناية 12. بنستناكِ!' },
-      { book: 'الخميس 16:00 · سارة · قص وصبغة عسلي' },
-      { notify: { t: '📅 تم حجز موعد جديد', d: 'سارة · الخميس 4:00 العصر · قص وصبغة' } }
+      { img: { e: '💇‍♀️', t: 'قصة شعر قصيرة مع صبغة عسلي', bg: 'linear-gradient(135deg,#e0a96d,#7a4a1f)' }, c: 'بدي متل هيك، بتعملوها؟', f: 'photo' },
+      { b: 'أكيد حبيبتي 💕 هاي قصة بوب قصيرة مع صبغة عسلي. القص والسشوار 15 دينار والصبغة من 35، يعني حوالي 50 دينار.', f: 'prices' },
+      { c: 'امم شوي كثير' },
+      { b: 'بفهمك 🌸 بس صبغاتنا خالية من الفورمالين وبتحافظ على شعرك. ونصيحة: البروتين بعد الصبغة بيثبّت اللون وبيخلّي الشعر يلمع، من 60 دينار، وبتعمليه بنفس الزيارة.', f: 'objection' },
+      { voice: { t: 'خلص بدي القص والصبغة هالمرة، الخميس العصر إذا في مجال. اسمي سارة 0795551234', d: '0:06' }, f: 'voice' },
+      { b: 'الخميس فاضي عنا الساعة 4 العصر أو 6 المسا. أي واحد بناسبك؟' },
+      { c: '4' },
+      { b: 'تم يا سارة ✅ حجزتلك قص وصبغة عسلي الخميس الساعة 4 العصر، عبدون، شارع القاهرة، بناية 12. بنستناكِ 💕', f: 'book' },
+      { notify: { t: '📅 تم حجز موعد جديد', d: 'سارة · الخميس 4:00 العصر · قص وصبغة · 0795551234' }, f: 'notify' },
+      { t: 'الخميس · 2:00 الظهر' },
+      { b: 'مرحبا سارة 🌸 تذكير بموعدك اليوم الساعة 4 العصر بصالون لمسة جمال. بنستناكِ!', f: 'remind' },
+      { t: 'زبونة ثانية · 10:30 بالليل', f: 'night' },
+      { c: 'Hi, where are you located and when are you open?' },
+      { b: 'Hi! 💅 We\'re in Abdoun, Cairo Street, building 12. We\'re open Saturday to Thursday, 10am to 9pm. Would you like me to book you an appointment?', f: 'english' }
     ],
     realestate: [
-      { voice: { t: 'مرحبا، بدور على شقة إيجار 3 غرف بخلدا أو الصويفية، ميزانيتي لحد 450 بالشهر', d: '0:07' } },
-      { b: 'أهلين 🏡 في عنا أكثر من خيار بخلدا والصويفية من 380 لـ 450 دينار، 3 غرف ومنها مفروش. ابعتلي اسمك ورقمك والوقت اللي بناسبك، وبنرتبلك زيارة.' },
-      { c: 'محمد، 0791112233، بعد الساعة 5' },
-      { b: 'تمام يا محمد ✅ موظفنا رح يتواصل معك اليوم ويرتبلك زيارة بعد الساعة 5. عمولة المكتب نص شهر إيجار.' },
-      { lead: 'محمد · 0791112233 · شقة إيجار 3 غرف خلدا أو الصويفية، لحد 450 دينار' },
-      { notify: { t: '🔔 عميل جديد بدّه زيارة', d: 'محمد · شقة 3 غرف · خلدا أو الصويفية · بعد 5' } }
+      { voice: { t: 'مرحبا، بدور على شقة إيجار 3 غرف بخلدا أو الصويفية، ميزانيتي لحد 450 بالشهر', d: '0:07' }, f: 'voice' },
+      { b: 'أهلين 🏡 الإيجارات عنا بتبلّش من 300 دينار، وبنلاقيلك خيارات 3 غرف بخلدا والصويفية ضمن ميزانيتك، مفروش أو فاضي. شو بتفضّل؟', f: 'prices' },
+      { c: 'فاضية، وطابق أول أو ثاني' },
+      { img: { e: '🏢', t: 'عمارة سكنية حجر أبيض', bg: 'linear-gradient(135deg,#d9d4c7,#8d8471)' }, c: 'وهاي العمارة عاجبتني بالصويفية، في فيها إشي؟', f: 'photo' },
+      { b: 'حلوة 👌 عمارة حجر أبيض وبلكوناتها واسعة. من الصورة ما بقدر أأكدلك إذا فيها شقة فاضية، بس المستشار العقاري رح يتأكد ويرجعلك. ابعتلي اسمك ورقمك والوقت اللي بناسبك للزيارة.', f: 'handoff' },
+      { c: 'محمد 0791112233، بعد الساعة 5' },
+      { b: 'تمام يا محمد ✅ سجّلت طلبك:\n• شقة فاضية 3 غرف، طابق أول أو ثاني\n• خلدا أو الصويفية، لحد 450 دينار\n• زيارة بعد الساعة 5\nالمستشار بيرجعلك اليوم. عمولة المكتب نص شهر إيجار.', f: 'order' },
+      { notify: { t: '🔔 عميل جديد بدّه زيارة', d: 'محمد · شقة فاضية 3 غرف · خلدا أو الصويفية · لحد 450 · بعد 5' }, f: 'notify' },
+      { c: 'وإذا بدي أشتري بعدين، في تمويل؟' },
+      { b: 'آه، بنساعدك بالتواصل مع البنوك للتمويل 🏦 والشقق للبيع عنا بتبلّش من 65 ألف دينار، وعمولة البيع 2%.' },
+      { t: 'عميل ثاني · 11:30 بالليل', f: 'night' },
+      { c: 'Hi, do you have furnished apartments for rent in west Amman?' },
+      { b: 'Hi! 🏡 Yes, we have furnished and unfurnished apartments in west Amman, with rents starting from 300 JD a month. Share your name, number and budget, and our consultant will arrange a viewing.', f: 'english' }
     ],
     travel: [
-      { c: 'مرحبا، عندكم رحلات للعقبة الشهر الجاي؟' },
-      { b: 'أهلين ✈️ آه عنا رحلة العقبة 3 ليالي من 140 دينار للشخص. كم شخص رح تكونوا؟' },
-      { voice: { t: 'إحنا أنا وزوجتي وولدين صغار، وبدنا آخر أسبوع بالشهر إذا في', d: '0:06' } },
-      { b: 'حلو! الأطفال إلهم أسعار مخفّضة. الحجز بعربون 30% والباقي قبل الرحلة بأسبوع، والدفع CliQ أو بالمكتب. ابعتلي اسمك ورقمك وبنبعتلك التواريخ والسعر النهائي.' },
-      { c: 'خالد، 0789990000' },
-      { b: 'تم يا خالد ✅ بنتواصل معك اليوم بالتواريخ والسعر النهائي للعيلة.' },
-      { lead: 'خالد · 0789990000 · رحلة العقبة لعيلة من 4، آخر أسبوع بالشهر' },
-      { notify: { t: '🔔 عميل جديد', d: 'خالد · العقبة · عيلة من 4 · آخر أسبوع بالشهر' } }
+      { c: 'مرحبا، شو عندكم رحلات الشهر الجاي؟' },
+      { b: 'أهلين ✈️ عنا:\n• العقبة 3 ليالي من 140 للشخص\n• البتراء ووادي رم يومين 95\n• تركيا 6 ليالي من 520\n• عمرة من 450\nكلها شاملة الإقامة والمواصلات والفطور. شو بيستهويك؟', f: 'prices' },
+      { voice: { t: 'إحنا عيلة، أنا وزوجتي وولدين، واحد عمره 4 وواحد 9، وبدنا إشي آخر أسبوع بالشهر', d: '0:08' }, f: 'voice' },
+      { b: 'حلو! للعيلة العقبة بتجنن 🏖️ وابنك اللي عمره 4 إله خصم 50%. يعني تقريباً 490 دينار للعيلة كاملة بدل 560.' },
+      { c: 'تركيا أحلى بس غالية كثير' },
+      { b: 'معك حق إنها أغلى 🙂 بس الـ520 شاملة 6 ليالي إقامة وفطور ومواصلات، يعني أقل من 90 دينار باليوم للشخص. وإذا بدكم توفّروا، العقبة تجربة حلوة كثير للولاد.', f: 'objection' },
+      { c: 'خلص العقبة. كيف بحجز؟' },
+      { b: 'الحجز بعربون 30%، يعني حوالي 147 دينار، والباقي قبل الرحلة بأسبوع. الدفع CliQ أو بالمكتب. ابعتلي اسمك ورقمك وبثبتلكم المقاعد.' },
+      { c: 'خالد 0789990000' },
+      { b: 'تم يا خالد ✅ حجزتلكم مبدئياً العقبة 3 ليالي آخر أسبوع بالشهر لعيلة من 4. موظف الحجوزات بيبعتلك تفاصيل دفع العربون اليوم.', f: 'order' },
+      { notify: { t: '🔔 حجز رحلة جديد', d: 'خالد · العقبة 3 ليالي · عيلة من 4 · حوالي 490 دينار · عربون 147' }, f: 'notify' },
+      { t: 'زبون ثاني · 10:50 بالليل', f: 'night' },
+      { c: 'Hi, do you organize Petra and Wadi Rum trips?' },
+      { b: 'Hi! 🏜️ Yes, our Petra and Wadi Rum trip is 2 days for 95 JD per person, including accommodation, transport and breakfast. How many people are you?', f: 'english' }
     ],
     training: [
-      { c: 'مرحبا، في دورة إنجليزي مسائية؟' },
-      { b: 'أهلين 📚 آه، الإنجليزي شهري بـ45 دينار، والدوام من الأحد للخميس من 3 العصر لـ 9 المسا. في مستويات من المبتدئ للمتقدم.' },
-      { voice: { t: 'بدي سجّل بس ما بعرف شو مستواي، وبفضّل المسا بعد الشغل', d: '0:05' } },
-      { b: 'ولا يهمك، بنعملك اختبار تحديد مستوى ببلاش، وفي شعب مسائية. ابعتلي اسمك ورقمك وبنحكيلك موعد الاختبار وأول محاضرة.' },
-      { c: 'دانا، 0796667777' },
-      { b: 'تم يا دانا ✅ سجّلتك، وبيوصلك موعد اختبار المستوى وأول محاضرة على رقمك. أهلاً فيكِ بأكاديمية المهارات!' },
-      { lead: 'دانا · 0796667777 · دورة إنجليزي مسائية، بدها اختبار مستوى' },
-      { notify: { t: '🔔 تسجيل جديد', d: 'دانا · إنجليزي مسائي · بدها اختبار مستوى' } }
+      { t: 'اليوم · 10:15 بالليل', f: 'night' },
+      { voice: { t: 'مرحبا، بدي سجّل إنجليزي بس ما بعرف شو مستواي، وبفضّل المسا بعد الشغل', d: '0:06' }, f: 'voice' },
+      { b: 'أهلين 📚 دورة الإنجليزي محادثة بـ45 دينار بالشهر، وفي شعب مسائية من الأحد للخميس لحد 9 المسا. وقبل ما تبلّش بنحدد مستواك عشان تكون بالشعبة الصح.', f: 'prices' },
+      { c: 'وعندي ابن عمره 10 سنين، في إشي إله؟' },
+      { b: 'أكيد 🌟 دورات الأطفال 35 دينار بالشهر، يوم السبت الصبح. بتحبي أسجّلكم إنتو الثنين؟' },
+      { c: 'وكنت بفكر بالبرمجة إلي، بس 120 كثير' },
+      { b: 'بفهمك 👍 بس البرمجة بتقدري تدفعيها على دفعات لأنها فوق 100 دينار، ومدتها 8 أسابيع، وبتاخدي شهادة معتمدة من المركز. ممكن تبلّشي بالإنجليزي هلأ والبرمجة الشهر الجاي.', f: 'objection' },
+      { c: 'تمام سجّلني إنجليزي، وابني دورة أطفال. أنا دانا 0796667777 وابني يزن' },
+      { b: 'تم يا دانا ✅\n• إنجليزي محادثة مسائي: 45 دينار بالشهر\n• دورة أطفال ليزن، السبت الصبح: 35 دينار بالشهر\nبيوصلك موعد تحديد المستوى وأول محاضرة على رقمك.', f: 'order' },
+      { notify: { t: '🔔 تسجيل جديد · طالبين', d: 'دانا (إنجليزي مسائي) + يزن (أطفال) · 80 دينار بالشهر · 0796667777' }, f: 'notify' },
+      { t: 'السبت · 8:00 الصبح' },
+      { b: 'صباح الخير دانا ☀️ تذكير: أول حصة ليزن اليوم الصبح بأكاديمية المهارات، الزرقاء الجديدة شارع 36. بالتوفيق!', f: 'remind' },
+      { t: 'طالب ثاني · 4:30 العصر' },
+      { c: 'Hi, is there a certificate at the end of the design course?' },
+      { b: 'Hi! 🎨 Yes, you get an accredited certificate from the academy. The graphic design course is 6 weeks for 90 JD. Would you like to register?', f: 'english' }
     ]
   };
   var demoKey = '';   // the example the form still holds (cleared as soon as the client edits it)
+  var demoRun = 0, demoActive = false;
+  function buildFeats() {
+    var box = $('[data-demo-feats]'); if (!box || box.childNodes.length) return;
+    FEATS.forEach(function (f) {
+      var s = document.createElement('span'); s.className = 'feat'; s.setAttribute('data-feat', f[0]);
+      var i = document.createElement('i'); i.textContent = f[1]; i.setAttribute('aria-hidden', 'true'); s.appendChild(i);
+      s.appendChild(document.createTextNode(f[2]));
+      box.appendChild(s);
+    });
+  }
+  function resetFeats() {
+    buildFeats();
+    var box = $('[data-demo-feats]'); if (!box) return;
+    box.classList.remove('playing');
+    $$('.feat', box).forEach(function (s) { s.classList.remove('on', 'now'); });
+    var cap = $('[data-demo-cap]'); if (cap) cap.textContent = '';
+  }
+  function lightFeat(key) {
+    var box = $('[data-demo-feats]'); if (!box) return;
+    var s = $('[data-feat="' + key + '"]', box); if (!s) return;
+    $$('.feat.now', box).forEach(function (x) { x.classList.remove('now'); });
+    s.classList.add('on', 'now');
+    var cap = $('[data-demo-cap]');
+    if (cap) { var f = FEATS.filter(function (x) { return x[0] === key; })[0]; cap.textContent = f ? f[1] + ' ' + f[2] : ''; }
+  }
+  function demoTime(t) {
+    var chat = $('[data-sim-chat]');
+    var d = document.createElement('div'); d.className = 'm note time'; d.textContent = t;
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
   function demoVoice(v) {
     var chat = $('[data-sim-chat]');
     var d = document.createElement('div'); d.className = 'm customer voice';
@@ -522,34 +622,37 @@
   }
   function playDemo(key) {
     var steps = DEMOS[key]; if (!steps) return;
-    simBusy = true;
-    var i = 0;
+    resetFeats();
+    var box = $('[data-demo-feats]'); if (box) box.classList.add('playing');
+    var run = ++demoRun;
+    simBusy = true; demoActive = true;
+    var i = 0, firstBot = true;
+    function live() { return run === demoRun; }
+    function later(fn, ms) { setTimeout(function () { if (live()) fn(); }, ms); }
     function next() {
       if (i >= steps.length) {
-        simBusy = false;
-        bubble('note', 'هيك بيرد على زباينك. هلأ جرّب إنت: اكتب أي سؤال تحت كأنك زبون، أو غيّر المعلومات لمعلومات شغلك.');
+        simBusy = false; demoActive = false;
+        $$('.feat.now', box || document).forEach(function (x) { x.classList.remove('now'); });
+        var cap = $('[data-demo-cap]'); if (cap) cap.textContent = '✨ هاد كله بيعمله البوت تبعك لحاله. هلأ جرّب إنت: اكتب أي سؤال تحت كأنك زبون.';
+        bubble('note', 'هيك بيرد على زباينك. هلأ جرّب إنت، أو غيّر المعلومات لمعلومات شغلك.');
         return;
       }
       var s = steps[i++];
-      if (s.lead) { bubble('note lead', '📋 البوت سجّل عميل محتمل: ' + s.lead); setTimeout(next, 900); return; }
-      if (s.book) { bubble('note book', '📅 البوت حجز الموعد بجدولك: ' + s.book); setTimeout(next, 900); return; }
-      if (s.notify) { demoNotify(s.notify); setTimeout(next, 1200); return; }
+      if (s.t) { demoTime(s.t); if (s.f) lightFeat(s.f); later(next, 900); return; }
+      if (s.notify) { demoNotify(s.notify); if (s.f) lightFeat(s.f); later(next, 1800); return; }
       var who = (s.b ? 'bot' : 'customer');
-      var typing = bubble(who + ' typing', who === 'customer' ? (s.voice ? 'الزبون عم يسجّل صوت…' : 'الزبون عم يكتب…') : 'عم يكتب…');
+      var typing = bubble(who + ' typing', who === 'customer' ? (s.voice ? '🎤 عم يسجّل رسالة صوتية…' : (s.img ? '📷 عم يبعت صورة…' : 'عم يكتب…')) : 'عم يكتب…');
       var text = s.b || s.c || (s.voice && s.voice.t) || '';
-      setTimeout(function () {
+      var wait = s.voice ? 1800 : Math.min(2300, 800 + text.length * 14);
+      later(function () {
         typing.remove();
-        if (s.voice) {
-          demoVoice(s.voice);
-          transcript.push({ role: 'customer', text: s.voice.t });
-          bubble('note heard', '🎤 البوت سمع الرسالة الصوتية وفهمها: «' + s.voice.t + '»');
-        } else if (s.img) {
-          demoPhoto(s.img, s.c);
-          transcript.push({ role: 'customer', text: '[صورة: ' + s.img.t + '] ' + (s.c || '') });
-          bubble('note heard', '🖼️ البوت شاف الصورة وفهمها: ' + s.img.t);
-        } else say(who, text);
-        setTimeout(next, who === 'customer' ? 700 : 1100);
-      }, Math.min(2200, 700 + text.length * 16));
+        if (s.voice) { demoVoice(s.voice); transcript.push({ role: 'customer', text: s.voice.t }); }
+        else if (s.img) { demoPhoto(s.img, s.c); transcript.push({ role: 'customer', text: '[صورة: ' + s.img.t + '] ' + (s.c || '') }); }
+        else say(who, text);
+        if (who === 'bot' && firstBot) { firstBot = false; lightFeat('reply24'); }
+        if (s.f) { if (who === 'bot' && s.f !== 'reply24') later(function () { lightFeat(s.f); }, 350); else lightFeat(s.f); }
+        later(next, who === 'customer' ? 900 : Math.min(2600, 1200 + text.length * 6));
+      }, wait);
     }
     next();
   }
@@ -577,7 +680,7 @@
       var b = document.createElement('button');
       b.type = 'button'; b.textContent = ex.label; b.setAttribute('aria-pressed', 'false');
       b.addEventListener('click', function () {
-        if (simBusy) return;
+        if (simBusy && !demoActive) return;
         $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         if (custom) custom.hidden = true;
         fillForm(form, ex.v);
@@ -662,6 +765,7 @@
     $('[data-sim-form]').addEventListener('submit', function (e) {
       e.preventDefault();
       var input = e.target.elements.text; var text = input.value.trim();
+      if (text && demoActive) newSession();
       if (!text || simBusy) return;
       input.value = '';
       say('customer', text).then(function () { return botReply(text); });
@@ -670,7 +774,7 @@
     // The simulated customer: the recorded demo while the form still holds an example (no tokens);
     // otherwise a short live chat about the client's own info.
     $('[data-sim-auto]').addEventListener('click', function () {
-      if (simBusy) return;
+      if (simBusy && !demoActive) return;
       newSession();
       if (demoKey && DEMOS[demoKey]) playDemo(demoKey); else autoChat(0, isTrial ? 2 : 4);
     });
@@ -712,6 +816,94 @@
           box.appendChild(li);
         });
       });
+  }
+
+  // ---- Conversations the bot answered (WhatsApp and website), newest first ----
+  function chanIcon(c) { c = String(c || ''); return /واتس|whats/i.test(c) ? '🟢' : (/موقع|web/i.test(c) ? '🌐' : (/انست|إنست|insta/i.test(c) ? '📸' : '💬')); }
+  function threadWho(t) {
+    var digits = String(t.phone || t.customer_id || '').replace(/@.*/, '').replace(/\D/g, '');
+    if (t.name) return t.name;
+    if (digits.length >= 8 && !/موقع|web/i.test(String(t.channel || ''))) return '+' + digits;
+    return /موقع|web/i.test(String(t.channel || '')) ? 'زائر الموقع' : 'زبون';
+  }
+  function threadTime(d) {
+    try {
+      var x = new Date(d), now = new Date();
+      if (x.toDateString() === now.toDateString()) return x.toLocaleTimeString('ar-JO', { timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit' });
+      return x.toLocaleDateString('ar-JO', { timeZone: 'Asia/Amman', day: 'numeric', month: 'short' });
+    } catch (e) { return ''; }
+  }
+  var threadsCache = [];
+  function loadThreads() {
+    var box = $('[data-threads]'); if (!box) return;
+    sb.rpc('my_threads', { p_limit: 80 }).then(function (r) {
+      var rows = (r && r.data) || [];
+      threadsCache = rows;
+      var q = ($('[data-threads-q]') || {}).value || '';
+      renderThreads(rows, q);
+      var c = $('[data-threads-count]'); if (c) c.textContent = rows.length ? num(rows.length) + ' محادثة' : '';
+    });
+  }
+  function renderThreads(rows, q) {
+    var box = $('[data-threads]'); box.textContent = '';
+    q = String(q || '').trim();
+    if (q) rows = rows.filter(function (t) { return (threadWho(t) + ' ' + (t.last_body || '') + ' ' + (t.customer_id || '')).indexOf(q) >= 0; });
+    if (!rows.length) {
+      var e = document.createElement('li'); e.className = 'threads-empty';
+      e.textContent = q ? 'ما في محادثات بهالكلمة.' : 'لسا ما في محادثات. أول ما البوت يرد على زبون على واتساب أو موقعك، بتظهر هون.';
+      box.appendChild(e); return;
+    }
+    rows.forEach(function (t) {
+      var li = document.createElement('li');
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'thread';
+      var av = document.createElement('span'); av.className = 'thread-av'; av.textContent = chanIcon(t.channel); av.setAttribute('aria-hidden', 'true'); b.appendChild(av);
+      var mid = document.createElement('span'); mid.className = 'thread-mid';
+      var nm = document.createElement('b'); nm.textContent = threadWho(t); mid.appendChild(nm);
+      var lp = document.createElement('span'); lp.className = 'thread-last';
+      lp.textContent = (t.last_role === 'bot' ? '🤖 ' : '') + String(t.last_body || '').replace(/\s+/g, ' ').slice(0, 90);
+      mid.appendChild(lp); b.appendChild(mid);
+      var rt = document.createElement('span'); rt.className = 'thread-meta';
+      rt.textContent = threadTime(t.last_at) + (t.agent > 1 ? ' · وكيل ' + t.agent : '');
+      b.appendChild(rt);
+      b.addEventListener('click', function () { openThread(t); });
+      li.appendChild(b); box.appendChild(li);
+    });
+  }
+  function openThread(t) {
+    var view = $('[data-thread-view]'), list = $('[data-threads-list]');
+    list.hidden = true; view.hidden = false;
+    $('[data-thread-name]').textContent = threadWho(t);
+    $('[data-thread-sub]').textContent = (t.channel || '') + (t.agent > 1 ? ' · وكيل ' + t.agent : '') + ' · ' + num(t.messages) + ' رسالة';
+    var wa = $('[data-thread-wa]');
+    var isWa = /واتس|whats/i.test(String(t.channel || ''));
+    var digits = String((isWa ? t.customer_id : t.phone) || t.phone || '').replace(/@.*/, '').replace(/\D/g, '');
+    if (/^07\d{8}$/.test(digits)) digits = '962' + digits.slice(1);
+    if (digits.length >= 10 && (isWa || t.phone)) { wa.href = 'https://wa.me/' + digits; wa.hidden = false; } else wa.hidden = true;
+    var chat = $('[data-thread-chat]'); chat.textContent = 'عم نحمّل…';
+    sb.from('bot_messages').select('role,body,created_at').eq('customer_id', t.customer_id)
+      .order('created_at', { ascending: true }).limit(400).then(function (r) {
+        chat.textContent = '';
+        var rows = (r && r.data) || [], lastDay = '';
+        rows.forEach(function (m) {
+          var day = ''; try { day = new Date(m.created_at).toLocaleDateString('ar-JO', { timeZone: 'Asia/Amman', weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {}
+          if (day && day !== lastDay) { var dv = document.createElement('div'); dv.className = 'm note time'; dv.textContent = day; chat.appendChild(dv); lastDay = day; }
+          var d = document.createElement('div'); d.className = 'm ' + (m.role === 'bot' ? 'bot' : 'customer');
+          d.textContent = m.body;
+          var tm = document.createElement('small'); tm.className = 'm-time';
+          try { tm.textContent = new Date(m.created_at).toLocaleTimeString('ar-JO', { timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit' }); } catch (e) {}
+          d.appendChild(tm);
+          chat.appendChild(d);
+        });
+        if (!rows.length) chat.textContent = 'ما في رسائل.';
+        chat.scrollTop = chat.scrollHeight;
+      });
+  }
+  function setupThreads() {
+    if (!$('[data-threads]')) return;
+    $('[data-thread-back]').addEventListener('click', function () { $('[data-thread-view]').hidden = true; $('[data-threads-list]').hidden = false; });
+    $('[data-threads-refresh]').addEventListener('click', loadThreads);
+    var q = $('[data-threads-q]'); if (q) q.addEventListener('input', function () { renderThreads(threadsCache, q.value); });
+    loadThreads();
   }
 
   // ---- Appointments the bot booked ----
@@ -1274,11 +1466,11 @@
       return say('bot', j.reply || '…').then(function () {
         var L = j.lead;
         if (L && (L.name || L.phone || L.request)) {
-          bubble('note lead', '📋 هون البوت سجّل عميل محتمل وبيبعتلك إياه على واتساب: ' + [L.name, L.phone, L.request].filter(Boolean).join(' · '));
+          demoNotify({ t: '🔔 عميل جديد من البوت', d: [L.name, L.phone, L.request].filter(Boolean).join(' · ') });
         }
         var B = j.booking;
         if (B && B.slot) {
-          bubble('note book', '📅 هون البوت بيحجز الموعد بجدولك وبيبعتلك إياه: ' + [B.slot, B.name, B.service].filter(Boolean).join(' · '));
+          demoNotify({ t: '📅 تم حجز موعد جديد', d: [B.slot, B.name, B.service].filter(Boolean).join(' · ') });
         }
       });
     }).catch(function (e) {
