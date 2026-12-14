@@ -1800,6 +1800,10 @@
   if (qs.get('start')) {
     setMode('signup');
     try { var obe = JSON.parse(localStorage.getItem('mz_onboard') || 'null'); if (obe && obe.email) loginForm.elements.email.value = obe.email; } catch (e) {}
+    // Signed up from the homepage: the account exists, only the email code is left.
+    var verifyEmail = '';
+    try { verifyEmail = sessionStorage.getItem('mz_verify') || ''; sessionStorage.removeItem('mz_verify'); } catch (e) {}
+    if (verifyEmail) { loginForm.elements.email.value = verifyEmail; codeStep(verifyEmail, 'signup', 'حسابك انعمل. بعتنالك رمز على إيميلك، اكتبه هون وبتكمّل. هاد بس أول مرة.'); }
     cleanUrl();
   }
   function linkFailed() {

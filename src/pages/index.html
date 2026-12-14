@@ -74,12 +74,16 @@ alt: /en
         <span class="how-n">1</span>
         <div class="how-ui">
           <label class="sr-only" for="ob-email">إيميلك</label>
-          <input class="hu-input" id="ob-email" type="email" name="email" placeholder="إيميلك" autocomplete="email" dir="ltr">
-          <div class="hu-otp" aria-hidden="true"><i>•</i><i>•</i><i>•</i><i>•</i><i>•</i><i>•</i><i>•</i><i>•</i></div>
-          <small class="hu-hint">بيوصلك رمز تحقق على الإيميل</small>
+          <input class="hu-input" id="ob-email" type="email" name="email" placeholder="إيميلك" autocomplete="email" dir="ltr" required>
+          <label class="sr-only" for="ob-pass">كلمة السر</label>
+          <div class="hu-pass">
+            <input class="hu-input" id="ob-pass" type="password" name="password" placeholder="كلمة سر (8 أحرف أو أكثر)" autocomplete="new-password" dir="ltr" minlength="8" required>
+            <button class="hu-eye" type="button" data-ob-eye aria-label="اعرض كلمة السر" aria-pressed="false">👁</button>
+          </div>
+          <small class="hu-hint">كلمة السر بتنحفظ بحسابك، وبتدخل فيها كل مرة. <a href="/dashboard">عندك حساب؟ ادخل</a></small>
         </div>
-        <h3>سجّل بإيميلك</h3>
-        <p>اكتب إيميلك هون، وبتكمّل بثواني. بدون بطاقة ائتمان.</p>
+        <h3>اعمل حسابك</h3>
+        <p>إيميل وكلمة سر وخلص. أول مرة بس بيوصلك رمز على الإيميل نتأكد إنه إلك. بدون بطاقة ائتمان.</p>
       </li>
       <li class="how-card">
         <span class="how-n">2</span>

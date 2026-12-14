@@ -60,8 +60,9 @@
   box.innerHTML = '<svg class="hu-qr-svg" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#141416" d="' + d + '"/></svg>';
 })();
 
-/* "How it works" is a real start: the email, the business type and any files (menu, price list, photos) are kept
-   in this browser only (localStorage and IndexedDB), and the dashboard picks them up after sign-up. */
+/* "How it works" is a real start: step 1 creates the account (email + password, saved in Supabase Auth).
+   The business type and any files (menu, price list, photos) wait in this browser (localStorage and IndexedDB)
+   until the dashboard picks them up and saves them to the client's own bot. */
 (function () {
   var form = document.querySelector('[data-ob]');
   if (!form) return;
@@ -97,15 +98,67 @@
       } catch (e) { resolve(); }
     });
   }
+  var eye = form.querySelector('[data-ob-eye]');
+  if (eye) eye.addEventListener('click', function () {
+    var p = form.elements.password, show = p.type === 'password';
+    p.type = show ? 'text' : 'password';
+    eye.setAttribute('aria-pressed', show ? 'true' : 'false');
+    eye.setAttribute('aria-label', show ? 'خبّي كلمة السر' : 'اعرض كلمة السر');
+  });
+  // Supabase client, loaded only when the visitor submits (same library and keys as /dashboard).
+  var SB_SRC = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+  var SB_SRI = 'sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV';
+  function getClient() {
+    var lib = window.supabase ? Promise.resolve() : new Promise(function (ok, bad) {
+      var sc = document.createElement('script'); sc.src = SB_SRC; sc.integrity = SB_SRI; sc.crossOrigin = 'anonymous';
+      sc.onload = ok; sc.onerror = bad; document.head.appendChild(sc);
+    });
+    return lib.then(function () { return fetch('/api/dashboard-config'); })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cfg) {
+        if (!cfg || !cfg.url || !cfg.anonKey) throw new Error('config');
+        return window.supabase.createClient(cfg.url, cfg.anonKey, { auth: { persistSession: true, detectSessionInUrl: false, flowType: 'pkce' } });
+      });
+  }
+  var btn = form.querySelector('[type=submit]');
+  function fail(t) { msg.textContent = t; btn.disabled = false; }
+  function go(url) { saveFiles(picked).then(function () { location.href = url; }); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = String(form.elements.email.value || '').trim();
-    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'تأكد من الإيميل، في غلط فيه.'; form.elements.email.focus(); return; }
+    var email = String(form.elements.email.value || '').trim().toLowerCase();
+    var pass = String(form.elements.password.value || '');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'اكتب إيميلك صح بالخطوة 1.'; form.elements.email.focus(); return; }
+    if (pass.length < 8) { msg.textContent = 'كلمة السر لازم تكون 8 أحرف أو أكثر.'; form.elements.password.focus(); return; }
     var typeEl = form.querySelector('input[name=type]:checked');
     var big = picked.filter(function (f) { return f.size > 20 * 1048576; });
     if (big.length) { msg.textContent = '«' + big[0].name + '» كبير كثير. اختار ملف أصغر من 20 ميغا.'; return; }
     try { localStorage.setItem('mz_onboard', JSON.stringify({ email: email, type: typeEl ? typeEl.value : '', files: picked.length, ts: Date.now() })); } catch (err) {}
-    msg.textContent = picked.length ? 'تمام، عم نجهّز ملفاتك…' : '';
-    saveFiles(picked).then(function () { location.href = '/dashboard?start=1'; });
+    btn.disabled = true; msg.textContent = 'عم نعمل حسابك…';
+    var sb;
+    getClient().then(function (c) {
+      sb = c;
+      return sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + '/dashboard' } });
+    }).then(function (r) {
+      var m = (r.error && r.error.message) || '';
+      var exists = /already|registered/i.test(m) || (!r.error && r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length);
+      if (exists) {
+        // Already has an account: try the same password, so a returning client just continues.
+        return sb.auth.signInWithPassword({ email: email, password: pass }).then(function (s) {
+          if (!s.error) { go('/dashboard'); return; }
+          if (/not confirmed/i.test(s.error.message || '')) { try { sessionStorage.setItem('mz_verify', email); } catch (x) {} go('/dashboard?start=1'); return; }
+          fail('هالإيميل إله حساب، بس كلمة السر مش مزبوطة. ادخل من «عندك حساب؟ ادخل» أو اطلب رمز دخول.');
+        });
+      }
+      if (r.error) {
+        fail(/password/i.test(m) ? 'كلمة السر ضعيفة. اختار كلمة أطول فيها أحرف وأرقام.'
+          : /rate|seconds|security/i.test(m) ? 'استنى دقيقة وجرّب كمان مرة.' : 'ما زبط نعمل الحساب هلأ. جرّب كمان شوي.');
+        return;
+      }
+      if (r.data && r.data.session) { go('/dashboard'); return; }
+      // Needs the one-time email code: the dashboard opens straight on the code step.
+      try { sessionStorage.setItem('mz_verify', email); } catch (x) {}
+      msg.textContent = 'بعتنالك رمز على إيميلك…';
+      go('/dashboard?start=1');
+    }).catch(function () { fail('ما قدرنا نوصل. تأكد من الإنترنت وجرّب كمان مرة.'); });
   });
 })();

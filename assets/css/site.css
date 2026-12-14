@@ -816,6 +816,11 @@ html.offer-ended .o-off { display: inline; }
 .hu-input::placeholder { color: var(--faint); text-align: right; direction: rtl; }
 .hu-otp i { color: var(--faint); }
 .hu-hint { display: block; text-align: center; color: var(--faint); font-size: .78rem; }
+.hu-hint a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.hu-pass { position: relative; }
+.hu-pass .hu-input { padding-right: 40px; }
+.hu-eye { position: absolute; inset-block: 0; right: 4px; width: 34px; border: 0; background: none; cursor: pointer; font-size: .95rem; opacity: .6; }
+.hu-eye[aria-pressed="true"] { opacity: 1; }
 .hu-chips label { cursor: pointer; }
 .hu-chips input { position: absolute; opacity: 0; pointer-events: none; }
 .hu-chips label span { display: inline-block; font-size: .8rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; transition: background-color .2s, color .2s, border-color .2s; }
