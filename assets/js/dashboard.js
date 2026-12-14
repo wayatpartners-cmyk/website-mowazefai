@@ -282,6 +282,7 @@
   var BOT_STATUS = { draft: ['مسودة', ''], approved: ['تمت الموافقة، عم نربطه بصفحاتك', 'is-approved'], live: ['شغّال على صفحاتك', 'is-live'] };
   var botReady = false, simSession = '', transcript = [], simBusy = false, isTrial = false, userEmail = '', botClientId = null;
   var LIMIT_MSG = {
+    demo_limit: 'الزبون الافتراضي خلّص لليوم. جرّب إنت: اكتب أي سؤال تحت كأنك زبون.',
     trial_limit: 'خلصت ردودك التجريبية العشرة. اشترك من «اختار باقتك» عشان تكمّل وتشغّل البوت على صفحاتك.',
     daily_limit: 'وصلت حد التجربة لليوم. بتقدر تكمّل بكرا.',
     inactive: 'اشتراكك موقوف. جدّده من صفحة الباقات عشان ترجع تجرّب.'
@@ -426,6 +427,133 @@
   }
   var DEFAULT_WH = { '6': ['10:00', '18:00'], '0': ['10:00', '18:00'], '1': ['10:00', '18:00'], '2': ['10:00', '18:00'], '3': ['10:00', '18:00'], '4': ['10:00', '18:00'] };
 
+  // Recorded demo conversations for the ready-made examples: they play like a video and cost no tokens.
+  // They show what the system really does: voice notes, photos, orders, bookings, and the owner's alert.
+  // The client's own questions still go to the real bot.
+  var DEMOS = {
+    store: [
+      { img: { e: '👗', t: 'فستان سهرة أسود طويل', bg: 'linear-gradient(135deg,#4a4a4a,#111)' }, c: 'هاد متوفر عندكم؟' },
+      { b: 'أهلين فيكِ 🌷 آه، هاد فستان السهرة الأسود الطويل. متوفر من S لـ XL وسعره 45 دينار. بتحبي أثبتلك قطعة؟' },
+      { voice: { t: 'آه بدي مقاس L، وابعتيه على إربد شارع الجامعة جنب مجمع الشيخ خليل. اسمي رنا ورقمي 0791234567، والدفع عند الاستلام', d: '0:09' } },
+      { b: 'تم يا رنا ✅ ثبّتلك فستان أسود مقاس L، المجموع 48 دينار مع توصيل إربد، والدفع عند الاستلام. بيوصلك خلال يوم أو يومين.' },
+      { lead: 'رنا · 0791234567 · فستان سهرة أسود مقاس L، توصيل لإربد' },
+      { notify: { t: '🔔 طلب جديد من البوت', d: 'رنا · فستان أسود L · 48 دينار · إربد' } }
+    ],
+    clinic: [
+      { voice: { t: 'مرحبا، سني بوجعني من يومين، بدي احجز عند الدكتور بأقرب وقت', d: '0:05' } },
+      { b: 'سلامتك 🙏 أقرب موعد بكرا الساعة 11 الصبح أو 4 العصر، والكشفية 10 دنانير. أي وقت بناسبك؟' },
+      { c: 'الساعة 4، اسمي ليث ورقمي 0790000111' },
+      { b: 'تمام يا ليث ✅ حجزتلك كشف بكرا الساعة 4 العصر بعيادة الابتسامة بخلدا، شارع وصفي التل، مجمع النخيل. سلامتك!' },
+      { book: 'بكرا 16:00 · ليث · كشف (وجع سن)' },
+      { notify: { t: '📅 تم حجز موعد جديد', d: 'ليث · بكرا 4:00 العصر · كشف · 0790000111' } }
+    ],
+    restaurant: [
+      { c: 'صباح الخير، في توصيل لشارع الجامعة؟' },
+      { b: 'صباح النور 🌿 آه بنوصّل داخل إربد، والتوصيل بدينار. إحنا فاتحين كل يوم من 7 الصبح لـ 3 العصر.' },
+      { voice: { t: 'بدي 4 مناقيش زعتر و2 جبنة وصحن حمص، على شارع الجامعة عمارة 14 الطابق الثالث. أحمد، 0787654321', d: '0:08' } },
+      { b: 'وصل يا أحمد ✅ 4 زعتر و2 جبنة وحمص، المجموع 7 دنانير ومع التوصيل 8. بيوصلك سخن خلال 30 لـ 40 دقيقة. صحتين!' },
+      { lead: 'أحمد · 0787654321 · 4 زعتر و2 جبنة وحمص، توصيل شارع الجامعة' },
+      { notify: { t: '🔔 طلب توصيل جديد', d: 'أحمد · 4 زعتر، 2 جبنة، حمص · 8 دنانير' } }
+    ],
+    salon: [
+      { img: { e: '💇‍♀️', t: 'قصة شعر قصيرة مع صبغة عسلي', bg: 'linear-gradient(135deg,#e0a96d,#7a4a1f)' }, c: 'بدي متل هيك، بتعملوها؟' },
+      { b: 'أكيد حبيبتي 💕 هاي قصة بوب قصيرة مع صبغة عسلي. القص والسشوار 15 دينار والصبغة من 35، يعني حوالي 50 دينار. بتحبي أحجزلك؟' },
+      { c: 'آه الخميس العصر، سارة 0795551234' },
+      { b: 'تم يا سارة ✅ حجزتلك قص وصبغة الخميس الساعة 4 العصر، بعبدون شارع القاهرة بناية 12. بنستناكِ!' },
+      { book: 'الخميس 16:00 · سارة · قص وصبغة عسلي' },
+      { notify: { t: '📅 تم حجز موعد جديد', d: 'سارة · الخميس 4:00 العصر · قص وصبغة' } }
+    ],
+    realestate: [
+      { voice: { t: 'مرحبا، بدور على شقة إيجار 3 غرف بخلدا أو الصويفية، ميزانيتي لحد 450 بالشهر', d: '0:07' } },
+      { b: 'أهلين 🏡 في عنا أكثر من خيار بخلدا والصويفية من 380 لـ 450 دينار، 3 غرف ومنها مفروش. ابعتلي اسمك ورقمك والوقت اللي بناسبك، وبنرتبلك زيارة.' },
+      { c: 'محمد، 0791112233، بعد الساعة 5' },
+      { b: 'تمام يا محمد ✅ موظفنا رح يتواصل معك اليوم ويرتبلك زيارة بعد الساعة 5. عمولة المكتب نص شهر إيجار.' },
+      { lead: 'محمد · 0791112233 · شقة إيجار 3 غرف خلدا أو الصويفية، لحد 450 دينار' },
+      { notify: { t: '🔔 عميل جديد بدّه زيارة', d: 'محمد · شقة 3 غرف · خلدا أو الصويفية · بعد 5' } }
+    ],
+    travel: [
+      { c: 'مرحبا، عندكم رحلات للعقبة الشهر الجاي؟' },
+      { b: 'أهلين ✈️ آه عنا رحلة العقبة 3 ليالي من 140 دينار للشخص. كم شخص رح تكونوا؟' },
+      { voice: { t: 'إحنا أنا وزوجتي وولدين صغار، وبدنا آخر أسبوع بالشهر إذا في', d: '0:06' } },
+      { b: 'حلو! الأطفال إلهم أسعار مخفّضة. الحجز بعربون 30% والباقي قبل الرحلة بأسبوع، والدفع CliQ أو بالمكتب. ابعتلي اسمك ورقمك وبنبعتلك التواريخ والسعر النهائي.' },
+      { c: 'خالد، 0789990000' },
+      { b: 'تم يا خالد ✅ بنتواصل معك اليوم بالتواريخ والسعر النهائي للعيلة.' },
+      { lead: 'خالد · 0789990000 · رحلة العقبة لعيلة من 4، آخر أسبوع بالشهر' },
+      { notify: { t: '🔔 عميل جديد', d: 'خالد · العقبة · عيلة من 4 · آخر أسبوع بالشهر' } }
+    ],
+    training: [
+      { c: 'مرحبا، في دورة إنجليزي مسائية؟' },
+      { b: 'أهلين 📚 آه، الإنجليزي شهري بـ45 دينار، والدوام من الأحد للخميس من 3 العصر لـ 9 المسا. في مستويات من المبتدئ للمتقدم.' },
+      { voice: { t: 'بدي سجّل بس ما بعرف شو مستواي، وبفضّل المسا بعد الشغل', d: '0:05' } },
+      { b: 'ولا يهمك، بنعملك اختبار تحديد مستوى ببلاش، وفي شعب مسائية. ابعتلي اسمك ورقمك وبنحكيلك موعد الاختبار وأول محاضرة.' },
+      { c: 'دانا، 0796667777' },
+      { b: 'تم يا دانا ✅ سجّلتك، وبيوصلك موعد اختبار المستوى وأول محاضرة على رقمك. أهلاً فيكِ بأكاديمية المهارات!' },
+      { lead: 'دانا · 0796667777 · دورة إنجليزي مسائية، بدها اختبار مستوى' },
+      { notify: { t: '🔔 تسجيل جديد', d: 'دانا · إنجليزي مسائي · بدها اختبار مستوى' } }
+    ]
+  };
+  var demoKey = '';   // the example the form still holds (cleared as soon as the client edits it)
+  function demoVoice(v) {
+    var chat = $('[data-sim-chat]');
+    var d = document.createElement('div'); d.className = 'm customer voice';
+    var p = document.createElement('span'); p.className = 'play'; p.textContent = '▶'; d.appendChild(p);
+    var w = document.createElement('span'); w.className = 'wave';
+    [6, 12, 18, 10, 20, 14, 8, 16, 22, 12, 6, 14, 18, 9, 15, 11, 7, 13, 19, 10].forEach(function (h) { var i = document.createElement('i'); i.style.height = h + 'px'; w.appendChild(i); });
+    d.appendChild(w);
+    var t = document.createElement('small'); t.textContent = v.d; d.appendChild(t);
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
+  function demoPhoto(img, caption) {
+    var chat = $('[data-sim-chat]');
+    var d = document.createElement('div'); d.className = 'm customer photo';
+    var ph = document.createElement('div'); ph.className = 'ph'; ph.style.background = img.bg; ph.textContent = img.e;
+    ph.setAttribute('role', 'img'); ph.setAttribute('aria-label', 'صورة: ' + img.t);
+    d.appendChild(ph);
+    if (caption) { var c = document.createElement('span'); c.textContent = caption; d.appendChild(c); }
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
+  function demoNotify(n) {
+    var chat = $('[data-sim-chat]');
+    var d = document.createElement('div'); d.className = 'm note notify';
+    var top = document.createElement('small'); top.textContent = 'واتساب صاحب الشغل · هلأ'; d.appendChild(top);
+    var b = document.createElement('b'); b.textContent = n.t; d.appendChild(b);
+    var s = document.createElement('span'); s.textContent = n.d; d.appendChild(s);
+    chat.appendChild(d); chat.scrollTop = chat.scrollHeight;
+  }
+  function playDemo(key) {
+    var steps = DEMOS[key]; if (!steps) return;
+    simBusy = true;
+    var i = 0;
+    function next() {
+      if (i >= steps.length) {
+        simBusy = false;
+        bubble('note', 'هيك بيرد على زباينك. هلأ جرّب إنت: اكتب أي سؤال تحت كأنك زبون، أو غيّر المعلومات لمعلومات شغلك.');
+        return;
+      }
+      var s = steps[i++];
+      if (s.lead) { bubble('note lead', '📋 البوت سجّل عميل محتمل: ' + s.lead); setTimeout(next, 900); return; }
+      if (s.book) { bubble('note book', '📅 البوت حجز الموعد بجدولك: ' + s.book); setTimeout(next, 900); return; }
+      if (s.notify) { demoNotify(s.notify); setTimeout(next, 1200); return; }
+      var who = (s.b ? 'bot' : 'customer');
+      var typing = bubble(who + ' typing', who === 'customer' ? (s.voice ? 'الزبون عم يسجّل صوت…' : 'الزبون عم يكتب…') : 'عم يكتب…');
+      var text = s.b || s.c || (s.voice && s.voice.t) || '';
+      setTimeout(function () {
+        typing.remove();
+        if (s.voice) {
+          demoVoice(s.voice);
+          transcript.push({ role: 'customer', text: s.voice.t });
+          bubble('note heard', '🎤 البوت سمع الرسالة الصوتية وفهمها: «' + s.voice.t + '»');
+        } else if (s.img) {
+          demoPhoto(s.img, s.c);
+          transcript.push({ role: 'customer', text: '[صورة: ' + s.img.t + '] ' + (s.c || '') });
+          bubble('note heard', '🖼️ البوت شاف الصورة وفهمها: ' + s.img.t);
+        } else say(who, text);
+        setTimeout(next, who === 'customer' ? 700 : 1100);
+      }, Math.min(2200, 700 + text.length * 16));
+    }
+    next();
+  }
+
   function fillForm(form, v) {
     BOT_FIELDS.forEach(function (k) { if (form.elements[k] && v[k] != null) form.elements[k].value = v[k]; });
     if (v.booking_enabled != null) setBooking(form, v);
@@ -456,9 +584,9 @@
         $('[data-bot-saved]').textContent = 'عبّينالك مثال. غيّر المعلومات لمعلومات شغلك واحفظ.';
         saveForm(form).then(function (r) {
           if (r.error) { simMsg('ما زبط نحفظ المثال: ' + r.error.message); return; }
-          newSession();
+          newSession(); demoKey = ex.key;
           var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          autoChat(0, isTrial ? 3 : 4, 0);
+          playDemo(ex.key);
         });
       });
       types.appendChild(b);
@@ -492,9 +620,9 @@
         $('[data-bot-saved]').textContent = 'هاي مسودة. غيّر الأسعار والدوام والعنوان لمعلومات شغلك واحفظ.';
         return saveForm(form).then(function (r) {
           if (r.error) { simMsg('ما زبط نحفظ المسودة: ' + r.error.message); return; }
-          newSession();
+          newSession(); demoKey = '';
           var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          autoChat(0, isTrial ? 3 : 4, 0);
+          autoChat(0, 2, 0);
         });
       }).catch(function (err) {
         btn.disabled = false;
@@ -508,6 +636,7 @@
       BOT_FIELDS.forEach(function (k) { if (form.elements[k] && c[k] != null) form.elements[k].value = c[k]; });
       setBooking(form, c);
       setFollow(form, c);
+      EXAMPLES.forEach(function (ex) { if (c.business_name === ex.v.business_name && c.services === ex.v.services) demoKey = ex.key; });
       setBotStatus(c.status || 'draft');
     });
     form.elements.booking_enabled.addEventListener('change', function () {
@@ -538,11 +667,14 @@
       say('customer', text).then(function () { return botReply(text); });
     });
 
+    // The simulated customer: the recorded demo while the form still holds an example (no tokens);
+    // otherwise a short live chat about the client's own info.
     $('[data-sim-auto]').addEventListener('click', function () {
       if (simBusy) return;
       newSession();
-      autoChat(0, isTrial ? 3 : 6);
+      if (demoKey && DEMOS[demoKey]) playDemo(demoKey); else autoChat(0, isTrial ? 2 : 4);
     });
+    form.addEventListener('input', function () { demoKey = ''; });
 
     $('[data-bot-approve]').addEventListener('click', function () {
       if (!transcript.some(function (m) { return m.role === 'bot'; })) { simMsg('جرّب البوت بمحادثة وحدة على الأقل قبل ما توافق.'); return; }
