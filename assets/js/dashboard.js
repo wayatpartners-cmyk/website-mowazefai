@@ -27,9 +27,11 @@
     auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' }
   });
 
-  // Sign in / create account: the email has an 8-digit code (and a link that works on any device).
-  // A new email cancels the old one. Google sign-in shows only once it is switched on in Supabase.
-  var OTP_LEN = 8, authMode = 'signin', loginEmail = '', resendTimer = null;
+  // Sign in / create account. Create: email + password, then one code by email to confirm the address.
+  // Sign in: email + password. Forgot the password (or an old account without one): a code by email.
+  // Google sign-in shows only once it is switched on in Supabase.
+  var OTP_LEN = 8, authMode = 'signin', loginEmail = '', resendTimer = null, verifyType = 'email';
+  var loginForm = $('form[data-login]');
   function loginMsg(t, isErr) {
     var m = $('[data-login-msg]'); m.hidden = !t; m.textContent = t || ''; m.classList.toggle('is-error', !!isErr);
   }
@@ -42,11 +44,21 @@
     $('[data-auth-title]').textContent = mode === 'signup' ? 'أنشئ حسابك.' : 'أهلاً فيك من جديد.';
     $('[data-auth-sub]').textContent = mode === 'signup'
       ? 'جرّب بوت بيحكي عن شغلك إنت بأقل من دقيقة: 10 ردود ببلاش، بدون بطاقة.'
-      : 'اكتب إيميلك وبنبعتلك رمز تحقق. ما في كلمة سر.';
+      : 'ادخل بإيميلك وكلمة السر.';
+    loginForm.elements.password.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
+    $('[data-pass-hint]').hidden = mode !== 'signup';
+    $('[data-auth-submit]').textContent = mode === 'signup' ? 'إنشاء الحساب' : 'تسجيل الدخول';
+    $('[data-signin-only]').hidden = mode !== 'signin';
     authStep('email'); loginMsg('');
   }
   $$('[data-auth-tab]').forEach(function (b) {
     b.addEventListener('click', function () { setMode(b.getAttribute('data-auth-tab')); });
+  });
+  $('[data-eye]').addEventListener('click', function () {
+    var p = loginForm.elements.password, show = p.type === 'password';
+    p.type = show ? 'text' : 'password';
+    this.setAttribute('aria-label', show ? 'خبّي كلمة السر' : 'اعرض كلمة السر');
+    this.setAttribute('aria-pressed', show ? 'true' : 'false');
   });
   // The code boxes: typing moves on, backspace moves back, pasting fills them all.
   var otpBox = $('[data-otp]');
@@ -87,43 +99,95 @@
       r.textContent = 'ابعت الرمز كمان مرة (' + n + ')';
     }, 1000);
   }
-  function sendCode(email, btn) {
-    if (btn) btn.disabled = true;
-    return sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: authMode === 'signup', emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
-      if (btn) btn.disabled = false;
+  function codeStep(email, type, note) {
+    loginEmail = email; verifyType = type;
+    $('[data-auth-email]').textContent = email;
+    $('[data-code-title]').textContent = type === 'signup' ? 'أكّد إيميلك.' : 'اكتب رمز التحقق.';
+    boxes.forEach(function (b) { b.value = ''; });
+    authStep('code'); loginMsg(note || ''); cooldown();
+    setTimeout(function () { boxes[0].focus(); }, 30);
+  }
+  function rateMsg(m) { return /rate|seconds|security/i.test(m) ? 'استنى دقيقة قبل ما تطلب رمز جديد، واستعمل آخر إيميل وصلك.' : ''; }
+  // A code to sign in without the password (forgot it, or an account made before passwords).
+  function sendCode(email) {
+    return sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
       if (r.error) {
         var m = r.error.message || '';
         if (/signups? not allowed|not found/i.test(m)) {
-          setMode('signup'); $('form[data-login]').elements.email.value = email;
-          loginMsg('ما لقينا حساب بهالإيميل. فتحنالك «إنشاء حساب»، اكبس «ابعتلي رمز التحقق» وبنعملك حساب جديد.', true);
-        } else if (/rate|seconds|security/i.test(m)) loginMsg('استنى دقيقة قبل ما تطلب رمز جديد، واستعمل آخر إيميل وصلك.', true);
-        else loginMsg('ما زبط نبعت الرمز: ' + m, true);
+          setMode('signup'); loginForm.elements.email.value = email;
+          loginMsg('ما لقينا حساب بهالإيميل. اختار كلمة سر واكبس «إنشاء الحساب».', true);
+        } else loginMsg(rateMsg(m) || 'ما زبط نبعت الرمز: ' + m, true);
         return false;
       }
-      loginEmail = email;
-      $('[data-auth-email]').textContent = email;
-      boxes.forEach(function (b) { b.value = ''; });
-      authStep('code'); loginMsg(''); cooldown();
-      setTimeout(function () { boxes[0].focus(); }, 30);
+      codeStep(email, 'email', 'بعتنالك رمز دخول. بعد ما تدخل، بتقدر تعمل كلمة سر جديدة من لوحتك.');
+      try { sessionStorage.setItem('mz_set_pass', '1'); } catch (e) {}
       return true;
     });
   }
-  $('form[data-login]').addEventListener('submit', function (e) {
+  function resendSignup(email) {
+    return sb.auth.resend({ type: 'signup', email: email, options: { emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
+      if (r.error) { loginMsg(rateMsg(r.error.message || '') || 'ما زبط نبعت الرمز: ' + r.error.message, true); return false; }
+      return true;
+    });
+  }
+  function readEmail() {
+    var email = loginForm.elements.email.value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { loginMsg('اكتب إيميل صحيح.', true); loginForm.elements.email.focus(); return ''; }
+    return email;
+  }
+  loginForm.addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = e.target.elements.email.value.trim().toLowerCase();
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { loginMsg('اكتب إيميل صحيح.', true); return; }
-    sendCode(email, e.target.querySelector('button'));
+    var email = readEmail(); if (!email) return;
+    var pass = loginForm.elements.password.value;
+    if (pass.length < (authMode === 'signup' ? 8 : 6)) {
+      loginMsg(authMode === 'signup' ? 'كلمة السر لازم تكون 8 أحرف أو أكثر.' : 'اكتب كلمة السر.', true);
+      loginForm.elements.password.focus(); return;
+    }
+    var btn = $('[data-auth-submit]'); btn.disabled = true; loginMsg('');
+    if (authMode === 'signup') {
+      sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
+        btn.disabled = false;
+        var m = (r.error && r.error.message) || '';
+        var exists = /already|registered/i.test(m) || (!r.error && r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length);
+        if (exists) {
+          setMode('signin'); loginForm.elements.email.value = email;
+          loginMsg('هالإيميل إله حساب. ادخل بكلمة السر، أو اكبس «نسيت كلمة السر؟».', true); return;
+        }
+        if (r.error) {
+          loginMsg(/password/i.test(m) ? 'كلمة السر ضعيفة. اختار كلمة أطول فيها أحرف وأرقام.' : (rateMsg(m) || 'ما زبط نعمل الحساب: ' + m), true); return;
+        }
+        if (r.data && r.data.session) return;   // no confirmation needed: signed in already
+        codeStep(email, 'signup', 'بعتنالك رمز على إيميلك عشان نتأكد إنه إلك. هاد بس أول مرة، بعدها بتدخل بكلمة السر.');
+      });
+    } else {
+      sb.auth.signInWithPassword({ email: email, password: pass }).then(function (r) {
+        btn.disabled = false;
+        if (!r.error) return;
+        var m = r.error.message || '';
+        if (/not confirmed/i.test(m)) {
+          resendSignup(email).then(function (ok) { if (ok) codeStep(email, 'signup', 'إيميلك لسا مش مأكّد. بعتنالك رمز، اكتبه هون.'); });
+        } else if (/invalid/i.test(m)) {
+          loginMsg('الإيميل أو كلمة السر غلط. إذا نسيتها، أو حسابك قديم وما إله كلمة سر، اكبس «نسيت كلمة السر؟».', true);
+        } else loginMsg(rateMsg(m) || 'ما زبط الدخول: ' + m, true);
+      });
+    }
+  });
+  $('[data-otp-login]').addEventListener('click', function () {
+    var email = readEmail(); if (email) sendCode(email);
   });
   $('[data-resend]').addEventListener('click', function () {
-    if (loginEmail) sendCode(loginEmail).then(function (ok) { if (ok) loginMsg('بعتنالك رمز جديد. استعمل هاد بس.'); });
+    if (!loginEmail) return;
+    (verifyType === 'signup' ? resendSignup(loginEmail) : sendCode(loginEmail)).then(function (ok) {
+      if (ok) { cooldown(); loginMsg('بعتنالك رمز جديد. استعمل هاد بس.'); }
+    });
   });
-  $('[data-change-email]').addEventListener('click', function () { authStep('email'); loginMsg(''); $('form[data-login]').elements.email.focus(); });
+  $('[data-change-email]').addEventListener('click', function () { authStep('email'); loginMsg(''); loginForm.elements.email.focus(); });
   $('form[data-code]').addEventListener('submit', function (e) {
     e.preventDefault();
     var code = otpValue();
     if (code.length < OTP_LEN) { loginMsg('اكتب الرمز كامل (' + OTP_LEN + ' أرقام).', true); return; }
     var btn = e.target.querySelector('button'); btn.disabled = true; loginMsg('');
-    sb.auth.verifyOtp({ email: loginEmail, token: code, type: 'email' }).then(function (r) {
+    sb.auth.verifyOtp({ email: loginEmail, token: code, type: verifyType }).then(function (r) {
       btn.disabled = false;
       if (r.error) {
         loginMsg('الرمز غلط أو انتهى. تأكد إنه من آخر إيميل وصلك، أو اطلب رمز جديد.', true);
@@ -140,6 +204,24 @@
       if (r && r.error) loginMsg('ما زبط الدخول بـGoogle هلأ. ادخل بالإيميل.', true);
     });
   });
+  // Password from the dashboard: for accounts made before passwords, or to change it.
+  $('form[data-pass-form]').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var p = e.target.elements.password.value, msg = $('[data-pass-msg]');
+    if (p.length < 8) { msg.textContent = 'كلمة السر لازم تكون 8 أحرف أو أكثر.'; return; }
+    var btn = e.target.querySelector('button'); btn.disabled = true;
+    sb.auth.updateUser({ password: p }).then(function (r) {
+      btn.disabled = false;
+      if (r.error) {
+        var m = r.error.message || '';
+        msg.textContent = /different/i.test(m) ? 'هاي نفس كلمة السر القديمة.' : /reauth|recent/i.test(m) ? 'لأمانك، اطلع وادخل برمز على الإيميل، وبعدين غيّرها.' : 'ما زبط نحفظها: ' + m;
+        return;
+      }
+      e.target.reset(); msg.textContent = 'انحفظت. المرة الجاية ادخل بإيميلك وكلمة السر.';
+      try { sessionStorage.removeItem('mz_set_pass'); } catch (x) {}
+    });
+  });
+  try { if (sessionStorage.getItem('mz_set_pass')) $('[data-pass-box]').open = true; } catch (e) {}
 
   $$('[data-signout]').forEach(function (b) {
     b.addEventListener('click', function () { sb.auth.signOut().then(function () { show('login'); }); });
