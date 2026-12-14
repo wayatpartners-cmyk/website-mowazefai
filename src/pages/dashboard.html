@@ -97,9 +97,9 @@ robots: noindex, nofollow
       <button class="btn btn-ghost" type="button" data-signout>تسجيل خروج</button>
     </div>
 
-    <details class="dash-card dash-pass" data-pass-box>
+    <details class="dash-card dash-pass" data-pass-box hidden>
       <summary>كلمة السر</summary>
-      <p class="dash-note">اعمل كلمة سر (أو غيّرها) عشان تدخل فيها المرة الجاية بدون رمز.</p>
+      <p class="dash-note">دخلت برمز على الإيميل. اعمل كلمة سر جديدة عشان تدخل فيها المرة الجاية.</p>
       <form class="dash-inline" data-pass-form>
         <input class="field ltr" type="password" name="password" minlength="8" autocomplete="new-password" placeholder="كلمة سر جديدة (8 أحرف أو أكثر)" aria-label="كلمة سر جديدة" required>
         <button class="btn btn-primary" type="submit">احفظ</button>
@@ -108,12 +108,16 @@ robots: noindex, nofollow
     </details>
 
     <div class="dash-card dash-trial" data-trial hidden>
-      <h3>إنت بالتجربة المجانية</h3>
-      <p>ضايلك <b data-trial-left>10</b> من 10 ردود تجريبية. عبّي معلومات شغلك تحت وجرّب البوت، ولما تكون جاهز اشترك ونشغّله على صفحاتك.</p>
+      <h3>أهلاً فيك 👋 خلّينا نشوف بوتك شغّال</h3>
+      <ol class="trial-steps">
+        <li><b>اختار نوع شغلك</b> تحت، وبنعبّيلك مثال جاهز.</li>
+        <li><b>احكي مع البوت</b> كأنك زبون، أو خلّي زبون افتراضي يحكي معه.</li>
+        <li><b>غيّر المعلومات</b> لمعلومات شغلك الحقيقية، وجرّب كمان مرة.</li>
+      </ol>
       <div class="dash-actions">
-        <a class="btn btn-primary" href="/pricing">اختار باقتك</a>
+        <a class="btn btn-primary" href="#bot">يلا نبلّش</a>
+        <span class="dash-note">عندك <b data-trial-left>10</b> ردود تجريبية ببلاش.</span>
       </div>
-      <p class="dash-note">ادفع بنفس الإيميل اللي داخل فيه هون (<span data-email></span>) عشان يتحوّل حسابك لحاله.</p>
     </div>
 
     <div class="dash-card" data-paid-only>
@@ -182,16 +186,17 @@ robots: noindex, nofollow
       <div class="dash-actions">
         <button class="btn btn-ghost" type="button" data-sim-auto>خلّي زبون افتراضي يحكي معه</button>
         <button class="btn btn-primary" type="button" data-bot-approve>موافق، شغّل البوت</button>
-        <a class="btn btn-primary" href="/pricing" data-trial hidden>اشترك وشغّل البوت</a>
       </div>
       <p class="dash-note" data-sim-msg role="status"></p>
-      <div class="dash-pay" data-trial hidden>
-        <p><b>عجبك؟</b> اشترك، وبيشتغل نفس البوت على واتساب تبعك خلال دقايق: بتمسح رمز QR من هون وخلص.</p>
+      <div class="dash-pay" data-trial-cta hidden>
+        <p class="trial-cta-title" data-trial-cta-title>شفت كيف بيرد؟ 🎉</p>
+        <p>هاد نفس البوت اللي رح يرد على زباينك الحقيقيين، 24 ساعة، على واتساب وإنستغرام وموقعك. بيشتغل خلال دقايق: بتمسح رمز QR وخلص.</p>
         <div class="dash-actions">
           <a class="btn btn-primary" href="/checkout?plan=launch">انطلاقة $49 بالشهر</a>
           <a class="btn btn-ghost" href="/checkout?plan=core">أساس $99 بالشهر</a>
           <a class="btn btn-ghost" href="/pricing">كل الباقات</a>
         </div>
+        <p class="dash-note">ادفع بنفس الإيميل اللي داخل فيه (<span data-email></span>)، وبيتحوّل حسابك لحاله.</p>
       </div>
     </div>
 
@@ -482,6 +487,9 @@ robots: noindex, nofollow
 .auth-eye[aria-pressed=true] { color: var(--ink); }
 .auth-hint { color: var(--faint); font-size: .85rem; margin: 6px 0 0; }
 .dash-pass summary { cursor: pointer; font-weight: 700; }
+[data-view="app"] [hidden], .dash [hidden] { display: none !important; }
+.trial-steps { margin: 10px 0 14px; padding-inline-start: 22px; display: grid; gap: 6px; }
+.trial-cta-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 4px; }
 @media (max-width: 860px) {
   .auth { grid-template-columns: 1fr; min-height: 0; }
   .auth-brand { padding: 26px; gap: 10px; }
