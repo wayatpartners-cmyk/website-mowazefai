@@ -59,3 +59,53 @@
   for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) if (cells[y][x]) d += 'M' + x + ' ' + y + 'h1v1h-1z';
   box.innerHTML = '<svg class="hu-qr-svg" viewBox="0 0 21 21" shape-rendering="crispEdges" aria-hidden="true"><path fill="#141416" d="' + d + '"/></svg>';
 })();
+
+/* "How it works" is a real start: the email, the business type and any files (menu, price list, photos) are kept
+   in this browser only (localStorage and IndexedDB), and the dashboard picks them up after sign-up. */
+(function () {
+  var form = document.querySelector('[data-ob]');
+  if (!form) return;
+  var filesIn = form.querySelector('[data-ob-files]'), names = form.querySelector('[data-ob-names]'), msg = form.querySelector('[data-ob-msg]');
+  var drop = form.querySelector('[data-ob-drop]');
+  var picked = [];
+  function showNames() {
+    if (!picked.length) return;
+    names.textContent = picked.map(function (f) { return f.name; }).join('، ');
+    drop.classList.add('has-files');
+  }
+  filesIn.addEventListener('change', function () { picked = Array.prototype.slice.call(filesIn.files || []).slice(0, 8); showNames(); });
+  ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('is-over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function () { drop.classList.remove('is-over'); }); });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault();
+    picked = Array.prototype.slice.call((e.dataTransfer && e.dataTransfer.files) || []).slice(0, 8); showNames();
+  });
+  function saveFiles(files) {
+    return new Promise(function (resolve) {
+      if (!files.length || !window.indexedDB) { resolve(); return; }
+      try {
+        var rq = indexedDB.open('mz_onboard', 1);
+        rq.onupgradeneeded = function () { rq.result.createObjectStore('files'); };
+        rq.onerror = function () { resolve(); };
+        rq.onsuccess = function () {
+          try {
+            var tx = rq.result.transaction('files', 'readwrite');
+            tx.objectStore('files').put(files, 'pending');
+            tx.oncomplete = function () { resolve(); }; tx.onerror = function () { resolve(); };
+          } catch (e) { resolve(); }
+        };
+      } catch (e) { resolve(); }
+    });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var email = String(form.elements.email.value || '').trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'تأكد من الإيميل، في غلط فيه.'; form.elements.email.focus(); return; }
+    var typeEl = form.querySelector('input[name=type]:checked');
+    var big = picked.filter(function (f) { return f.size > 20 * 1048576; });
+    if (big.length) { msg.textContent = '«' + big[0].name + '» كبير كثير. اختار ملف أصغر من 20 ميغا.'; return; }
+    try { localStorage.setItem('mz_onboard', JSON.stringify({ email: email, type: typeEl ? typeEl.value : '', files: picked.length, ts: Date.now() })); } catch (err) {}
+    msg.textContent = picked.length ? 'تمام، عم نجهّز ملفاتك…' : '';
+    saveFiles(picked).then(function () { location.href = '/dashboard?start=1'; });
+  });
+})();
