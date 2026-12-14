@@ -166,6 +166,14 @@ robots: noindex, nofollow
       </div>
       <p><b>شو نوع شغلك؟</b> اختار، وبنعبّيلك مثال جاهز وبتشوف فوراً كيف البوت بيرد على زبون.</p>
       <div class="biz-types" data-biz-types role="group" aria-label="نوع الشغل"></div>
+      <form class="biz-custom" data-biz-custom hidden>
+        <label class="auth-label" for="biz-desc">شو شغلك؟ اكتبه بكلمتين، وبنكتبلك مسودة كاملة عنه.</label>
+        <div class="dash-inline">
+          <input class="field" id="biz-desc" name="desc" maxlength="200" placeholder="مثلاً: محل ورد بعمان، صيانة سيارات، صيدلية بإربد" autocomplete="off">
+          <button class="btn btn-primary" type="submit">اكتبلي مسودة</button>
+        </div>
+        <p class="dash-note" data-biz-custom-msg role="status"></p>
+      </form>
       <p class="dash-note">بعدها غيّر المعلومات لمعلومات شغلك الحقيقية، وجرّب كمان مرة.</p>
     </div>
 
@@ -490,6 +498,8 @@ robots: noindex, nofollow
 [data-view="app"] [hidden], .dash [hidden] { display: none !important; }
 .trial-steps { margin: 10px 0 14px; padding-inline-start: 22px; display: grid; gap: 6px; }
 .trial-cta-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 4px; }
+.biz-custom { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--paper-2); }
+.biz-custom .dash-inline { margin-top: 6px; }
 @media (max-width: 860px) {
   .auth { grid-template-columns: 1fr; min-height: 0; }
   .auth-brand { padding: 26px; gap: 10px; }
