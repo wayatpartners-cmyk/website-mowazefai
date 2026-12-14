@@ -219,9 +219,10 @@
       }
       e.target.reset(); msg.textContent = 'انحفظت. المرة الجاية ادخل بإيميلك وكلمة السر.';
       try { sessionStorage.removeItem('mz_set_pass'); } catch (x) {}
+      setTimeout(function () { $('[data-pass-box]').hidden = true; }, 2500);
     });
   });
-  try { if (sessionStorage.getItem('mz_set_pass')) $('[data-pass-box]').open = true; } catch (e) {}
+  try { if (sessionStorage.getItem('mz_set_pass')) { $('[data-pass-box]').hidden = false; $('[data-pass-box]').open = true; } } catch (e) {}
 
   $$('[data-signout]').forEach(function (b) {
     b.addEventListener('click', function () { sb.auth.signOut().then(function () { show('login'); }); });
@@ -285,7 +286,16 @@
     daily_limit: 'وصلت حد التجربة لليوم. بتقدر تكمّل بكرا.',
     inactive: 'اشتراكك موقوف. جدّده من صفحة الباقات عشان ترجع تجرّب.'
   };
-  function setLeft(n) { if (typeof n === 'number') $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); }); }
+  // The offer shows only after the client has seen the bot work: 3 replies tried, or the trial used up.
+  function setLeft(n) {
+    if (typeof n !== 'number') return;
+    $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); });
+    var used = 10 - n, cta = $('[data-trial-cta]');
+    if (cta && isTrial && (used >= 3 || n <= 0)) {
+      cta.hidden = false;
+      $('[data-trial-cta-title]').textContent = n <= 0 ? 'خلصت ردودك التجريبية. عجبك البوت؟' : 'شفت كيف بيرد؟ 🎉';
+    }
+  }
 
   function setBotStatus(st) {
     var b = $('[data-bot-status]'); var s = BOT_STATUS[st] || BOT_STATUS.draft;
