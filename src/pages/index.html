@@ -68,42 +68,55 @@ alt: /en
       <h2 class="h2">3 خطوات، 5 دقايق، وبوتك بيرد على زباينك.</h2>
       <p class="lead">ما في اجتماعات ولا انتظار. كل إشي من لوحتك، وبتجرّبه ببلاش قبل ما تدفع ولا قرش.</p>
     </div>
+    <form class="how-form" data-ob novalidate>
     <ol class="how">
       <li class="how-card">
         <span class="how-n">1</span>
-        <div class="how-ui" aria-hidden="true">
-          <div class="hu-field">aya@mystore.jo</div>
-          <div class="hu-otp"><i>4</i><i>8</i><i>1</i><i>9</i><i>0</i><i>2</i><i></i><i></i></div>
-          <div class="hu-btn">ادخل</div>
+        <div class="how-ui">
+          <label class="sr-only" for="ob-email">إيميلك</label>
+          <input class="hu-input" id="ob-email" type="email" name="email" placeholder="إيميلك" autocomplete="email" dir="ltr">
+          <div class="hu-otp" aria-hidden="true"><i>•</i><i>•</i><i>•</i><i>•</i><i>•</i><i>•</i><i>•</i><i>•</i></div>
+          <small class="hu-hint">بيوصلك رمز تحقق على الإيميل</small>
         </div>
         <h3>سجّل بإيميلك</h3>
-        <p>بيوصلك رمز على الإيميل وبتدخل. بدون بطاقة ائتمان.</p>
+        <p>اكتب إيميلك هون، وبتكمّل بثواني. بدون بطاقة ائتمان.</p>
       </li>
       <li class="how-card">
         <span class="how-n">2</span>
-        <div class="how-ui" aria-hidden="true">
-          <div class="hu-chips"><b>متجر</b><span>عيادة</span><span>مطعم</span><span>صالون</span></div>
-          <div class="hu-line"><small>الأسعار</small>فستان سهرة 45 · عباية 25 · التوصيل 2</div>
-          <div class="hu-line"><small>الدوام</small>كل يوم من 10 لـ 10</div>
-          <div class="hu-btn hu-btn--soft">✨ البوت تدرّب على شغلك</div>
+        <div class="how-ui">
+          <div class="hu-chips" role="radiogroup" aria-label="نوع شغلك">
+            <label><input type="radio" name="type" value="store"><span>متجر</span></label>
+            <label><input type="radio" name="type" value="clinic"><span>عيادة</span></label>
+            <label><input type="radio" name="type" value="restaurant"><span>مطعم</span></label>
+            <label><input type="radio" name="type" value="salon"><span>صالون</span></label>
+            <label><input type="radio" name="type" value="other"><span>غيره</span></label>
+          </div>
+          <label class="hu-drop" data-ob-drop>
+            <input type="file" name="files" multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt" data-ob-files>
+            <b>📎 ارفع المنيو أو قائمة الأسعار</b>
+            <span data-ob-names>صور، PDF، Word أو Excel. البوت بيقرأهم وبيتعلّم شغلك لحاله.</span>
+          </label>
         </div>
         <h3>احكيله عن شغلك</h3>
-        <p>اختار نوع شغلك واكتب أسعارك ودوامك، أو ارفع ملف. البوت بيتعلّمهم فوراً وبتجرّبه قدامك.</p>
+        <p>اختار نوع شغلك، أو ارفع صورة المنيو والأسعار، والبوت بيعبّي كل المعلومات لحاله وبتجرّبه قدامك.</p>
       </li>
       <li class="how-card">
         <span class="how-n">3</span>
         <div class="how-ui" aria-hidden="true">
           <div class="hu-qr" data-qr></div>
           <div class="hu-ok">✓ واتساب مربوط على رقمك</div>
+          <small class="hu-hint">بتعملها من لوحتك بعد ما تجرّب</small>
         </div>
         <h3>امسح QR وخلص</h3>
         <p>من واتساب على تلفونك بتمسح الرمز، والبوت بيبلّش يرد على نفس رقمك. وبتقدر تحطه على موقعك كمان.</p>
       </li>
     </ol>
     <div class="how-cta">
-      <a class="btn btn-primary" href="/dashboard" data-start="how">ابدأ تجربتك المجانية</a>
+      <button class="btn btn-primary" type="submit" data-start="how">ابدأ تجربتك المجانية</button>
       <span>10 ردود تجريبية ببلاش · إلغاء بأي وقت</span>
     </div>
+    <p class="how-err" data-ob-msg role="status"></p>
+    </form>
   </div>
 </section>
 
