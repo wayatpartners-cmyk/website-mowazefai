@@ -54,6 +54,7 @@
       '.m{flex:1;overflow-y:auto;padding:14px;background:#f6f6f7;display:flex;flex-direction:column;gap:8px}' +
       '.b{max-width:82%;padding:9px 13px;border-radius:16px;white-space:pre-wrap;word-wrap:break-word;unicode-bidi:plaintext}' +
       '.b.bot{background:#fff;align-self:flex-start;border-top-right-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.06)}' +
+      '.b.pic{padding:4px}.b.pic img{display:block;width:220px;max-width:100%;max-height:260px;object-fit:cover;border-radius:10px}.b.pic span{display:block;padding:4px 6px 2px;font-size:13px}' +
       '.b.me{background:' + color + ';color:#fff;align-self:flex-end;border-top-left-radius:4px}' +
       '.b a{color:inherit;text-decoration:underline}.b.typing{color:#888}' +
       '.note{font-size:12px;color:#888;text-align:center}' +
@@ -109,6 +110,15 @@
       var d = document.createElement('div'); d.className = 'b ' + role; linkify(d, text);
       list.appendChild(d); list.scrollTop = list.scrollHeight; return d;
     }
+    function picture(url, caption) {
+      if (!/^https:\/\//.test(String(url || ''))) return;
+      var d = document.createElement('div'); d.className = 'b bot pic';
+      var im = document.createElement('img'); im.src = url; im.alt = caption || 'صورة'; im.loading = 'lazy';
+      im.addEventListener('load', function () { list.scrollTop = list.scrollHeight; });
+      d.appendChild(im);
+      if (caption) { var c = document.createElement('span'); c.textContent = caption; d.appendChild(c); }
+      list.appendChild(d); list.scrollTop = list.scrollHeight;
+    }
     function note(text) { var d = document.createElement('div'); d.className = 'note'; d.textContent = text; list.appendChild(d); list.scrollTop = list.scrollHeight; }
     function remember(r, t) { state.msgs.push({ r: r, t: t }); state.msgs = state.msgs.slice(-40); save(state); }
 
@@ -116,7 +126,7 @@
     function draw() {
       if (drawn) return; drawn = true;
       if (!state.msgs.length) { bubble('bot', cfg.greeting); remember('bot', cfg.greeting); }
-      else state.msgs.forEach(function (x) { bubble(x.r, x.t); });
+      else state.msgs.forEach(function (x) { if (x.i) picture(x.i, x.t); else bubble(x.r, x.t); });
       if (!cfg.live) note('هاي معاينة: البوت بيرد هون أول ما توافق عليه من لوحة التحكم.');
     }
     var tip = null;
@@ -143,6 +153,10 @@
         if (j._status === 429) { note('استنى شوي وجرّب كمان مرة.'); return; }
         var r = j.reply || 'شكراً على رسالتك! رح نرجعلك بأقرب وقت.';
         bubble('bot', r); remember('bot', r);
+        (Array.isArray(j.images) ? j.images : []).slice(0, 3).forEach(function (im) {
+          picture(im.url, im.caption);
+          if (/^https:\/\//.test(String(im.url || ''))) { state.msgs.push({ r: 'bot', t: im.caption || '', i: im.url }); state.msgs = state.msgs.slice(-40); save(state); }
+        });
       }).catch(function () {
         ty.remove(); busy = false; sb.disabled = false;
         note('ما قدرنا نبعت رسالتك. تأكد من الإنترنت وجرّب كمان مرة.');
