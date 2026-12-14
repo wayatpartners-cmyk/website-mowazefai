@@ -26,18 +26,44 @@
     auth: { persistSession: true, detectSessionInUrl: true, flowType: 'pkce' }
   });
 
+  // Sign-in: the email has a link and a code. The link works on any device or browser (token_hash, checked
+  // here), and the code can be typed on this page. Only the newest email works: a new one cancels the old one.
+  var loginEmail = '', resendTimer = null;
+  function loginMsg(t) { var m = $('[data-login-msg]'); m.hidden = !t; m.textContent = t || ''; }
+  function cooldown(btn) {
+    var n = 60; btn.disabled = true;
+    if (resendTimer) clearInterval(resendTimer);
+    resendTimer = setInterval(function () {
+      if (--n <= 0) { clearInterval(resendTimer); resendTimer = null; btn.disabled = false; btn.textContent = 'ابعتلي رابط جديد'; return; }
+      btn.textContent = 'ابعت كمان مرة بعد ' + n;
+    }, 1000);
+  }
   $('form[data-login]').addEventListener('submit', function (e) {
     e.preventDefault();
-    var email = e.target.email.value.trim();
-    var msg = $('[data-login-msg]');
+    var email = e.target.elements.email.value.trim().toLowerCase();
     var btn = e.target.querySelector('button');
     btn.disabled = true;
     sb.auth.signInWithOtp({ email: email, options: { emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
+      if (r.error) {
+        btn.disabled = false;
+        loginMsg(/rate|seconds|security/i.test(r.error.message) ? 'استنى دقيقة قبل ما تطلب رابط جديد، واستعمل آخر إيميل وصلك.' : 'ما زبط نبعت الرابط: ' + r.error.message);
+        return;
+      }
+      loginEmail = email;
+      cooldown(btn);
+      loginMsg('بعتنالك إيميل على ' + email + '. اكبس على الرابط اللي فيه (من أي جهاز)، أو اكتب الكود اللي فيه هون. إذا ما لقيته، شيّك على الـSpam. استعمل آخر إيميل بيوصلك بس.');
+      var cf = $('form[data-code]'); cf.hidden = false; cf.elements.code.value = ''; cf.elements.code.focus();
+    });
+  });
+  $('form[data-code]').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = String(e.target.elements.code.value || '').replace(/\D/g, '');
+    var email = loginEmail || $('form[data-login]').elements.email.value.trim().toLowerCase();
+    if (!email || code.length < 6) { loginMsg('اكتب إيميلك فوق، وبعدين الكود اللي وصلك.'); return; }
+    var btn = e.target.querySelector('button'); btn.disabled = true;
+    sb.auth.verifyOtp({ email: email, token: code, type: 'email' }).then(function (r) {
       btn.disabled = false;
-      msg.hidden = false;
-      msg.textContent = r.error
-        ? 'ما زبط نبعت الرابط: ' + r.error.message
-        : 'بعتنالك رابط الدخول على ' + email + '. افتح إيميلك واكبس عليه (شيّك على الـSpam كمان).';
+      if (r.error) loginMsg('الكود غلط أو انتهى. تأكد إنه من آخر إيميل وصلك، أو اطلب واحد جديد.');
     });
   });
 
@@ -967,8 +993,22 @@
     });
   }
 
-  sb.auth.getSession().then(function (r) {
-    if (r.data && r.data.session) { userEmail = (r.data.session.user || {}).email || ''; load(); } else show('login');
+  // Coming back from the email link: ?token_hash=... (any device), or an error from an old-style link.
+  var qs = new URLSearchParams(location.search), hs = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var tokenHash = qs.get('token_hash');
+  var linkError = qs.get('error_description') || hs.get('error_description') || qs.get('error') || hs.get('error');
+  function cleanUrl() { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  function linkFailed() {
+    show('login');
+    loginMsg('رابط الدخول هاد انتهى أو انستعمل قبل (كل إيميل جديد بيلغي اللي قبله). اكتب إيميلك وبنبعتلك واحد جديد، وافتح آخر إيميل بيوصلك.');
+  }
+  var first = tokenHash
+    ? sb.auth.verifyOtp({ token_hash: tokenHash, type: qs.get('type') || 'email' }).then(function (r) { cleanUrl(); if (r.error) { linkFailed(); return true; } })
+    : Promise.resolve(linkError ? (cleanUrl(), linkFailed(), true) : false);
+  first.then(function (failed) {
+    return sb.auth.getSession().then(function (r) {
+      if (r.data && r.data.session) { userEmail = (r.data.session.user || {}).email || ''; load(); } else if (!failed) show('login');
+    });
   });
   sb.auth.onAuthStateChange(function (event, session) {
     if (event === 'SIGNED_IN' && session) { userEmail = (session.user || {}).email || ''; load(); }
