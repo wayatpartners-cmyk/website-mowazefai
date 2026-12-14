@@ -197,6 +197,14 @@ robots: noindex, nofollow
         </div>
         <p class="dash-note" data-biz-custom-msg role="status"></p>
       </form>
+      <div class="biz-read" data-read-drop>
+        <div class="biz-read-txt">
+          <b>⚡ أو أسرع: ارفع معلومات شغلك</b>
+          <span>صورة المنيو أو قائمة الأسعار، كتالوج، بروشور، صور منتجاتك، أو ملف PDF أو Word أو Excel. البوت بيقرأهم وبيعبّي كل المعلومات تحت لحاله.</span>
+        </div>
+        <label class="btn btn-primary biz-read-btn">📎 ارفع صور أو ملفات<input type="file" data-read-file multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md" hidden></label>
+        <p class="dash-note biz-read-msg" data-read-msg role="status"></p>
+      </div>
       <p class="dash-note">بعدها غيّر المعلومات لمعلومات شغلك الحقيقية، وجرّب كمان مرة.</p>
     </div>
 
@@ -550,6 +558,13 @@ robots: noindex, nofollow
 [data-view="app"] [hidden], .dash [hidden] { display: none !important; }
 .trial-steps { margin: 10px 0 14px; padding-inline-start: 22px; display: grid; gap: 6px; }
 .trial-cta-title { font-size: 1.3rem; font-weight: 700; margin: 0 0 4px; }
+.biz-read { margin: 14px 0 6px; padding: 14px 16px; border: 1.5px dashed rgba(0,0,0,.18); border-radius: 14px; background: #fafaf8; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; transition: border-color .2s, background-color .2s; }
+.biz-read.is-over { border-color: #e0182f; background: #fff5f6; }
+.biz-read-txt { flex: 1 1 260px; display: grid; gap: 4px; }
+.biz-read-txt span { font-size: .86rem; color: rgba(0,0,0,.6); line-height: 1.6; }
+.biz-read-btn { cursor: pointer; flex: none; }
+.biz-read-msg { flex-basis: 100%; margin: 0; }
+.biz-read-msg:empty { display: none; }
 .biz-custom { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--paper-2); }
 .biz-custom .dash-inline { margin-top: 6px; }
 @media (max-width: 860px) {
