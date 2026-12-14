@@ -1770,7 +1770,16 @@
     });
   }
 
+  // Where this client first came from (Reels, Google...), saved once for the owner dashboard.
+  var sourceSent = false;
+  function sendSource() {
+    if (sourceSent) return; sourceSent = true;
+    var src = null;
+    try { src = JSON.parse(localStorage.getItem('mz_src') || 'null'); } catch (e) {}
+    if (src && src.s) sb.rpc('set_my_source', { p_source: src.s, p_campaign: src.c || null }).then(function () {}, function () {});
+  }
   function load() {
+    sendSource();
     sb.from('client_usage').select('*').limit(1).then(function (r) {
       if (r.error) { fail('صار خطأ بتحميل البيانات: ' + r.error.message); return; }
       var u = (r.data || [])[0];

@@ -1,0 +1,136 @@
+<!--
+title: لوحة المبيعات | موظف AI
+description: لوحة خاصة لصاحبة الموقع: الزوار، التسجيلات، التجارب، والاشتراكات.
+path: /admin
+alt: /admin
+robots: noindex, nofollow
+-->
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <h1>لوحة المبيعات</h1>
+    <p class="lead">مين زار الموقع، مين سجّل، مين جرّب البوت، ومين دفع.</p>
+  </div>
+</section>
+
+<section class="container adm">
+  <p class="adm-msg" data-adm-msg role="status">عم نحمّل…</p>
+
+  <div data-adm-login hidden class="adm-card">
+    <h2>لازم تدخلي أول</h2>
+    <p>هاي اللوحة بتفتح بس لإيميل صاحبة الموقع. ادخلي من لوحة العميل بنفس الإيميل، وبعدها ارجعي هون.</p>
+    <a class="btn btn-primary" href="/dashboard">ادخلي</a>
+  </div>
+
+  <div data-adm-app hidden>
+    <div class="adm-bar">
+      <div class="adm-range" role="tablist" aria-label="الفترة">
+        <button type="button" data-days="1">اليوم</button>
+        <button type="button" data-days="7">7 أيام</button>
+        <button type="button" data-days="30" aria-selected="true">30 يوم</button>
+        <button type="button" data-days="90">3 شهور</button>
+      </div>
+      <button type="button" class="btn btn-ghost" data-adm-refresh>تحديث</button>
+    </div>
+
+    <div class="adm-kpis">
+      <div class="adm-kpi"><span>زوار</span><b data-k="visitors">0</b><small data-k="views"></small></div>
+      <div class="adm-kpi"><span>سجّلوا</span><b data-k="signups">0</b><small data-k="signups_r"></small></div>
+      <div class="adm-kpi"><span>جرّبوا البوت</span><b data-k="tried">0</b><small data-k="tried_r"></small></div>
+      <div class="adm-kpi adm-kpi--ok"><span>مشتركين الآن</span><b data-k="paid">0</b><small data-k="paid_new"></small></div>
+      <div class="adm-kpi adm-kpi--ok"><span>دخل شهري</span><b data-k="mrr">$0</b><small>من الاشتراكات الفعّالة</small></div>
+    </div>
+
+    <div class="adm-card">
+      <h2>وين الناس عم توقف؟</h2>
+      <div class="adm-funnel" data-funnel></div>
+    </div>
+
+    <div class="adm-grid">
+      <div class="adm-card">
+        <h2>الزوار والتسجيلات بالأيام</h2>
+        <div class="adm-chart" data-chart></div>
+        <p class="adm-legend"><i class="l-v"></i> زوار <i class="l-s"></i> تسجيلات</p>
+      </div>
+      <div class="adm-card">
+        <h2>من وين إجوا؟</h2>
+        <ul class="adm-list" data-sources></ul>
+        <h2 class="adm-sub">أكثر صفحات انزارت</h2>
+        <ul class="adm-list" data-pages></ul>
+      </div>
+    </div>
+
+    <div class="adm-card">
+      <div class="adm-head">
+        <h2>العملاء</h2>
+        <div class="adm-filter" role="tablist" aria-label="فلتر العملاء">
+          <button type="button" data-f="all" aria-selected="true">الكل</button>
+          <button type="button" data-f="follow">جرّبوا وما دفعوا</button>
+          <button type="button" data-f="untried">ما جرّبوا</button>
+          <button type="button" data-f="paid">دفعوا</button>
+        </div>
+      </div>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr><th>العميل</th><th>الحالة</th><th>جرّب</th><th>محادثات</th><th>جاي من</th><th>سجّل</th><th></th></tr></thead>
+          <tbody data-clients></tbody>
+        </table>
+      </div>
+      <p class="adm-empty" data-empty hidden>ما في حدا هون لسا.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.adm { padding-block: 10px 70px; display: grid; gap: 18px; }
+.adm-msg { color: var(--muted); margin: 0; }
+.adm-msg:empty { display: none; }
+.adm-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.adm-card h2 { font-size: 1.05rem; margin: 0 0 14px; }
+.adm-sub { margin-top: 22px !important; }
+.adm-bar, .adm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.adm-head h2 { margin: 0; }
+.adm-range, .adm-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+.adm-range button, .adm-filter button { font: inherit; font-size: .85rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--paper); color: var(--text); cursor: pointer; }
+.adm-range button[aria-selected="true"], .adm-filter button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.adm-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.adm-kpi { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 4px; }
+.adm-kpi span { color: var(--muted); font-size: .85rem; }
+.adm-kpi b { font-size: 1.9rem; line-height: 1.1; }
+.adm-kpi small { color: var(--faint); font-size: .78rem; min-height: 1em; }
+.adm-kpi--ok b { color: #0f8a4a; }
+.adm-funnel { display: grid; gap: 10px; }
+.adm-step { display: grid; grid-template-columns: 110px 1fr 70px; align-items: center; gap: 10px; font-size: .9rem; }
+.adm-step i { display: block; height: 26px; border-radius: 8px; background: var(--accent); min-width: 4px; transition: width .5s; }
+.adm-step b { text-align: end; }
+.adm-step small { color: var(--faint); font-weight: 400; }
+.adm-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+@media (max-width: 860px) { .adm-grid { grid-template-columns: 1fr; } .adm-step { grid-template-columns: 90px 1fr 60px; } }
+.adm-chart { display: flex; align-items: flex-end; gap: 3px; height: 180px; direction: ltr; border-bottom: 1px solid var(--line); }
+.adm-chart .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; position: relative; }
+.adm-chart .col .v { background: rgba(224,24,47,.28); border-radius: 3px 3px 0 0; }
+.adm-chart .col .s { position: absolute; bottom: 0; left: 25%; right: 25%; background: var(--accent); border-radius: 2px 2px 0 0; }
+.adm-legend { font-size: .8rem; color: var(--muted); margin: 10px 0 0; display: flex; align-items: center; gap: 6px; }
+.adm-legend i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.adm-legend .l-v { background: rgba(224,24,47,.28); } .adm-legend .l-s { background: var(--accent); margin-inline-start: 10px; }
+.adm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.adm-list li { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; font-size: .9rem; }
+.adm-list li i { grid-column: 1 / -1; height: 6px; border-radius: 4px; background: var(--paper-2); overflow: hidden; }
+.adm-list li i::after { content: ""; display: block; height: 100%; width: var(--w); background: var(--accent); }
+.adm-list .ltr { direction: ltr; text-align: start; }
+.adm-table-wrap { overflow-x: auto; margin-top: 14px; }
+.adm-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.adm-table th { text-align: start; color: var(--muted); font-weight: 500; padding: 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.adm-table td { padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.adm-table td small { display: block; color: var(--faint); direction: ltr; text-align: start; }
+.adm-tag { display: inline-block; font-size: .75rem; padding: 3px 9px; border-radius: 999px; background: var(--paper-2); white-space: nowrap; }
+.adm-tag--paid { background: #e7f8ee; color: #0f5e33; }
+.adm-tag--hot { background: #fff1e6; color: #9a4a00; }
+.adm-act { display: flex; gap: 6px; }
+.adm-act a { font-size: .8rem; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line-strong); text-decoration: none; color: var(--text); white-space: nowrap; }
+.adm-act a.wa { background: #25d366; border-color: #25d366; color: #fff; }
+.adm-empty { color: var(--faint); margin: 14px 0 0; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
+<script src="/assets/js/admin.js?v={{VERSION}}" defer></script>

@@ -436,4 +436,34 @@
     gtag('event', 'whatsapp_click', { link_location: where, page_path: location.pathname, page_language: root.lang });
     if (window.va) window.va('event', { name: 'whatsapp_click', data: { location: where } });
   });
+
+  // ---- Visits for the owner dashboard (/admin) ------------------------
+  // A random id kept in this browser (no name, no email), the page, and where the visitor came from.
+  // The first source is remembered, so a sign-up days later is still credited to the Reel that brought them.
+  (function () {
+    if (!PROD_HOST.test(location.hostname) || /^\/admin/.test(location.pathname)) return;
+    var ls = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+    var vid = ls('mz_vid');
+    if (!vid) { vid = 'v' + Math.random().toString(36).slice(2) + Date.now().toString(36); ls('mz_vid', vid); }
+    var qs = new URLSearchParams(location.search);
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var source = (qs.get('utm_source') || qs.get('src') || '').toLowerCase().slice(0, 60);
+    if (!source && ref && !PROD_HOST.test(ref)) {
+      source = /instagram/.test(ref) ? 'instagram' : /facebook|fb\.|messenger/.test(ref) ? 'facebook'
+        : /google\./.test(ref) ? 'google' : /whatsapp|wa\.me/.test(ref) ? 'whatsapp' : /tiktok/.test(ref) ? 'tiktok'
+        : /linkedin|lnkd/.test(ref) ? 'linkedin' : ref.replace(/^www\./, '').slice(0, 60);
+    }
+    if (!source && qs.get('fbclid')) source = 'instagram';
+    var campaign = (qs.get('utm_campaign') || qs.get('utm_content') || '').slice(0, 100);
+    if (source && !ls('mz_src')) ls('mz_src', JSON.stringify({ s: source, c: campaign }));
+    fetch('/api/dashboard-config').then(function (r) { return r.ok ? r.json() : null; }).then(function (cfg) {
+      if (!cfg || !cfg.url || !cfg.anonKey) return;
+      fetch(cfg.url + '/rest/v1/page_views', {
+        method: 'POST', keepalive: true,
+        headers: { apikey: cfg.anonKey, Authorization: 'Bearer ' + cfg.anonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ visitor: vid.slice(0, 64), path: location.pathname.slice(0, 200), source: source || null, campaign: campaign || null })
+      }).catch(function () {});
+    }).catch(function () {});
+  })();
 })();
