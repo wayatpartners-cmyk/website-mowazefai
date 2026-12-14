@@ -205,6 +205,7 @@ robots: noindex, nofollow
         <h3>جرّب البوت</h3>
         <div class="sim-top">
           <select class="field" data-sim-agent hidden aria-label="أي وكيل"></select>
+          <button class="btn btn-ghost" type="button" data-demo-sound aria-pressed="true" title="صوت الفيديو">🔊</button>
           <button class="btn btn-ghost" type="button" data-sim-reset>محادثة جديدة</button>
         </div>
       </div>
@@ -299,6 +300,29 @@ robots: noindex, nofollow
         <span class="dash-note" data-bot-saved role="status"></span>
       </div>
     </form>
+
+    <div class="dash-card" id="catalog">
+      <div class="dash-usage-top">
+        <h3>صور منتجاتك 📸</h3>
+        <span class="dash-note" data-cat-count></span>
+      </div>
+      <p class="dash-note">ضيف صورة لكل منتج أو خدمة، والبوت بيبعتها للزبون لحاله لما يسأل عنها، على واتساب وعلى موقعك. وإذا إلها رابط (صفحة المنتج بمتجرك مثلاً) بيبعته كمان.</p>
+      <ul class="cat-list" data-cat-list></ul>
+      <form class="cat-add" data-cat-form>
+        <div class="cat-pick">
+          <img data-cat-preview alt="" hidden>
+          <label class="btn btn-ghost cat-upload">ارفع صورة<input type="file" accept="image/*" data-cat-file hidden></label>
+          <span class="dash-note">أو</span>
+          <input class="field" type="url" name="img" placeholder="الصق رابط صورة (https://…)" dir="ltr" aria-label="رابط الصورة">
+        </div>
+        <input class="field" name="name" maxlength="120" placeholder="اسم المنتج والسعر، مثلاً: فستان سهرة أسود · 45 دينار" required aria-label="اسم المنتج">
+        <input class="field" type="url" name="link" placeholder="رابط صفحة المنتج (اختياري)" dir="ltr" aria-label="رابط المنتج">
+        <div class="dash-actions">
+          <button class="btn btn-primary" type="submit">ضيف المنتج</button>
+          <span class="dash-note" data-cat-msg role="status"></span>
+        </div>
+      </form>
+    </div>
 
     <div class="dash-card" id="kb">
       <div class="dash-usage-top">
@@ -637,7 +661,23 @@ robots: noindex, nofollow
 .sim-chat .voice .wave i { width: 3px; background: #6f9a72; border-radius: 2px; }
 .sim-chat .voice small { color: #5c6b5d; font-size: .75rem; }
 .sim-chat .m.photo { padding: 4px; }
-.sim-chat .photo .ph { width: 210px; max-width: 100%; height: 150px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+.sim-chat .photo .ph { display: block; width: 230px; max-width: 100%; height: auto; max-height: 280px; object-fit: cover; border-radius: 9px; background: #ddd; }
+.sim-chat .m.bot.photo { padding: 4px; }
+.sim-chat .voice .play { border: 0; cursor: pointer; font: inherit; }
+.sim-chat .voice .wave i { background: #9fb7a1; }
+.sim-chat .voice.is-playing .play { background: #128c4a; }
+.cat-list { list-style: none; margin: 12px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.cat-list li { border: 1px solid rgba(0,0,0,.08); border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.cat-list img { width: 100%; height: 130px; object-fit: cover; background: #eee; }
+.cat-list .cat-meta { padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; font-size: .86rem; flex: 1; }
+.cat-list .cat-meta a { font-size: .78rem; word-break: break-all; }
+.cat-list .cat-del { border: 0; background: none; color: #c0392b; cursor: pointer; padding: 6px 10px; text-align: start; font: inherit; font-size: .82rem; }
+.cat-list .cat-empty { grid-column: 1 / -1; padding: 12px 14px; color: rgba(0,0,0,.55); border-style: dashed; }
+.cat-add { display: grid; gap: 8px; border-top: 1px solid rgba(0,0,0,.06); padding-top: 12px; }
+.cat-pick { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cat-pick .field { flex: 1; min-width: 180px; }
+.cat-pick img { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; }
+.cat-upload { cursor: pointer; }
 .sim-chat .photo span { display: block; padding: 5px 6px 2px; }
 .sim-chat .m.note.notify { background: #141416; color: #fff; border-radius: 14px; padding: 10px 14px; max-width: 92%; font-size: .9rem; box-shadow: 0 8px 24px rgba(0,0,0,.2); animation: mzNotify .45s var(--ease); }
 .sim-chat .notify small { display: block; opacity: .65; font-size: .75rem; }
