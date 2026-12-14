@@ -158,6 +158,29 @@ robots: noindex, nofollow
       <ul class="leads" data-leads></ul>
     </div>
 
+    <div class="dash-card" data-paid-only id="conversations">
+      <div class="dash-usage-top">
+        <h3>المحادثات</h3>
+        <span class="dash-note" data-threads-count></span>
+      </div>
+      <div data-threads-list>
+        <p class="dash-note">كل محادثة البوت رد عليها، على واتساب وموقعك، بتظهر هون. اضغط على أي زبون عشان تقرأ المحادثة كاملة.</p>
+        <div class="dash-inline threads-tools">
+          <input class="field" type="search" data-threads-q placeholder="دوّر باسم أو رقم أو كلمة…" aria-label="دوّر بالمحادثات">
+          <button class="btn btn-ghost" type="button" data-threads-refresh>تحديث</button>
+        </div>
+        <ul class="threads" data-threads></ul>
+      </div>
+      <div class="thread-view" data-thread-view hidden>
+        <div class="thread-head">
+          <button class="btn btn-ghost" type="button" data-thread-back>→ رجوع</button>
+          <div><b data-thread-name></b><small data-thread-sub></small></div>
+          <a class="btn btn-ghost" data-thread-wa target="_blank" rel="noopener" hidden>كمّل معه على واتساب</a>
+        </div>
+        <div class="sim-chat thread-chat" data-thread-chat></div>
+      </div>
+    </div>
+
     <!-- Bot setup: business info → simulated chat → approve -->
     <div class="dash-card" id="bot">
       <div class="dash-usage-top">
@@ -187,6 +210,11 @@ robots: noindex, nofollow
       </div>
       <p class="dash-note">هاي محاكاة بنفس البوت اللي رح يرد على زباينك، وما بتنخصم من باقتك.</p>
       <div class="sim-chat" data-sim-chat aria-live="polite"></div>
+      <p class="demo-cap" data-demo-cap aria-live="polite"></p>
+      <div class="demo-rail">
+        <p class="demo-rail-title">شو بيعمل البوت تبعك؟</p>
+        <div class="demo-feats" data-demo-feats></div>
+      </div>
       <form class="sim-input" data-sim-form>
         <input class="field" name="text" placeholder="اكتب كأنك زبون… مثلاً: قديش السعر؟" autocomplete="off" maxlength="1500">
         <button class="btn btn-primary" type="submit">ابعت</button>
@@ -548,7 +576,6 @@ robots: noindex, nofollow
 .leads li p { margin: 4px 0; }
 .leads li a { font-weight: 600; font-size: .9rem; }
 .leads li.leads-empty { color: rgba(0,0,0,.55); border-style: dashed; }
-.sim-chat .m.note.lead { background: #fff8e1; color: #7a5b00; border-radius: 10px; padding: 6px 10px; max-width: 92%; }
 .dash-follow textarea { margin-top: 6px; }
 .kb-up { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
 .kb-pick { cursor: pointer; }
@@ -589,7 +616,6 @@ robots: noindex, nofollow
 .dash-label { display: grid; gap: 6px; margin-top: 10px; font-weight: 600; font-size: .95rem; }
 .field.ltr { direction: ltr; text-align: left; }
 .leads li button { margin-inline-start: 8px; }
-.sim-chat .m.note.book { background: #e8f5e9; color: #1d5e2e; border-radius: 10px; padding: 6px 10px; max-width: 92%; }
 .dash-perks { margin: 12px 0 0; padding-inline-start: 18px; display: grid; gap: 4px; color: rgba(0,0,0,.75); }
 .dash-trial { border-color: rgba(232,163,23,.5); background: #fffaf0; }
 .dash-connect { gap: 10px; }
@@ -613,10 +639,34 @@ robots: noindex, nofollow
 .sim-chat .m.photo { padding: 4px; }
 .sim-chat .photo .ph { width: 210px; max-width: 100%; height: 150px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
 .sim-chat .photo span { display: block; padding: 5px 6px 2px; }
-.sim-chat .m.note.heard { background: #eef4ff; color: #28457a; border-radius: 10px; padding: 6px 10px; max-width: 92%; }
 .sim-chat .m.note.notify { background: #141416; color: #fff; border-radius: 14px; padding: 10px 14px; max-width: 92%; font-size: .9rem; box-shadow: 0 8px 24px rgba(0,0,0,.2); animation: mzNotify .45s var(--ease); }
 .sim-chat .notify small { display: block; opacity: .65; font-size: .75rem; }
 .sim-chat .notify b { display: block; }
+.sim-chat .m.note.time { background: #e1f2fb; color: #3d5a6b; border-radius: 8px; padding: 3px 10px; font-size: .78rem; box-shadow: 0 1px 1px rgba(0,0,0,.05); }
+.demo-cap { min-height: 1.6em; margin: -4px 0 8px; text-align: center; font-weight: 700; color: #128c4a; transition: opacity .3s; }
+.demo-rail { border: 1px solid rgba(0,0,0,.08); border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; background: #fafaf8; }
+.demo-rail-title { margin: 0 0 8px; font-weight: 700; font-size: .95rem; }
+.demo-feats { display: flex; flex-wrap: wrap; gap: 6px; }
+.demo-feats .feat { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: #fff; border: 1px solid rgba(0,0,0,.1); font-size: .84rem; transition: background .35s, color .35s, opacity .35s, transform .35s, border-color .35s; }
+.demo-feats .feat i { font-style: normal; }
+.demo-feats.playing .feat { opacity: .45; }
+.demo-feats.playing .feat.on { opacity: 1; background: #e7f8ee; border-color: #25d366; color: #0f5e33; }
+.demo-feats.playing .feat.now { background: #25d366; color: #fff; transform: scale(1.06); box-shadow: 0 4px 14px rgba(37,211,102,.35); }
+@media (prefers-reduced-motion: reduce) { .demo-feats .feat { transition: none; } .demo-feats.playing .feat.now { transform: none; } }
+.threads-tools { margin: 10px 0 4px; }
+.threads { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; max-height: 520px; overflow-y: auto; }
+.threads .thread { width: 100%; display: flex; align-items: center; gap: 10px; text-align: start; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; padding: 10px 12px; cursor: pointer; font: inherit; color: inherit; }
+.threads .thread:hover { border-color: #25d366; }
+.thread-av { width: 36px; height: 36px; flex: none; border-radius: 50%; background: #f0f2f1; display: flex; align-items: center; justify-content: center; }
+.thread-mid { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.thread-last { color: rgba(0,0,0,.55); font-size: .86rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.thread-meta { color: rgba(0,0,0,.45); font-size: .78rem; flex: none; }
+.threads-empty { color: rgba(0,0,0,.55); border: 1px dashed rgba(0,0,0,.15); border-radius: 12px; padding: 12px 14px; }
+.thread-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.thread-head > div { flex: 1; display: flex; flex-direction: column; }
+.thread-head small { color: rgba(0,0,0,.55); }
+.thread-chat { max-height: 520px; }
+.sim-chat .m .m-time { display: block; font-size: .7rem; color: rgba(0,0,0,.4); margin-top: 2px; text-align: end; }
 @keyframes mzNotify { from { transform: translateY(-12px) scale(.97); opacity: 0; } }
 .sim-input { display: flex; gap: 8px; margin-bottom: 12px; }
 .sim-input .field { flex: 1; }
