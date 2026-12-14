@@ -446,7 +446,7 @@
     ['book', '📅', 'بيحجز بجدولك'],
     ['remind', '⏰', 'بيذكّر الزبون بموعده'],
     ['notify', '🔔', 'بيبعتلك إشعار فوري'],
-    ['english', '🌍', 'بيرد بالإنجليزي كمان'],
+    ['english', '🌍', 'بيرد بأي لغة وبأي لهجة'],
     ['handoff', '👤', 'بيحوّل لموظف وقت اللزوم']
   ];
   var DEMOS = {
@@ -549,7 +549,10 @@
       { notify: { t: '🔔 حجز رحلة جديد', d: 'خالد · العقبة 3 ليالي · عيلة من 4 · حوالي 490 دينار · عربون 147' }, f: 'notify' },
       { t: 'زبون ثاني · 10:50 بالليل', f: 'night' },
       { c: 'Hi, do you organize Petra and Wadi Rum trips?' },
-      { b: 'Hi! 🏜️ Yes, our Petra and Wadi Rum trip is 2 days for 95 JD per person, including accommodation, transport and breakfast. How many people are you?', f: 'english' }
+      { b: 'Hi! 🏜️ Yes, our Petra and Wadi Rum trip is 2 days for 95 JD per person, including accommodation, transport and breakfast. How many people are you?', f: 'english' },
+      { t: 'زبون من السعودية · 11:20 بالليل' },
+      { c: 'هلا، أبي رحلة لوادي رم لشخصين، كم السعر؟' },
+      { b: 'هلا والله 🌟 رحلة البتراء ووادي رم يومين بـ95 دينار للشخص، يعني 190 دينار لكم الاثنين، شاملة السكن والمواصلات والفطور. تبغى أحجز لكم؟', f: 'english' }
     ],
     training: [
       { t: 'اليوم · 10:15 بالليل', f: 'night' },
