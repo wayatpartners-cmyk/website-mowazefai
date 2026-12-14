@@ -32,7 +32,7 @@
       { c: 'حلو كثير بس شوي غالي 🙈' },
       { b: 'بفهمك 💕 بس قماشه كريب ثقيل وما بيتجعّد، وبيضل معك سنين. ولو أخدتي معه قطعة ثانية التوصيل عليكِ ببلاش، وعنا عبايات من 20 دينار بتلبق عليه، متل هاي 👇', f: 'objection' },
       { bimg: { k: 'abaya', c: 'عباية سودا مطرّزة · 25 دينار' }, f: 'catalog' },
-      { voice: { t: 'طيب بدي الفستان مقاس L، وعباية سودا مقاس L كمان. اسمي رنا ورقمي 0791234567، والعنوان إربد شارع الجامعة جنب مجمع الشيخ خليل', d: '0:14' }, f: 'voice' },
+      { voice: { t: 'طيب بدي الفستان مقاس L، وعباية سودا مقاس L كمان. اسمي رنا ورقمي 0791234567، والعنوان إربد شارع الجامعة جنب مجمع الشيخ خليل', d: '0:18' }, f: 'voice' },
       { b: 'تم يا رنا ✅\n• فستان سهرة أسود L: 45 دينار\n• عباية سودا مطرّزة L: 25 دينار\nالمجموع 70 دينار، والتوصيل لإربد مجاني 🎁\nالدفع كاش عند الاستلام أو CliQ، وبيوصلك خلال يوم أو يومين.', f: 'order' },
       { notify: { t: '🛒 طلب جديد · 70 دينار', d: 'رنا · فستان أسود L + عباية L · إربد · كاش عند الاستلام' }, f: 'notify' },
       { t: 'زبونة ثانية · 9:40 الصبح' },
@@ -44,7 +44,7 @@
     ],
     clinic: [
       { t: 'اليوم · 11:40 بالليل', f: 'night' },
-      { voice: { t: 'مرحبا، ضرسي بوجعني كثير من يومين وما عم بقدر أنام، بدي احجز عند الدكتور بأقرب وقت', d: '0:07' }, f: 'voice' },
+      { voice: { t: 'مرحبا، ضرسي بوجعني كثير من يومين وما عم بقدر أنام، بدي احجز عند الدكتور بأقرب وقت', d: '0:09' }, f: 'voice' },
       { b: 'سلامتك 🙏 أقرب موعد بكرا الساعة 10:30 الصبح أو 4 العصر، والكشفية 10 دنانير. وإذا صار في ورم أو الوجع زاد كثير، تعال أول ما نفتح الساعة 10.', f: 'prices' },
       { img: { k: 'xray', t: 'صورة أشعة بانوراما للأسنان' }, c: 'وهاي صورة أشعة عملتها قبل شهر', f: 'photo' },
       { b: 'وصلت صورة الأشعة 👍 هاي أشعة بانوراما لكل الأسنان، والدكتور رح يشوفها بالكشف ويحكيلك بالزبط شو الوضع. أثبتلك 10:30؟' },
@@ -64,7 +64,7 @@
       { c: 'صباح الخير، فاتحين؟ بدي فطور للعيلة' },
       { b: 'صباح النور 🌿 بنفتح الساعة 7، بس بتقدر تطلب هلأ وبنجهّزلك أول طلب. الفطور العائلي (4 أشخاص) بـ12 دينار، ومنقوشة الزعتر 0.75 والجبنة 1.25.', f: 'prices' },
       { bimg: { k: 'breakfast', c: 'الفطور العائلي · 12 دينار' }, f: 'catalog' },
-      { voice: { t: 'بدي فطور عائلي وزيدلي 4 مناقيش زعتر و2 جبنة، على شارع الجامعة عمارة 14 الطابق الثالث. أحمد، 0787654321', d: '0:11' }, f: 'voice' },
+      { voice: { t: 'بدي فطور عائلي وزيدلي 4 مناقيش زعتر و2 جبنة، على شارع الجامعة عمارة 14 الطابق الثالث. أحمد، 0787654321', d: '0:12' }, f: 'voice' },
       { b: 'تمام يا أحمد 👌 بتحب نزيدلك صحن حمص بـ1.5؟ مع فطور عيلة بيخلص بسرعة 😄', f: 'objection' },
       { c: 'هههه آه زيد' },
       { b: 'تم ✅\n• فطور عائلي: 12\n• 4 زعتر: 3\n• 2 جبنة: 2.5\n• صحن حمص: 1.5\n• توصيل: 1\nالمجموع 20 دينار. أول طلب بيطلع الساعة 7 وبيوصلك سخن 🔥', f: 'order' },
@@ -81,7 +81,7 @@
       { b: 'أكيد حبيبتي 💕 هاي قصة بوب قصيرة مع هايلايت فاتح. القص والسشوار 15 دينار والصبغة من 35، يعني حوالي 50 دينار.', f: 'prices' },
       { c: 'امم شوي كثير' },
       { b: 'بفهمك 🌸 بس صبغاتنا خالية من الفورمالين وبتحافظ على شعرك. ونصيحة: البروتين بعد الصبغة بيثبّت اللون وبيخلّي الشعر يلمع، من 60 دينار، وبتعمليه بنفس الزيارة.', f: 'objection' },
-      { voice: { t: 'خلص بدي القص والصبغة هالمرة، الخميس العصر إذا في مجال. اسمي سارة 0795551234', d: '0:06' }, f: 'voice' },
+      { voice: { t: 'خلص بدي القص والصبغة هالمرة، الخميس العصر إذا في مجال. اسمي سارة 0795551234', d: '0:11' }, f: 'voice' },
       { b: 'الخميس فاضي عنا الساعة 4 العصر أو 6 المسا. أي واحد بناسبك؟' },
       { c: '4' },
       { b: 'تم يا سارة ✅ حجزتلك قص وصبغة الخميس الساعة 4 العصر، عبدون، شارع القاهرة، بناية 12. بنستناكِ 💕', f: 'book' },
@@ -93,7 +93,7 @@
       { b: 'Hi! 💅 We\'re in Abdoun, Cairo Street, building 12. We\'re open Saturday to Thursday, 10am to 9pm. Would you like me to book you an appointment?', f: 'english' }
     ],
     realestate: [
-      { voice: { t: 'مرحبا، بدور على شقة إيجار 3 غرف بخلدا أو الصويفية، ميزانيتي لحد 450 بالشهر', d: '0:07' }, f: 'voice' },
+      { voice: { t: 'مرحبا، بدور على شقة إيجار 3 غرف بخلدا أو الصويفية، ميزانيتي لحد 450 بالشهر', d: '0:10' }, f: 'voice' },
       { b: 'أهلين 🏡 الإيجارات عنا بتبلّش من 300 دينار، وبنلاقيلك خيارات 3 غرف بخلدا والصويفية ضمن ميزانيتك، مفروش أو فاضي. شو بتفضّل؟', f: 'prices' },
       { c: 'فاضية، وطابق أول أو ثاني' },
       { b: 'عنا متل هاي مثلاً بخلدا 👇 والمستشار بيأكدلك شو المتوفر بالزبط حسب طلبك.' },
@@ -112,7 +112,7 @@
     travel: [
       { c: 'مرحبا، شو عندكم رحلات الشهر الجاي؟' },
       { b: 'أهلين ✈️ عنا:\n• العقبة 3 ليالي من 140 للشخص\n• البتراء ووادي رم يومين 95\n• تركيا 6 ليالي من 520\n• عمرة من 450\nكلها شاملة الإقامة والمواصلات والفطور. شو بيستهويك؟', f: 'prices' },
-      { voice: { t: 'إحنا عيلة، أنا وزوجتي وولدين، واحد عمره 4 وواحد 9، وبدنا إشي آخر أسبوع بالشهر', d: '0:08' }, f: 'voice' },
+      { voice: { t: 'إحنا عيلة، أنا وزوجتي وولدين، واحد عمره 4 وواحد 9، وبدنا إشي آخر أسبوع بالشهر', d: '0:09' }, f: 'voice' },
       { b: 'حلو! للعيلة العقبة بتجنن 🏖️ وابنك اللي عمره 4 إله خصم 50%. يعني تقريباً 490 دينار للعيلة كاملة بدل 560.' },
       { bimg: { k: 'aqaba', c: 'العقبة · 3 ليالي · شاملة الإقامة والفطور' }, f: 'catalog' },
       { c: 'تركيا أحلى بس غالية كثير' },
@@ -131,7 +131,7 @@
     ],
     training: [
       { t: 'اليوم · 10:15 بالليل', f: 'night' },
-      { voice: { t: 'مرحبا، بدي سجّل إنجليزي بس ما بعرف شو مستواي، وبفضّل المسا بعد الشغل', d: '0:06' }, f: 'voice' },
+      { voice: { t: 'مرحبا، بدي سجّل إنجليزي بس ما بعرف شو مستواي، وبفضّل المسا بعد الشغل', d: '0:07' }, f: 'voice' },
       { b: 'أهلين 📚 دورة الإنجليزي محادثة بـ45 دينار بالشهر، وفي شعب مسائية من الأحد للخميس لحد 9 المسا. وقبل ما تبلّش بنحدد مستواك عشان تكون بالشعبة الصح.', f: 'prices' },
       { c: 'وعندي ابن عمره 10 سنين، في إشي إله؟' },
       { b: 'أكيد 🌟 دورات الأطفال 35 دينار بالشهر، يوم السبت الصبح. بتحبي أسجّلكم إنتو الثنين؟' },
@@ -156,6 +156,12 @@
     ['travel', 'سياحة وسفر', 'رحلات الأفق'],
     ['training', 'مركز تدريب', 'أكاديمية المهارات']
   ];
+  var UI = { owner: 'واتساب صاحب الشغل · هلأ', typing: 'عم يكتب…', recording: '🎤 عم يسجّل رسالة صوتية…', sendingPhoto: '📷 عم يبعت صورة…',
+    done: '✨ هاد كله بيعمله البوت لحاله، 24 ساعة.', soundOn: '🔊 الصوت شغّال', soundOff: '🔇 شغّل الصوت', play: 'شغّل الرسالة الصوتية' };
+  var VOICE = 'voice_';
+  // The English page loads demo-en.js first and marks the section data-lang="en".
+  var EN = root.getAttribute('data-lang') === 'en' && window.MZ_DEMO_EN;
+  if (EN) { FEATS = EN.FEATS; DEMOS = EN.DEMOS; TYPES = EN.TYPES; UI = EN.UI; VOICE = 'voice_en_'; }
 
   var chat = $('[data-rdemo-chat]', root), tabs = $('[data-rdemo-types]', root), feats = $('[data-rdemo-feats]', root);
   var cap = $('[data-rdemo-cap]', root), nameEl = $('[data-rdemo-name]', root), soundBtn = $('[data-rdemo-sound]', root);
@@ -166,16 +172,16 @@
   function clearTimers() { timers.forEach(clearTimeout); timers = []; }
   function scroll() { chat.scrollTop = chat.scrollHeight; }
   function el(tag, cls, text) { var d = document.createElement(tag); if (cls) d.className = cls; if (text != null) d.textContent = text; return d; }
-  function msg(cls, text) { var d = el('div', 'rm ' + cls, text); chat.appendChild(d); scroll(); return d; }
+  function msg(cls, text) { var d = el('div', 'rm ' + cls, text); d.dir = 'auto'; chat.appendChild(d); scroll(); return d; }
   function photo(cls, src, alt, caption) {
     var d = el('div', 'rm ' + cls + ' rm-photo');
     var im = el('img'); im.src = src; im.alt = alt || ''; im.addEventListener('load', scroll); d.appendChild(im);
-    if (caption) d.appendChild(el('span', '', caption));
+    if (caption) { var cs = el('span', '', caption); cs.dir = 'auto'; d.appendChild(cs); }
     chat.appendChild(d); scroll();
   }
   function notify(n) {
     var d = el('div', 'rm rm-notify');
-    d.appendChild(el('small', '', 'واتساب صاحب الشغل · هلأ'));
+    d.dir = 'auto'; d.appendChild(el('small', '', UI.owner));
     d.appendChild(el('b', '', n.t)); d.appendChild(el('span', '', n.d));
     chat.appendChild(d); scroll();
   }
@@ -186,7 +192,7 @@
   // A voice note: plays the real recording when sound is on, otherwise the wave fills silently for its length.
   function voice(v, key, done) {
     var d = el('div', 'rm rm-you rm-voice');
-    var p = el('button', 'rm-play', '▶'); p.type = 'button'; p.setAttribute('aria-label', 'شغّل الرسالة الصوتية'); d.appendChild(p);
+    var p = el('button', 'rm-play', '▶'); p.type = 'button'; p.setAttribute('aria-label', UI.play); d.appendChild(p);
     var w = el('span', 'rm-wave');
     var bars = [6, 12, 18, 10, 20, 14, 8, 16, 22, 12, 6, 14, 18, 9, 15, 11, 7, 13, 19, 10, 15, 9, 17, 12].map(function (h) { var i = el('i'); i.style.height = h + 'px'; w.appendChild(i); return i; });
     d.appendChild(w);
@@ -198,7 +204,7 @@
       p.textContent = '❚❚';
       function end() { if (finished) return; finished = true; p.textContent = '▶'; paint(0); t.textContent = v.d; if (cb) cb(); }
       if (withSound) {
-        var a = new Audio(MEDIA + 'voice_' + key + '.mp3'); audio = a;
+        var a = new Audio(MEDIA + VOICE + key + '.mp3'); audio = a;
         a.addEventListener('loadedmetadata', function () { if (isFinite(a.duration)) total = a.duration; });
         a.addEventListener('timeupdate', function () { if (a.duration) { paint(a.currentTime / a.duration); t.textContent = fmt(a.duration - a.currentTime); } });
         a.addEventListener('ended', end);
@@ -247,7 +253,7 @@
     function next() {
       if (n >= steps.length) {
         $$('.rfeat.now', feats).forEach(function (x) { x.classList.remove('now'); });
-        if (cap) cap.textContent = '✨ هاد كله بيعمله البوت لحاله، 24 ساعة.';
+        if (cap) cap.textContent = UI.done;
         if (auto) later(function () { play((cur + 1) % TYPES.length); }, 5000);
         return;
       }
@@ -255,13 +261,13 @@
       if (s.t) { msg('rm-time', s.t); if (s.f) light(s.f); later(next, 900); return; }
       if (s.notify) { notify(s.notify); if (s.f) light(s.f); later(next, 1900); return; }
       if (s.bimg) {
-        var tb = msg('rm-bot rm-typing', '📷 عم يبعت صورة…');
+        var tb = msg('rm-bot rm-typing', UI.sendingPhoto);
         later(function () { tb.remove(); photo('rm-bot', MEDIA + 'img_' + s.bimg.k + '.jpg', s.bimg.c, s.bimg.c); if (s.f) light(s.f); later(next, 1900); }, 1100);
         return;
       }
       var who = s.b ? 'bot' : 'you';
       var text = s.b || s.c || '';
-      var typing = msg('rm-' + who + ' rm-typing', who === 'you' ? (s.voice ? '🎤 عم يسجّل رسالة صوتية…' : (s.img ? '📷 عم يبعت صورة…' : 'عم يكتب…')) : 'عم يكتب…');
+      var typing = msg('rm-' + who + ' rm-typing', who === 'you' ? (s.voice ? UI.recording : (s.img ? UI.sendingPhoto : UI.typing)) : UI.typing);
       later(function () {
         typing.remove();
         if (s.voice) { if (s.f) light(s.f); voice(s.voice, key, function () { later(next, 700); }); return; }
@@ -278,7 +284,7 @@
   function setSound(on) {
     sound = !!on;
     if (!sound) stopAudio();
-    if (soundBtn) { soundBtn.textContent = sound ? '🔊 الصوت شغّال' : '🔇 شغّل الصوت'; soundBtn.setAttribute('aria-pressed', sound ? 'true' : 'false'); }
+    if (soundBtn) { soundBtn.textContent = sound ? UI.soundOn : UI.soundOff; soundBtn.setAttribute('aria-pressed', sound ? 'true' : 'false'); }
   }
   TYPES.forEach(function (t, i) {
     var b = el('button', 'demo-type', t[1]); b.type = 'button'; b.setAttribute('role', 'tab');
