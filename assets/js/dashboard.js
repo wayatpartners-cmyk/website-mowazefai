@@ -1710,7 +1710,7 @@
       var v = $('[data-mg-video]', root); v.src = META_VIDEO; v.hidden = false;
       $('[data-mg-stage]', root).hidden = true; $('.mg-ctrl', root).hidden = true; return;
     }
-    var CAPS = ['1. الإعدادات ← الشركاء', '2. إضافة ← منح شريك إمكانية الوصول', '3. الصق رقمنا وبيطلع Mowazef AI', '4. اختار صفحتك وإنستغرام ← حفظ'];
+    var CAPS = ['1. الإعدادات ← الشركاء', '2. إضافة ← منح شريك صلاحية الوصول', '3. الصق رقم Mowazef AI ← التالي', '4. علّم صفحتك ← الوصول الكامل ← تعيين أصول'];
     var frames = $$('[data-f]', root), dots = $$('[data-mg-steps] button', root), cap = $('[data-mg-cap]', root), play = $('[data-mg-play]', root);
     var at = 0, timer = null;
     function go(i) {
