@@ -273,7 +273,7 @@
       if (!trial) { setupReports(); setupAgents(); setupWidget(); }
     });
     if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); setupThreads(); }
-    if (!trial) setupWa();
+    if (!trial) { setupWa(); setupMeta(u.client_id); }
   }
 
   // ---- Bot setup: business info (bot_configs) → simulated chat → approve ----
@@ -1702,6 +1702,61 @@
       });
     });
   }
+  // ---- Facebook Messenger + Instagram: the client adds us in Meta Business Suite, we connect, status shows here ----
+  var metaReady = false;
+  var META_LABEL = { requested: 'بانتظارنا', in_progress: 'عم نربط', connected: 'مربوط', problem: 'بدنا منك إشي' };
+  function paintMeta(row) {
+    var badge = $('[data-meta-status]'), track = $('[data-meta-track]'), steps = $('[data-meta-steps]'), note = $('[data-meta-admin]');
+    if (!row) { badge.textContent = 'مش مربوط'; badge.className = 'dash-badge'; track.hidden = true; steps.hidden = false; note.hidden = true; return; }
+    badge.textContent = META_LABEL[row.status] || row.status;
+    badge.className = 'dash-badge' + (row.status === 'connected' ? ' is-wa' : '');
+    track.hidden = false;
+    var order = ['requested', 'in_progress', 'connected'], at = order.indexOf(row.status);
+    if (row.status === 'problem') at = 0;
+    $$('[data-mt]', track).forEach(function (li, i) {
+      li.classList.toggle('is-done', i < at || (i === at && row.status === 'connected'));
+      li.classList.toggle('is-now', i === at && row.status !== 'connected');
+    });
+    var d = $('[data-mt-date]', track);
+    try { d.textContent = new Date(row.requested_at).toLocaleDateString('ar-JO', { day: 'numeric', month: 'long', timeZone: 'Asia/Amman' }); } catch (e) { d.textContent = ''; }
+    note.hidden = !row.admin_note; note.textContent = row.admin_note || '';
+    // Steps stay open while something is still needed from the client.
+    steps.hidden = row.status === 'connected' || row.status === 'in_progress';
+    var f = $('form[data-meta-form]');
+    if (row.page) f.elements.page.value = row.page;
+    if (row.instagram) f.elements.instagram.value = row.instagram;
+    $('[data-meta-form] [type=submit]').textContent = row.status === 'problem' ? 'صلّحتها، جرّبوا كمان مرة' : 'خلصت، أضفتكم';
+  }
+  function loadMeta(cid) {
+    sb.from('meta_connects').select('*').eq('client_id', cid).maybeSingle().then(function (r) { paintMeta(r.error ? null : r.data); });
+  }
+  function setupMeta(cid) {
+    if (metaReady || !$('#meta')) return; metaReady = true;
+    loadMeta(cid);
+    $('[data-meta-copy]').addEventListener('click', function () {
+      var t = $('[data-meta-email]').textContent, b = this;
+      (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
+        b.textContent = 'انسخ ✓'; setTimeout(function () { b.textContent = 'انسخ'; }, 1800);
+      }, function () {});
+    });
+    $('form[data-meta-form]').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, m = $('[data-meta-msg]'), btn = f.querySelector('[type=submit]');
+      var page = f.elements.page.value.trim(), ig = f.elements.instagram.value.trim();
+      if (!page && !ig) { m.textContent = 'اكتب اسم صفحتك أو حساب إنستغرام.'; return; }
+      btn.disabled = true; m.textContent = '';
+      sb.rpc('request_meta_connect', { p_page: page, p_instagram: ig, p_note: f.elements.note.value.trim() || null }).then(function (r) {
+        btn.disabled = false;
+        var j = r.data || {};
+        if (r.error || !j.ok) {
+          m.textContent = j.reason === 'subscribe_first' ? 'الربط بيتفعّل بعد الاشتراك.' : 'ما زبط نبعت الطلب. جرّب كمان شوي.'; return;
+        }
+        m.textContent = 'وصلنا ✓ رح نربط صفحتك خلال 24 ساعة، والحالة بتتغير هون.';
+        loadMeta(cid);
+      });
+    });
+  }
+
   function setupWa() {
     if (waReady) return; waReady = true;
     setupWaFor($('#whatsapp'), 1);

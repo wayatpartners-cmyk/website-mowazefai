@@ -60,6 +60,21 @@ robots: noindex, nofollow
       </div>
     </div>
 
+    <div class="adm-card" id="meta-queue">
+      <div class="adm-head">
+        <h2>طلبات ربط ماسنجر وإنستغرام <span class="adm-tag adm-tag--hot" data-meta-count hidden></span></h2>
+        <a class="btn btn-ghost" href="https://business.facebook.com/latest/settings/" target="_blank" rel="noopener">افتحي Meta Business Suite</a>
+      </div>
+      <p class="adm-hint">العميل بيضيفك على صفحته وبيكبس «خلصت، أضفتكم». اقبلي الدعوة، اربطي الصفحة بـ n8n، وغيّري الحالة هون. العميل بيشوف الحالة بلوحته.</p>
+      <div class="adm-table-wrap">
+        <table class="adm-table">
+          <thead><tr><th>العميل</th><th>الصفحة</th><th>إنستغرام</th><th>طلب</th><th>الحالة</th><th>رسالة للعميل (اختياري)</th><th></th></tr></thead>
+          <tbody data-meta-rows></tbody>
+        </table>
+      </div>
+      <p class="adm-empty" data-meta-empty hidden>ما في طلبات لسا.</p>
+    </div>
+
     <div class="adm-card">
       <div class="adm-head">
         <h2>العملاء</h2>
@@ -131,6 +146,10 @@ robots: noindex, nofollow
 .adm-act a { font-size: .8rem; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line-strong); text-decoration: none; color: var(--text); white-space: nowrap; }
 .adm-act a.wa { background: #25d366; border-color: #25d366; color: #fff; }
 .adm-empty { color: var(--faint); margin: 14px 0 0; }
+.adm-hint { color: var(--muted); font-size: .88rem; margin: 10px 0 0; }
+.adm-table select, .adm-table input { font: inherit; font-size: .85rem; padding: 6px 8px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper); color: var(--text); max-width: 100%; }
+.adm-table input { min-width: 160px; }
+.adm-act button { font: inherit; font-size: .8rem; padding: 5px 10px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
 <script src="/assets/js/admin.js?v={{VERSION}}" defer></script>

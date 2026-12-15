@@ -92,9 +92,41 @@
         msg.textContent = /not allowed/i.test(r.error.message) ? 'هاد الإيميل ما إله صلاحية يفتح لوحة المبيعات.' : 'صار خطأ: ' + r.error.message;
         $('[data-adm-app]').hidden = true; return;
       }
-      data = r.data; msg.textContent = ''; $('[data-adm-app]').hidden = false; render();
+      data = r.data; msg.textContent = ''; $('[data-adm-app]').hidden = false; render(); loadMeta();
     });
   }
+
+
+  // ---- Messenger / Instagram connection queue ----
+  var MST = { requested: 'بانتظارك', in_progress: 'عم تربطي', connected: 'مربوط ✓', problem: 'مشكلة (بدنا من العميل)' };
+  function loadMeta() {
+    sb.rpc('admin_meta_requests').then(function (r) {
+      var rows = r.error ? [] : (r.data || []);
+      var open = rows.filter(function (x) { return x.status === 'requested' || x.status === 'problem'; }).length;
+      var cnt = $('[data-meta-count]'); cnt.hidden = !open; cnt.textContent = open + ' جديد';
+      $('[data-meta-empty]').hidden = rows.length > 0;
+      $('[data-meta-rows]').innerHTML = rows.map(function (x) {
+        var ig = String(x.instagram || '').replace(/^@/, '');
+        var opts = Object.keys(MST).map(function (k) { return '<option value="' + k + '"' + (k === x.status ? ' selected' : '') + '>' + MST[k] + '</option>'; }).join('');
+        return '<tr data-cid="' + esc(x.client_id) + '"><td><b>' + esc(x.name || '–') + '</b><small>' + esc(x.email) + '</small>' + (x.note ? '<small style="direction:rtl;text-align:right">' + esc(x.note) + '</small>' : '') + '</td>' +
+          '<td>' + esc(x.page || '–') + '</td>' +
+          '<td>' + (ig ? '<a href="https://instagram.com/' + encodeURIComponent(ig) + '" target="_blank" rel="noopener" dir="ltr">@' + esc(ig) + '</a>' : '–') + '</td>' +
+          '<td>' + ago(x.requested) + '</td>' +
+          '<td><select data-ms>' + opts + '</select></td>' +
+          '<td><input data-mn maxlength="500" value="' + esc(x.admin_note || '') + '" placeholder="مثلاً: ما وصلتنا الدعوة، ضيفنا كمان مرة"></td>' +
+          '<td><div class="adm-act"><button type="button" data-msave>احفظ</button></div></td></tr>';
+      }).join('');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-msave]'); if (!b) return;
+    var tr = b.closest('tr');
+    b.disabled = true; b.textContent = '…';
+    sb.rpc('admin_set_meta', { p_client: tr.getAttribute('data-cid'), p_status: $('[data-ms]', tr).value, p_note: $('[data-mn]', tr).value.trim() || null }).then(function (r) {
+      b.disabled = false; b.textContent = r.error ? 'ما زبط' : 'انحفظ ✓';
+      setTimeout(loadMeta, 900);
+    });
+  });
 
   $$('[data-days]').forEach(function (b) {
     b.addEventListener('click', function () {

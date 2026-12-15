@@ -482,14 +482,46 @@ robots: noindex, nofollow
       </details>
     </div>
 
-    <div class="dash-card" data-paid-only id="connect">
-      <h3>كيف نربط البوت بصفحاتك</h3>
-      <ol class="dash-steps dash-connect">
-        <li><b>صفحات فيسبوك وإنستغرام:</b> من Meta Business Suite افتح الإعدادات، بعدين «الأشخاص»، وضيف <span dir="ltr">aya986411@gmail.com</span> بصلاحية كاملة على صفحة فيسبوك وحساب إنستغرام. حساب إنستغرام لازم يكون احترافي (Business) ومربوط بالصفحة.</li>
-        <li><b>واتساب:</b> امسح رمز الربط من فوق، وبيشتغل البوت على رقمك أول ما توافق عليه.</li>
-        <li><b>جرّب ووافق:</b> جرّب البوت فوق، واكبس «موافق، شغّل البوت».</li>
-        <li><b>فيسبوك وإنستغرام:</b> بنربطهم خلال 24 ساعة من إضافتك إلنا. بتشوف كل المحادثات وبترد بنفسك وقت ما بدك من تطبيق Chatwoot.</li>
+    <div class="dash-card" data-paid-only id="meta">
+      <div class="dash-usage-top">
+        <h3>اربط فيسبوك ماسنجر وإنستغرام</h3>
+        <span class="dash-badge" data-meta-status>مش مربوط</span>
+      </div>
+      <ol class="meta-track" data-meta-track hidden>
+        <li data-mt="requested"><b>أضفتونا</b><small data-mt-date></small></li>
+        <li data-mt="in_progress"><b>عم نربط صفحتك</b><small>خلال 24 ساعة</small></li>
+        <li data-mt="connected"><b>البوت بيرد على صفحتك</b><small>ماسنجر وإنستغرام</small></li>
       </ol>
+      <p class="dash-note meta-admin-note" data-meta-admin hidden></p>
+      <div data-meta-steps>
+        <p class="dash-note">3 خطوات وبتخلص بدقيقتين. إحنا بنكمّل الربط عنك وبتوصلك الحالة هون.</p>
+        <ol class="meta-steps">
+          <li>
+            <b>تأكد إنه إنستغرام حساب احترافي ومربوط بصفحة فيسبوك</b>
+            <span>من إنستغرام: الإعدادات، بعدين «نوع الحساب والأدوات»، واختار «حساب احترافي». وبعدين من صفحة فيسبوك اربطه من «الحسابات المرتبطة».</span>
+          </li>
+          <li>
+            <b>ضيفنا على صفحتك</b>
+            <span>افتح <a href="https://business.facebook.com/latest/settings/people" target="_blank" rel="noopener">Meta Business Suite ← الإعدادات ← الأشخاص</a>، اكبس «إضافة»، والصق هالإيميل، واعطيه «تحكم كامل» على صفحة فيسبوك وحساب إنستغرام.</span>
+            <span class="meta-copy"><code dir="ltr" data-meta-email>aya986411@gmail.com</code><button class="btn btn-ghost" type="button" data-meta-copy>انسخ</button></span>
+          </li>
+          <li>
+            <b>احكيلنا إنك أضفتنا</b>
+            <form class="dash-form" data-meta-form>
+              <div class="dash-fields">
+                <label>صفحة فيسبوك (الاسم أو الرابط)<input class="field" name="page" maxlength="200" placeholder="مثلاً: مطعم السلطان"></label>
+                <label>حساب إنستغرام<input class="field ltr" name="instagram" maxlength="100" placeholder="@username"></label>
+              </div>
+              <label>ملاحظة (اختياري)<input class="field" name="note" maxlength="500" placeholder="مثلاً: بدنا البوت على إنستغرام بس"></label>
+              <div class="dash-actions">
+                <button class="btn btn-primary" type="submit">خلصت، أضفتكم</button>
+                <span class="dash-note" data-meta-msg role="status"></span>
+              </div>
+            </form>
+          </li>
+        </ol>
+      </div>
+      <p class="dash-note">بتشوف كل محادثات ماسنجر وإنستغرام وبترد بنفسك وقت ما بدك من تطبيق Chatwoot.</p>
     </div>
 
     <p class="dash-note">بدك مساعدة؟ <a href="wa:مرحبا، عندي سؤال عن لوحة العميل" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
@@ -725,6 +757,19 @@ robots: noindex, nofollow
 @keyframes mzNotify { from { transform: translateY(-12px) scale(.97); opacity: 0; } }
 .sim-input { display: flex; gap: 8px; margin-bottom: 12px; }
 .sim-input .field { flex: 1; }
+.meta-steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: ms; display: grid; gap: 14px; }
+.meta-steps > li { counter-increment: ms; position: relative; padding-inline-start: 42px; display: grid; gap: 6px; }
+.meta-steps > li::before { content: counter(ms); position: absolute; inset-inline-start: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: .9rem; }
+.meta-steps span { color: var(--muted); font-size: .92rem; line-height: 1.7; }
+.meta-copy { display: flex !important; align-items: center; gap: 8px; flex-wrap: wrap; }
+.meta-copy code { background: var(--paper-2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: .9rem; color: var(--text); }
+.meta-track { list-style: none; padding: 0; margin: 14px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.meta-track li { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 2px; opacity: .45; }
+.meta-track li.is-done { opacity: 1; border-color: #25d366; background: #e7f8ee; }
+.meta-track li.is-now { opacity: 1; border-color: var(--accent); }
+.meta-track small { color: var(--faint); font-size: .75rem; }
+.meta-admin-note { background: #fff1e6; color: #9a4a00; border-radius: 10px; padding: 10px 12px; }
+@media (max-width: 600px) { .meta-track { grid-template-columns: 1fr; } }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
 <script src="/assets/js/dashboard.js?v={{VERSION}}" defer></script>
