@@ -1855,6 +1855,34 @@
     });
   }
 
+  // ---- The client's own WhatsApp number (so Aya can reach them). Taken from the homepage sign-up, or asked once here. ----
+  var phoneChecked = false;
+  function checkPhone() {
+    if (phoneChecked) return; phoneChecked = true;
+    var box = $('form[data-phone-box]'); if (!box) return;
+    var fromHome = '';
+    try { var ob = JSON.parse(localStorage.getItem('mz_onboard') || 'null'); fromHome = (ob && ob.phone) || ''; } catch (e) {}
+    sb.rpc('my_phone').then(function (r) {
+      if (r.error) return;
+      if (r.data) return;                       // already saved
+      if (fromHome) {
+        sb.rpc('set_my_phone', { p_phone: fromHome }).then(function (s) { if (!(s.data && s.data.ok)) box.hidden = false; });
+        return;
+      }
+      box.hidden = false;
+    });
+    box.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var m = $('[data-phone-msg]', box), btn = box.querySelector('[type=submit]');
+      btn.disabled = true; m.textContent = '';
+      sb.rpc('set_my_phone', { p_phone: box.elements.phone.value }).then(function (r) {
+        btn.disabled = false;
+        if (r.data && r.data.ok) { m.textContent = 'انحفظ ✓ شكراً!'; setTimeout(function () { box.hidden = true; }, 1500); }
+        else m.textContent = 'الرقم مش واضح. اكتبه هيك: 0791234567 أو مع رمز الدولة.';
+      });
+    });
+  }
+
   // Where this client first came from (Reels, Google...), saved once for the owner dashboard.
   var sourceSent = false;
   function sendSource() {
@@ -1865,6 +1893,7 @@
   }
   function load() {
     sendSource();
+    checkPhone();
     sb.from('client_usage').select('*').limit(1).then(function (r) {
       if (r.error) { fail('صار خطأ بتحميل البيانات: ' + r.error.message); return; }
       var u = (r.data || [])[0];

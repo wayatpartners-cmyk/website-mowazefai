@@ -128,11 +128,13 @@
     var email = String(form.elements.email.value || '').trim().toLowerCase();
     var pass = String(form.elements.password.value || '');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'اكتب إيميلك صح بالخطوة 1.'; form.elements.email.focus(); return; }
+    var phone = String(form.elements.phone && form.elements.phone.value || '').replace(/[^\d+]/g, '');
+    if (form.elements.phone && phone.replace(/\D/g, '').length < 9) { msg.textContent = 'اكتب رقم واتساب صحيح، مثلاً 0791234567.'; form.elements.phone.focus(); return; }
     if (pass.length < 8) { msg.textContent = 'كلمة السر لازم تكون 8 أحرف أو أكثر.'; form.elements.password.focus(); return; }
     var typeEl = form.querySelector('input[name=type]:checked');
     var big = picked.filter(function (f) { return f.size > 20 * 1048576; });
     if (big.length) { msg.textContent = '«' + big[0].name + '» كبير كثير. اختار ملف أصغر من 20 ميغا.'; return; }
-    try { localStorage.setItem('mz_onboard', JSON.stringify({ email: email, type: typeEl ? typeEl.value : '', files: picked.length, ts: Date.now() })); } catch (err) {}
+    try { localStorage.setItem('mz_onboard', JSON.stringify({ email: email, phone: phone, type: typeEl ? typeEl.value : '', files: picked.length, ts: Date.now() })); } catch (err) {}
     btn.disabled = true; msg.textContent = 'عم نعمل حسابك…';
     var sb;
     getClient().then(function (c) {

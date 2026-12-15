@@ -97,6 +97,18 @@ robots: noindex, nofollow
       <button class="btn btn-ghost" type="button" data-signout>تسجيل خروج</button>
     </div>
 
+    <form class="dash-card dash-phone" data-phone-box hidden>
+      <div>
+        <h3>رقم واتساب للتواصل معك 📱</h3>
+        <p class="dash-note">عشان نبعتلك لما بوتك يجهز، ونساعدك إذا علقت بإشي. ما بنعطيه لحدا.</p>
+      </div>
+      <div class="dash-inline">
+        <input class="field ltr" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0791234567" required>
+        <button class="btn btn-primary" type="submit">احفظ</button>
+      </div>
+      <span class="dash-note" data-phone-msg role="status"></span>
+    </form>
+
     <details class="dash-card dash-pass" data-pass-box hidden>
       <summary>كلمة السر</summary>
       <p class="dash-note">دخلت برمز على الإيميل. اعمل كلمة سر جديدة عشان تدخل فيها المرة الجاية.</p>
@@ -869,6 +881,8 @@ robots: noindex, nofollow
 @keyframes mzNudge { 50% { transform: translate(-4px, -50%); } }
 @media (max-width: 600px) { .meta-track li.is-now::after { content: "▼"; inset-inline-end: 50%; top: auto; bottom: -12px; transform: none; } .mg-stage { height: 270px; } .mg-side { display: none; } }
 @media (prefers-reduced-motion: reduce) { .mg *, .meta-ok *, .meta-track li::after { animation: none !important; } .mg-found { opacity: 1; } .meta-ok-check path { stroke-dashoffset: 0; } }
+.dash-phone { display: grid; gap: 10px; border-color: var(--accent); }
+.dash-phone h3 { margin: 0 0 4px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
 <script src="/assets/js/dashboard.js?v={{VERSION}}" defer></script>
