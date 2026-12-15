@@ -1736,7 +1736,7 @@
     $('[data-meta-copy]').addEventListener('click', function () {
       var t = $('[data-meta-email]').textContent, b = this;
       (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () {
-        b.textContent = 'انسخ ✓'; setTimeout(function () { b.textContent = 'انسخ'; }, 1800);
+        var old = b.textContent; b.textContent = 'انتسخ ✓'; setTimeout(function () { b.textContent = old; }, 1800);
       }, function () {});
     });
     $('form[data-meta-form]').addEventListener('submit', function (e) {
