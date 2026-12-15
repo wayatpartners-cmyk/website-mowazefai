@@ -1702,12 +1702,39 @@
       });
     });
   }
+  // How-to for adding Mowazef AI as a partner: a real screen recording when META_VIDEO is set, otherwise an animated walkthrough.
+  var META_VIDEO = ''; // e.g. 'https://grqpmmytvjojfyjjjnzr.supabase.co/storage/v1/object/public/demo/meta-partner.mp4'
+  function setupMetaGuide() {
+    var root = $('[data-mg]'); if (!root) return;
+    if (META_VIDEO) {
+      var v = $('[data-mg-video]', root); v.src = META_VIDEO; v.hidden = false;
+      $('[data-mg-stage]', root).hidden = true; $('.mg-ctrl', root).hidden = true; return;
+    }
+    var CAPS = ['1. الإعدادات ← الشركاء', '2. إضافة ← منح شريك إمكانية الوصول', '3. الصق رقمنا وبيطلع Mowazef AI', '4. اختار صفحتك وإنستغرام ← حفظ'];
+    var frames = $$('[data-f]', root), dots = $$('[data-mg-steps] button', root), cap = $('[data-mg-cap]', root), play = $('[data-mg-play]', root);
+    var at = 0, timer = null;
+    function go(i) {
+      at = (i + frames.length) % frames.length;
+      frames.forEach(function (f, k) { f.classList.toggle('is-on', k === at); });
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k <= at); });
+      cap.textContent = CAPS[at];
+    }
+    function run() { stop(); timer = setInterval(function () { go(at + 1); }, 3600); play.textContent = '❚❚'; play.setAttribute('aria-label', 'إيقاف'); }
+    function stop() { if (timer) clearInterval(timer); timer = null; play.textContent = '▶'; play.setAttribute('aria-label', 'تشغيل'); }
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { go(k); stop(); }); });
+    play.addEventListener('click', function () { if (timer) stop(); else run(); });
+    go(0);
+    if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) run(); else stop();
+  }
   // ---- Facebook Messenger + Instagram: the client adds us in Meta Business Suite, we connect, status shows here ----
   var metaReady = false;
   var META_LABEL = { requested: 'بانتظارنا', in_progress: 'عم نربط', connected: 'مربوط', problem: 'بدنا منك إشي' };
   function paintMeta(row) {
     var badge = $('[data-meta-status]'), track = $('[data-meta-track]'), steps = $('[data-meta-steps]'), note = $('[data-meta-admin]');
-    if (!row) { badge.textContent = 'مش مربوط'; badge.className = 'dash-badge'; track.hidden = true; steps.hidden = false; note.hidden = true; return; }
+    var ok = $('[data-meta-ok]');
+    if (!row) { badge.textContent = 'مش مربوط'; badge.className = 'dash-badge'; track.hidden = true; steps.hidden = false; note.hidden = true; ok.hidden = true; return; }
+    ok.hidden = !(row.status === 'requested' || row.status === 'in_progress');
+    $('b', ok).textContent = row.status === 'in_progress' ? 'عم نربط صفحتك هلأ' : 'وصلنا طلبك ✓';
     badge.textContent = META_LABEL[row.status] || row.status;
     badge.className = 'dash-badge' + (row.status === 'connected' ? ' is-wa' : '');
     track.hidden = false;
@@ -1721,7 +1748,7 @@
     try { d.textContent = new Date(row.requested_at).toLocaleDateString('ar-JO', { day: 'numeric', month: 'long', timeZone: 'Asia/Amman' }); } catch (e) { d.textContent = ''; }
     note.hidden = !row.admin_note; note.textContent = row.admin_note || '';
     // Steps stay open while something is still needed from the client.
-    steps.hidden = row.status === 'connected' || row.status === 'in_progress';
+    steps.hidden = row.status !== 'problem';
     var f = $('form[data-meta-form]');
     if (row.page) f.elements.page.value = row.page;
     if (row.instagram) f.elements.instagram.value = row.instagram;
@@ -1732,6 +1759,7 @@
   }
   function setupMeta(cid) {
     if (metaReady || !$('#meta')) return; metaReady = true;
+    setupMetaGuide();
     loadMeta(cid);
     $('[data-meta-copy]').addEventListener('click', function () {
       var t = $('[data-meta-email]').textContent, b = this;
@@ -1751,8 +1779,10 @@
         if (r.error || !j.ok) {
           m.textContent = j.reason === 'subscribe_first' ? 'الربط بيتفعّل بعد الاشتراك.' : 'ما زبط نبعت الطلب. جرّب كمان شوي.'; return;
         }
-        m.textContent = 'وصلنا ✓ رح نربط صفحتك خلال 24 ساعة، والحالة بتتغير هون.';
+        m.textContent = '';
+        var okb = $('[data-meta-ok]'); okb.classList.add('is-new');
         loadMeta(cid);
+        setTimeout(function () { $('#meta').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
       });
     });
   }
