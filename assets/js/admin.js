@@ -92,7 +92,7 @@
         msg.textContent = /not allowed/i.test(r.error.message) ? 'هاد الإيميل ما إله صلاحية يفتح لوحة المبيعات.' : 'صار خطأ: ' + r.error.message;
         $('[data-adm-app]').hidden = true; return;
       }
-      data = r.data; msg.textContent = ''; $('[data-adm-app]').hidden = false; render(); loadMeta();
+      data = r.data; msg.textContent = ''; $('[data-adm-app]').hidden = false; render(); loadMeta(); loadPages();
     });
   }
 
@@ -125,6 +125,30 @@
     sb.rpc('admin_set_meta', { p_client: tr.getAttribute('data-cid'), p_status: $('[data-ms]', tr).value, p_note: $('[data-mn]', tr).value.trim() || null }).then(function (r) {
       b.disabled = false; b.textContent = r.error ? 'ما زبط' : 'انحفظ ✓';
       setTimeout(loadMeta, 900);
+    });
+  });
+
+  // ---- Pages shared with Mowazef AI (filled by the n8n auto-connect workflow) ----
+  function loadPages() {
+    sb.rpc('admin_meta_pages').then(function (r) {
+      var rows = r.error ? [] : (r.data || []);
+      $('[data-pages-empty]').hidden = rows.length > 0;
+      $('[data-pages-rows]').innerHTML = rows.map(function (x) {
+        var state = x.error ? '<span class="adm-tag adm-tag--hot" title="' + esc(x.error) + '">مشكلة بالربط</span>'
+          : x.subscribed ? '<span class="adm-tag adm-tag--paid">البوت شغال ✓</span>' : '<span class="adm-tag">عم نجهّز</span>';
+        var who = x.client_email ? '<small>' + esc(x.client_email) + '</small>'
+          : '<div class="adm-act"><input data-pe placeholder="إيميل العميل" dir="ltr"><button type="button" data-passign="' + esc(x.page_id) + '">اربط</button></div>';
+        return '<tr><td><b>' + esc(x.page_name || x.page_id) + '</b><small>' + esc(x.page_id) + '</small></td><td>' + (x.ig_username ? '@' + esc(x.ig_username) : '–') + '</td><td>' + who + '</td><td>' + state + '</td><td>' + ago(x.connected_at) + '</td></tr>';
+      }).join('');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-passign]'); if (!b) return;
+    var email = $('[data-pe]', b.closest('tr')).value.trim(); if (!email) return;
+    b.disabled = true;
+    sb.rpc('admin_assign_page', { p_page: b.getAttribute('data-passign'), p_email: email }).then(function (r) {
+      b.disabled = false; b.textContent = r.data && r.data.ok ? 'انربطت ✓' : 'ما لقينا العميل';
+      setTimeout(function () { loadPages(); loadMeta(); }, 900);
     });
   });
 
