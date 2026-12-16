@@ -18,10 +18,10 @@ const CW = (process.env.CHATWOOT_URL || 'https://chat.mowazefai.com').replace(/\
 
 export const PLANS = {
   // Same monthly conversation limits as the pricing page.
-  launch: { name: 'انطلاقة', conversations: 600 },
-  core:   { name: 'أساس',    conversations: 1350 },
-  pro:    { name: 'محترف',   conversations: 2900 },
-  growth: { name: 'نمو',     conversations: 5500 },
+  launch: { name: 'أساسي',   conversations: 600 },
+  core:   { name: 'نمو',     conversations: 1350 },
+  pro:    { name: 'احترافي', conversations: 2900 },
+  growth: { name: 'أعمال',   conversations: 5500 },
   scale:  { name: 'مؤسسات',  conversations: 8750 },
 };
 
@@ -151,11 +151,12 @@ async function tagMembership(membershipId, accountId) {
 export async function onPayment(d) {
   const email = (d.customer_email || '').trim().toLowerCase();
   if (!email) throw new Error('payment has no customer_email (webhook needs member:email:read)');
-  const plan = planFrom(d) || 'launch';
+  const meta = d.metadata || (d.membership && d.membership.metadata) || {};
+  // The product title says the plan, e.g. "(core)"; the checkout page also sends plan_key as a fallback.
+  const plan = planFrom(d) || (PLANS[meta.plan_key] ? meta.plan_key : null) || 'launch';
   const name = (d.user && (d.user.name || d.user.username)) || email.split('@')[0];
   // Supabase first: a renewal only needs the new billing period there.
   // A Supabase problem is logged but never blocks opening the customer's account.
-  const meta = d.metadata || (d.membership && d.membership.metadata) || {};
   const usage = await upsertClient({ email, name, plan, membershipId: d.membership_id || '', clientKey: String(meta.client_key || '') })
     .catch((e) => { console.error('supabase', e.message); return { supabase_error: e.message.slice(0, 200) }; });
   if (d.billing_reason === 'subscription_cycle') return { renewal: true, plan, ...usage };

@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.mowazefai.com/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="founder-left" content="10">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 
@@ -41,14 +42,12 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap"></noscript>
 <style>
-
 :root {
 --font: "IBM Plex Sans Arabic", "Manrope", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
 --container: 1240px;
 --gutter: 20px;
 --header-h: 72px;
 --ease: cubic-bezier(.16, 1, .3, 1);
-
 --paper: #FFFFFF;
 --paper-2: #F7F7F8;
 --white: #FFFFFF;
@@ -71,8 +70,6 @@ color-scheme: light;
 }
 @media (min-width: 640px) { :root { --gutter: 32px; } }
 @media (min-width: 1024px) { :root { --gutter: 56px; --header-h: 84px; } }
-
-
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); }
 body {
@@ -94,11 +91,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
 .flip { transform: scaleX(1); }
 html[dir="rtl"] .flip { transform: scaleX(-1); }
-
 .skip-link { position: absolute; inset-inline-start: 16px; top: -100px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; }
 .skip-link:focus { top: 12px; }
-
-
 .container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: clamp(84px, 11vw, 160px); }
 .section + .section { border-block-start: 1px solid var(--line); }
@@ -106,7 +100,6 @@ html[dir="rtl"] .flip { transform: scaleX(-1); }
 .section--white { background: var(--white); }
 .section--ink { background: var(--ink); color: var(--text); border: 0 !important; --line: rgba(20, 20, 22, .12); --line-strong: rgba(20, 20, 22, .26); --muted: #5C5C66; --faint: #807C74; }
 .section--ink + .section { border: 0; }
-
 .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: .82rem; font-weight: 500; letter-spacing: .04em; color: var(--muted); margin-block-end: 22px; }
 html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .74rem; }
 .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--brass); }
@@ -120,8 +113,6 @@ html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; fon
 .section-head--split .lead { margin: 0; }
 .section-head--center .lead { margin-inline: auto; }
 .muted { color: var(--muted); }
-
-
 .btn {
 position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
 min-height: 54px; padding-inline: 26px; border-radius: 14px;
@@ -145,8 +136,6 @@ html[dir="ltr"] .btn-primary:hover .arr { transform: translateX(4px); }
 .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; border-block-end: 1px solid var(--line-strong); padding-block-end: 4px; transition: border-color .2s, gap .3s var(--ease); }
 .link-arrow:hover { border-color: currentColor; gap: 12px; }
 .link-arrow svg { width: 16px; height: 16px; }
-
-
 .site-header { position: sticky; top: 0; z-index: 50; transition: background-color .3s, box-shadow .3s, transform .4s var(--ease); }
 .site-header.is-scrolled { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); box-shadow: 0 1px 0 var(--line); }
 .site-header.is-hidden { transform: translateY(-100%); }
@@ -177,8 +166,6 @@ html[dir="ltr"] .btn-primary:hover .arr { transform: translateX(4px); }
 .nav-links, .nav-cta { display: flex; }
 .menu-btn { display: none; }
 }
-
-
 .hero { position: relative; padding-block: clamp(36px, 6vw, 72px) clamp(72px, 9vw, 120px); overflow: clip; }
 .hero-grid { display: grid; gap: 56px; align-items: center; }
 @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.02fr 1fr; gap: 64px; } }
@@ -195,8 +182,6 @@ html[lang="en"] .hero-title { line-height: 1.06; letter-spacing: -.03em; font-si
 .hero-proof div { padding: 20px 0 0; padding-inline-end: 16px; }
 .hero-proof b { display: block; font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .hero-proof div > span { display: block; font-size: .84rem; color: var(--muted); margin-block-start: 6px; line-height: 1.5; }
-
-
 .visual { position: relative; padding-block: 24px 40px; }
 .browser { position: relative; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 0 var(--line), 0 40px 80px -30px rgba(12, 12, 13, .35), 0 0 0 1px var(--line); overflow: hidden; transform: perspective(1600px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .6s var(--ease); }
 .browser-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding-inline: 14px; border-block-end: 1px solid var(--line); background: #F4F4F5; direction: ltr; }
@@ -217,16 +202,12 @@ html[dir="rtl"] .serp-url { text-align: end; }
 .serp-stars span { color: var(--muted); letter-spacing: 0; }
 .visual-note { position: absolute; bottom: -6px; inset-inline-end: 0; font-size: .72rem; color: var(--faint); }
 @media (max-width: 639px) { .serp { inset-inline-end: 0; top: -10%; width: 74%; } .phone-shot { inset-inline-start: 0; } }
-
-
 .strip { border-block: 1px solid var(--line); padding-block: 26px; overflow: hidden; }
 .strip-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; justify-content: space-between; }
 .strip-label { font-size: .84rem; color: var(--muted); flex: none; }
 .strip ul { display: flex; flex-wrap: wrap; gap: 10px 36px; }
 .strip li { font-size: 1.02rem; font-weight: 500; color: var(--text); display: inline-flex; align-items: center; gap: 10px; }
 .strip li svg { width: 18px; height: 18px; color: var(--brass); }
-
-
 .svc-list { border-block-start: 1px solid var(--line); counter-reset: svc; }
 .svc { display: grid; gap: 18px 48px; padding-block: clamp(34px, 4vw, 52px); border-block-end: 1px solid var(--line); position: relative; }
 @media (min-width: 960px) { .svc { grid-template-columns: 90px 1.1fr 1fr auto; align-items: start; } }
@@ -243,8 +224,6 @@ html[dir="rtl"] .svc:hover .svc-go { transform: rotate(45deg); }
 .svc:hover h3 { transform: translateX(-6px); }
 html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .svc > a.cover { position: absolute; inset: 0; z-index: 1; }
-
-
 .seo-grid { display: grid; gap: 56px; align-items: center; }
 @media (min-width: 1024px) { .seo-grid { grid-template-columns: 1fr 1fr; gap: 88px; } }
 .scores { background: rgba(20, 20, 22, .03); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3.4vw, 40px); }
@@ -270,8 +249,6 @@ html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .seo-list svg { width: 20px; height: 20px; flex: none; color: var(--brass-soft); margin-block-start: 4px; }
 .seo-list b { display: block; font-weight: 500; }
 .seo-list span { display: block; font-size: .9rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
-
-
 .case { display: grid; gap: 48px; align-items: center; }
 @media (min-width: 1024px) { .case { grid-template-columns: 1.25fr 1fr; gap: 80px; } }
 .case-media { position: relative; border-radius: var(--radius); background: radial-gradient(120% 90% at 50% 0%, rgba(255, 45, 63,.28), transparent 60%), #F7F7F8; border: 1px solid var(--line); padding: clamp(24px, 5vw, 64px) clamp(20px, 4vw, 56px) 0; overflow: hidden; }
@@ -286,8 +263,6 @@ html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .check-list li { display: flex; gap: 12px; align-items: flex-start; padding-block: 7px; }
 .check-list svg { width: 18px; height: 18px; flex: none; margin-block-start: 6px; color: var(--brass); }
 .case-copy .btn-row { margin-block-start: 30px; }
-
-
 .steps { display: grid; gap: 0; counter-reset: step; border-block-start: 1px solid var(--line); }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
 .step { position: relative; counter-increment: step; padding: 36px 0 32px; border-block-end: 1px solid var(--line); }
@@ -297,8 +272,6 @@ html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .step p { color: var(--muted); margin-block-start: 10px; font-weight: 300; }
 .step-time { display: inline-block; margin-block-start: 16px; font-size: .78rem; padding: 3px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--muted); }
 .section--tint .step-time { background: var(--paper); }
-
-
 .plans { display: grid; gap: 16px; }
 @media (min-width: 960px) { .plans { grid-template-columns: repeat(3, 1fr); } }
 .plan { display: flex; flex-direction: column; padding: clamp(28px, 3vw, 40px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -311,10 +284,7 @@ html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .plan li { display: flex; gap: 12px; padding-block: 7px; font-size: .96rem; }
 .plan li svg { width: 17px; height: 17px; flex: none; margin-block-start: 6px; color: var(--brass); }
 .plan--feat li svg { color: var(--brass-soft); }
-
 .plans-note { text-align: center; color: var(--muted); font-size: .9rem; margin-block-start: 28px; }
-
-
 .why { display: grid; gap: 56px; }
 @media (min-width: 1024px) { .why { grid-template-columns: 1fr 1.1fr; gap: 96px; } }
 .founder blockquote { margin: 0; font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.6; font-weight: 300; }
@@ -330,16 +300,12 @@ html[lang="en"] .founder blockquote::before { content: "“"; }
 .why-item svg { width: 26px; height: 26px; color: var(--brass); margin-block-start: 4px; }
 .why-item h3 { font-size: 1.18rem; font-weight: 500; }
 .why-item p { color: var(--muted); margin-block-start: 6px; font-weight: 300; }
-
-
 .grid-3 { display: grid; gap: 16px; }
 @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 .card { padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
 .quote-card blockquote { margin: 0; font-size: 1.1rem; }
 .quote-card figcaption { margin-block-start: 20px; font-weight: 500; }
 .quote-card figcaption span { display: block; font-weight: 400; font-size: .88rem; color: var(--muted); }
-
-
 .faq-wrap { display: grid; gap: 40px; }
 @media (min-width: 1024px) { .faq-wrap { grid-template-columns: .8fr 1.2fr; gap: 96px; } .faq-wrap .section-head { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; } }
 .faq { max-width: 880px; margin-inline: auto; border-block-start: 1px solid var(--line); }
@@ -352,16 +318,12 @@ html[lang="en"] .founder blockquote::before { content: "“"; }
 .faq summary:hover { color: var(--brass); }
 .faq .answer { overflow: hidden; }
 .faq .answer p { color: var(--muted); padding-block-end: 26px; max-width: 70ch; font-weight: 300; }
-
-
 .cta-band { position: relative; overflow: hidden; background: radial-gradient(90% 120% at 100% 0%, rgba(255, 45, 63,.35), transparent 55%), linear-gradient(160deg, #0F2440, #081321); border: 1px solid var(--line-strong); color: var(--text); border-radius: calc(var(--radius) + 8px); padding: clamp(48px, 8vw, 110px) clamp(24px, 6vw, 96px); margin-block: clamp(32px, 6vw, 80px) clamp(72px, 9vw, 120px); --muted: #5C5C66; }
 .cta-band::after { content: ""; position: absolute; inset-inline-end: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(255, 45, 63, .22); box-shadow: 0 0 0 60px rgba(255, 45, 63, .04), 0 0 0 140px rgba(255, 45, 63, .03); pointer-events: none; }
 .cta-band h2 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 500; max-width: 18ch; position: relative; }
 .cta-band p { color: var(--muted); margin-block-start: 20px; max-width: 56ch; font-size: 1.12rem; font-weight: 300; position: relative; }
 .cta-band .btn-row { margin-block-start: 36px; position: relative; }
 .cta-band small { display: block; margin-block-start: 22px; color: var(--muted); font-size: .9rem; position: relative; }
-
-
 .site-footer { background: var(--paper-2); border-block-start: 1px solid var(--line); color: var(--text); padding-block: clamp(64px, 8vw, 104px) 32px; --line: rgba(20, 20, 22, .12); --muted: #5C5C66; }
 .footer-grid { display: grid; gap: 44px; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.1fr; gap: 40px; } }
@@ -378,14 +340,11 @@ html[lang="en"] .footer-h { text-transform: uppercase; letter-spacing: .14em; fo
 .footer-mark { font-size: clamp(3.4rem, 15vw, 13rem); font-weight: 600; letter-spacing: -.05em; line-height: .9; margin-block: clamp(56px, 8vw, 96px) 28px; color: transparent; -webkit-text-stroke: 1px rgba(255, 45, 63, .18); direction: ltr; text-align: center; user-select: none; white-space: nowrap; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block-start: 24px; border-block-start: 1px solid var(--line); font-size: .86rem; color: var(--muted); }
 .footer-bottom a:hover { color: var(--text); }
-
 .wa-float { position: fixed; z-index: 40; bottom: 20px; inset-inline-start: 20px; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding-inline: 16px; border-radius: 999px; background: #1F7A4D; color: #fff; box-shadow: 0 14px 30px -10px rgba(12, 12, 13, .45); transition: transform .3s var(--ease), background-color .2s; }
 .wa-float:hover { transform: translateY(-3px); background: #18663F; }
 .wa-float svg { width: 24px; height: 24px; }
 .wa-float span { display: none; font-size: .92rem; font-weight: 500; }
 @media (min-width: 900px) { .wa-float span { display: inline; } .wa-float { padding-inline: 18px 22px; } html[dir="rtl"] .wa-float { padding-inline: 18px 22px; } }
-
-
 .page-hero { padding-block: clamp(48px, 7vw, 96px) clamp(56px, 8vw, 110px); border-block-end: 1px solid var(--line); }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .86rem; color: var(--muted); margin-block-end: 32px; }
 .breadcrumbs a:hover { color: var(--text); }
@@ -420,8 +379,6 @@ html[lang="en"] .page-hero h1 { line-height: 1.05; letter-spacing: -.035em; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
 .notfound { text-align: center; }
 .notfound .big { font-size: clamp(6rem, 22vw, 14rem); font-weight: 300; line-height: 1; letter-spacing: -.05em; color: var(--brass); }
-
-
 @media (prefers-reduced-motion: no-preference) {
 html.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
 html.js [data-reveal].is-in { opacity: 1; transform: none; }
@@ -433,8 +390,6 @@ html.js .phone-shot { opacity: 0; animation: pop 1s var(--ease) .9s forwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-
-
 .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; background: radial-gradient(50% 45% at 70% 30%, rgba(255, 45, 63, .22), transparent 70%), radial-gradient(40% 40% at 15% 70%, rgba(255, 45, 63, .10), transparent 70%); pointer-events: none; z-index: -1; }
 .hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(20, 20, 22, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 20, 22, .05) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); pointer-events: none; z-index: -1; }
 .hero { isolation: isolate; }
@@ -450,8 +405,6 @@ html.js .phone-shot { opacity: 0; animation: pop 1s var(--ease) .9s forwards; }
 .plan, .related a, .card { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 html[lang="en"] .hero-title { font-weight: 500; }
 html[lang="en"] .h2 { letter-spacing: -.03em; }
-
-
 .flow { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 34px; align-items: center; padding: clamp(18px, 2.4vw, 30px); border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(180deg, rgba(20, 20, 22, .04), rgba(20, 20, 22, .015)); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6); }
 .flow-h { font-size: .68rem; letter-spacing: .14em; color: var(--faint); margin-block-end: 12px; font-weight: 600; }
 html[lang="ar"] .flow-h { letter-spacing: .02em; font-size: .76rem; }
@@ -481,10 +434,7 @@ html[lang="ar"] .flow-h { letter-spacing: .02em; font-size: .76rem; }
 .node + .node { margin: 0; }
 .node { white-space: normal; }
 }
-
 .case-media .serp { inset-inline-end: 4%; top: 6%; width: min(320px, 60%); }
-
-
 .intro { display: none; }
 html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 45%, #10284A, #07111E 70%); animation: introOut .9s cubic-bezier(.76, 0, .24, 1) 1.75s forwards; }
 html.intro-on body { overflow: hidden; animation: unlock 0s linear 2.4s forwards; }
@@ -501,8 +451,6 @@ html.intro-on body { overflow: hidden; animation: unlock 0s linear 2.4s forwards
 @keyframes introOut { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 html.intro-on .hero [data-hero] { animation-delay: calc(var(--d, 0s) + 2s) !important; }
 html.intro-on .hero .visual { animation-delay: 2.3s !important; }
-
-
 .uses { display: grid; gap: 14px; }
 @media (min-width: 720px) { .uses { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1080px) { .uses { grid-template-columns: repeat(3, 1fr); } }
@@ -518,8 +466,6 @@ html.intro-on .hero .visual { animation-delay: 2.3s !important; }
 .use-ui span:nth-child(2) { transition-delay: .25s; } .use-ui span:nth-child(3) { transition-delay: .5s; } .use-ui span:nth-child(4) { transition-delay: .75s; }
 .use h3 { font-size: 1.22rem; font-weight: 500; }
 .use p { color: var(--muted); margin-block-start: 10px; font-weight: 300; font-size: .96rem; }
-
-
 .int-grid { display: grid; gap: 14px; }
 @media (min-width: 640px) { .int-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1080px) { .int-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -531,8 +477,6 @@ html.intro-on .hero .visual { animation-delay: 2.3s !important; }
 .int-cat li { font-size: .8rem; padding: 5px 10px; border-radius: 8px; background: #F4F4F5; border: 1px solid var(--line); color: var(--muted); }
 .int-cat--api { background: linear-gradient(160deg, rgba(255, 45, 63, .2), rgba(255, 45, 63, .04)); border-color: rgba(255, 45, 63, .4); }
 .int-list li { font-family: "Manrope", var(--font); font-weight: 600; letter-spacing: -.01em; color: var(--muted); direction: ltr; }
-
-
 .crm-card { background: rgba(20, 20, 22, .03); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7); }
 .crm-head { display: flex; justify-content: space-between; align-items: center; margin-block-end: 18px; font-size: .86rem; direction: ltr; }
 .crm-head span { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: .76rem; }
@@ -550,8 +494,6 @@ html[dir="rtl"] .crm-row { transform: translateX(14px); }
 .crm-foot { display: flex; justify-content: space-between; margin-block-start: 16px; font-size: .82rem; color: var(--muted); }
 .crm-foot b { color: var(--ok); }
 .crm-card small { display: block; margin-block-start: 12px; font-size: .72rem; color: var(--faint); }
-
-
 @media (prefers-reduced-motion: no-preference) {
 html.js .section-head[data-reveal] .h2 { filter: blur(10px); transition: filter 1.1s var(--ease) .1s; }
 html.js .section-head[data-reveal].is-in .h2 { filter: none; }
@@ -734,13 +676,124 @@ html.offer-ended .o-off { display: inline; }
 @media (max-width: 639px) { .topbar { font-size: .78rem; } .offer { border-radius: 16px; } .countdown span { min-width: 48px; } }
 .nav-login { display: none; font-size: .92rem; font-weight: 500; color: var(--muted); padding: 8px 10px; transition: color .2s; }
 .nav-login:hover { color: var(--accent); }
-@media (min-width: 1024px) { .nav-login { display: inline-block; } }</style>
-<script src="/assets/js/site.js?v=202612110403" defer></script>
+@media (min-width: 1024px) { .nav-login { display: inline-block; } }
+.demo-head .rdemo-sound { margin-inline-start: auto; flex: none; font-size: .78rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; color: var(--text); cursor: pointer; }
+.demo-head .rdemo-sound[aria-pressed="true"] { border-color: #25d366; color: #0f5e33; background: #e7f8ee; }
+.rdemo-chat { height: 470px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px 14px; background: #efeae2; scroll-behavior: smooth; overscroll-behavior: contain; }
+.rm { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: .9rem; line-height: 1.6; white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0,0,0,.06); color: #111; animation: dIn .35s var(--ease) both; }
+.rm-you { align-self: flex-start; background: #d9fdd3; }
+.rm-bot { align-self: flex-end; background: #fff; }
+.rm-typing { opacity: .6; font-size: .8rem; }
+.rm-time { align-self: center; background: #e1f2fb; color: #3d5a6b; font-size: .74rem; padding: 3px 10px; border-radius: 8px; max-width: none; }
+.rm-photo { padding: 4px; }
+.rm-photo img { display: block; width: 220px; max-width: 100%; max-height: 260px; object-fit: cover; border-radius: 9px; background: #ddd; }
+.rm-photo span { display: block; padding: 5px 6px 2px; }
+.rm-voice { display: flex; align-items: center; gap: 8px; min-width: 220px; direction: ltr; }
+.rm-play { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 0; background: #25d366; color: #fff; font-size: 11px; cursor: pointer; }
+.rm-wave { display: flex; gap: 2px; align-items: center; height: 24px; flex: 1; }
+.rm-wave i { width: 3px; border-radius: 2px; background: #9fb7a1; }
+.rm-wave i.on { background: #128c4a; }
+.rm-voice small { color: #5c6b5d; font-size: .74rem; }
+.rm-notify { align-self: center; max-width: 92%; background: #141416; color: #fff; border-radius: 14px; padding: 10px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+.rm-notify small { display: block; opacity: .65; font-size: .72rem; }
+.rm-notify b { display: block; }
+.rdemo-cap { min-height: 1.7em; margin: 0; padding: 8px 14px 0; text-align: center; font-weight: 600; font-size: .9rem; color: #128c4a; }
+.rdemo-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px 14px; font-size: .74rem; color: var(--faint); }
+.rdemo-replay { border: 1px solid var(--line-strong); background: none; border-radius: 999px; padding: 5px 12px; font-size: .8rem; color: var(--text); cursor: pointer; }
+.rdemo-rail { margin-block-start: 22px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper-2); }
+.rdemo-rail-title { margin: 0 0 10px; font-weight: 600; font-size: .95rem; }
+.rdemo-feats { display: flex; flex-wrap: wrap; gap: 6px; }
+.rfeat { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line-strong); font-size: .84rem; transition: background-color .35s, color .35s, opacity .35s, transform .35s, border-color .35s; }
+.rfeat i { font-style: normal; }
+.rdemo-feats.playing .rfeat { opacity: .45; }
+.rdemo-feats.playing .rfeat.on { opacity: 1; background: #e7f8ee; border-color: #25d366; color: #0f5e33; }
+.rdemo-feats.playing .rfeat.now { background: #25d366; border-color: #25d366; color: #fff; transform: scale(1.05); }
+@media (max-width: 600px) { .rdemo-chat { height: 420px; } .rm { max-width: 88%; } }
+@media (prefers-reduced-motion: reduce) { .rm { animation: none; } .rdemo-chat { scroll-behavior: auto; } .rfeat { transition: none; } .rdemo-feats.playing .rfeat.now { transform: none; } }
+.how { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 18px; }
+@media (min-width: 900px) { .how { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+.how-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 26px; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.how-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(20,20,22,.35); }
+.how-n { position: absolute; inset-block-start: -14px; inset-inline-start: 22px; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; box-shadow: 0 8px 20px -8px rgba(224,24,47,.7); }
+.how-card h3 { margin: 18px 0 6px; font-size: 1.2rem; }
+.how-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+.how-ui { min-height: 196px; border-radius: 16px; background: var(--paper-2); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 10px; overflow: hidden; }
+.hu-field { background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 12px; font-size: .85rem; direction: ltr; text-align: left; color: var(--muted); }
+.hu-otp { display: flex; gap: 5px; direction: ltr; justify-content: center; }
+.hu-otp i { width: 26px; height: 32px; border-radius: 7px; background: #fff; border: 1px solid var(--line-strong); font-style: normal; font-weight: 600; display: grid; place-items: center; font-size: .9rem; }
+.hu-otp i:empty { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224,24,47,.12); }
+.hu-otp i:empty ~ i:empty { border-color: var(--line-strong); box-shadow: none; }
+.hu-btn { align-self: stretch; text-align: center; background: var(--accent); color: #fff; border-radius: 10px; padding: 8px; font-size: .85rem; font-weight: 600; }
+.hu-btn--soft { background: #e7f8ee; color: #0f5e33; }
+.hu-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.hu-chips span, .hu-chips b { font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font-weight: 500; }
+.hu-chips b { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hu-line { background: #fff; border-radius: 9px; padding: 6px 10px; font-size: .8rem; border: 1px solid var(--line); }
+.hu-line small { display: block; color: var(--faint); font-size: .7rem; }
+.hu-qr { align-self: center; width: 96px; height: 96px; border-radius: 12px; background: #fff; border: 1px solid var(--line); padding: 8px; position: relative; overflow: hidden; }
+.hu-qr-svg { display: block; width: 100%; height: 100%; }
+.hu-qr::after { content: ""; position: absolute; inset-inline: 6px; height: 2px; background: #25d366; box-shadow: 0 0 12px #25d366; inset-block-start: 10px; animation: huScan 2.4s var(--ease) infinite alternate; }
+@keyframes huScan { to { inset-block-start: calc(100% - 12px); } }
+.hu-ok { align-self: center; font-size: .85rem; font-weight: 600; color: #0f5e33; background: #e7f8ee; border-radius: 999px; padding: 5px 12px; }
+.how-cta { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.how-cta span { color: var(--faint); font-size: .9rem; }
+.calc { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 960px) { .calc { grid-template-columns: 1.1fr .9fr; gap: 56px; } }
+.calc-inputs { margin-top: 28px; display: grid; gap: 22px; }
+.calc-in { display: grid; gap: 10px; }
+.calc-in > span { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+.calc-in b { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-in input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
+.calc-result { background: var(--ink); color: #fff; border-radius: calc(var(--radius) + 6px); padding: 32px 28px; box-shadow: 0 40px 80px -40px rgba(20,20,22,.6); position: relative; overflow: hidden; }
+.calc-result::before { content: ""; position: absolute; inset-block-start: -120px; inset-inline-end: -120px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(255,45,63,.45), transparent 65%); pointer-events: none; }
+.calc-k { margin: 0; opacity: .7; }
+.calc-big { margin: 6px 0 4px; font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 700; line-height: 1.05; color: #ff4d5d; font-variant-numeric: tabular-nums; }
+.calc-big small { font-size: 1.1rem; color: #fff; opacity: .8; font-weight: 500; }
+.calc-sub { margin: 0 0 22px; opacity: .85; }
+.calc-bars { display: grid; gap: 10px; margin-bottom: 24px; }
+.calc-bar { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 10px; font-size: .85rem; }
+.calc-bar i { display: block; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #ff2d3f, #ff6b78); transition: width .5s var(--ease); }
+.calc-bar--ok i { background: #25d366; }
+.calc-bar b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-result .btn { width: 100%; justify-content: center; }
+.calc-note { display: block; margin-top: 12px; opacity: .55; font-size: .78rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .how-card, .calc-bar i { transition: none; } .hu-qr::after { animation: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hu-input { width: 100%; background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; padding: 11px 12px; font: inherit; font-size: .9rem; color: var(--text); text-align: left; }
+.hu-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224,24,47,.14); }
+.hu-input::placeholder { color: var(--faint); text-align: right; direction: rtl; }
+.hu-otp i { color: var(--faint); }
+.hu-hint { display: block; text-align: center; color: var(--faint); font-size: .78rem; }
+.hu-hint a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.hu-pass { position: relative; }
+.hu-pass .hu-input { padding-right: 40px; }
+.hu-eye { position: absolute; inset-block: 0; right: 4px; width: 34px; border: 0; background: none; cursor: pointer; font-size: .95rem; opacity: .6; }
+.hu-eye[aria-pressed="true"] { opacity: 1; }
+.hu-chips label { cursor: pointer; }
+.hu-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.hu-chips label span { display: inline-block; font-size: .8rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; transition: background-color .2s, color .2s, border-color .2s; }
+.hu-chips label:hover span { border-color: var(--accent); }
+.hu-chips input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hu-chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hu-drop { position: relative; display: grid; gap: 4px; text-align: center; border: 1.5px dashed var(--line-strong); border-radius: 12px; background: #fff; padding: 12px; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.hu-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.hu-drop b { font-size: .88rem; }
+.hu-drop span { font-size: .76rem; color: var(--faint); line-height: 1.5; }
+.hu-drop:hover, .hu-drop.is-over { border-color: var(--accent); background: rgba(224,24,47,.04); }
+.hu-drop.has-files { border-style: solid; border-color: #25d366; background: #f1fbf5; }
+.hu-drop.has-files span { color: #0f5e33; }
+.how-form .how-cta .btn { border: 0; cursor: pointer; font: inherit; }
+.how-err { text-align: center; color: var(--accent); min-height: 1.4em; margin: 10px 0 0; font-size: .9rem; }
+.founder-off { display: none !important; }
+html.founder-full [data-founder] { display: none !important; }
+html.founder-full .founder-off { display: inline-flex !important; }
+html.founder-full span.founder-off { display: inline !important; }</style>
+<script src="/assets/js/site.js?v=202612170250" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="290 291 499 499"><path pathLength="1" d="M297 782V540A242 242 0 1 1 539 782Z"/><path pathLength="1" d="M539 387C539 467 612 540 692 540C612 540 539 613 539 693C539 613 466 540 386 540C466 540 539 467 539 387Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
 <a class="skip-link" href="#main">Skip to content</a>
-<a class="topbar" href="/en/pricing" data-offer-bar><b>Year-end offer</b> 30% off every plan until Dec 31 <span>See pricing</span></a>
+<a class="topbar" href="/en/pricing#plans" data-founder><b>Founder offer</b> First 10 clients: Growth at 99 JOD, locked in + free setup · 10 spots left <span>Claim your spot</span></a>
 <header class="site-header">
   <div class="container nav">
     <a class="logo" href="/en" aria-label="Mowazef AI — AI chatbots and voice agents"><svg aria-hidden="true"><use href="/assets/img/icons.svg#m-mark"/></svg><span>Mowazef <span class="logo-ai">AI</span></span></a>
@@ -752,7 +805,7 @@ html.offer-ended .o-off { display: inline; }
       <a href="/en#faq" data-nav="faq">FAQ</a>
     </nav>
     <div class="nav-actions">
-      <a class="nav-login" href="https://chat.mowazefai.com/app/login" data-login="header">Log in</a>
+      <a class="nav-login" href="/dashboard" data-login="header">Log in</a>
       <a class="icon-btn lang-btn" href="/" hreflang="ar" lang="ar" aria-label="النسخة العربية">ع</a>
       <a class="btn btn-primary btn-sm nav-cta" href="/en/pricing" data-start="header">Get started</a>
       <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="Menu">
@@ -768,8 +821,8 @@ html.offer-ended .o-off { display: inline; }
   <a href="/en#stack">Integrations</a>
   <a href="/en/pricing">Packages</a>
   <a href="/en#faq">FAQ</a>
-  <a href="https://chat.mowazefai.com/app/login" data-login="mobile-menu">Log in to your dashboard</a>
-  <a class="btn btn-primary btn-block" href="/en/start" data-start="mobile-menu"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> Book a discovery call</a>
+  <a href="/dashboard" data-login="mobile-menu">Log in to your dashboard</a>
+  <a class="btn btn-primary btn-block" href="/dashboard" data-start="mobile-menu">Try the bot free</a>
 </nav>
 <main id="main">
 
@@ -787,7 +840,7 @@ html.offer-ended .o-off { display: inline; }
         <div><b>24/7</b><span>Instant replies in Arabic &amp; English</span></div>
         <div><b><span data-count="100">100</span>%</b><span>Custom to your data and rules</span></div>
         <div><b>Seconds</b><span>To answer every message</span></div>
-        <div><b>$49</b><span>Plans start per month</span></div>
+        <div><b>69 JOD</b><span>Plans start per month</span></div>
       </div>
     </div>
 
@@ -833,58 +886,41 @@ html.offer-ended .o-off { display: inline; }
   </div>
 </div>
 
-<!-- ============ TRY IT (scripted demo) ============
-  Pre-written replies for illustration only. Names and prices are fictional.
-  To change questions or answers, edit the JSON below (demo-data).
+<!-- ============ TRY IT (recorded demo) ============
+  Recorded conversations per business type: voice notes, photos, orders, bookings and the owner's alert.
+  Names and prices are fictional. Scripts: assets/js/demo-en.js, played by assets/js/demo-player.js.
 -->
-<section class="section demo" id="demo">
+<section class="section demo" id="demo" data-rdemo data-lang="en">
   <div class="container demo-grid">
     <div class="demo-copy">
-      <p class="eyebrow">Try it yourself</p>
-      <h2 class="h2">Ask the bot, and see how it would answer your customers.</h2>
-      <p class="lead">Pick your type of business and tap a question. This is exactly what your customer sees when they message you on WhatsApp, day or night.</p>
-      <div class="demo-types" role="tablist" aria-label="Type of business" data-demo-types></div>
+      <p class="eyebrow">See it working</p>
+      <h2 class="h2">This is how the bot answers your customers, from the first message to the order.</h2>
+      <p class="lead">Pick your type of business and watch a full conversation: a customer sends voice notes and photos, asks about price and hesitates, and the bot wins them over, takes the order or books them in, and you get an alert.</p>
+      <div class="demo-types" role="tablist" aria-label="Type of business" data-rdemo-types></div>
+      <div class="rdemo-rail">
+        <p class="rdemo-rail-title">What does the bot do?</p>
+        <div class="rdemo-feats" data-rdemo-feats></div>
+      </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/en/start" data-start="demo">I want a bot like this</a>
+        <a class="btn btn-primary" href="/dashboard" data-start="demo">Try it on your own business, free</a>
       </div>
     </div>
     <div class="demo-phone">
       <div class="demo-head">
-        <span class="demo-avatar" data-demo-avatar><svg aria-hidden="true"><use href="/assets/img/icons.svg#m-mark"/></svg></span>
-        <div><b data-demo-name>Mowazef AI</b><span class="demo-status">Online, replies in seconds</span></div>
+        <span class="demo-avatar"><svg aria-hidden="true"><use href="/assets/img/icons.svg#m-mark"/></svg></span>
+        <div><b data-rdemo-name>Lamsa Store</b><span class="demo-status">Online, replies in seconds</span></div>
+        <button class="rdemo-sound" type="button" data-rdemo-sound aria-pressed="false">🔇 Turn on sound</button>
       </div>
-      <div class="demo-body" data-demo-body aria-live="polite">
-        <div class="dmsg dmsg-bot">Hi! Pick your type of business, then ask me one of the questions below.</div>
+      <div class="rdemo-chat" data-rdemo-chat aria-live="polite"></div>
+      <p class="rdemo-cap" data-rdemo-cap aria-live="polite"></p>
+      <div class="rdemo-foot">
+        <button class="rdemo-replay" type="button" data-rdemo-replay>↻ Replay</button>
+        <span>Example only: names and prices are fictional.</span>
       </div>
-      <div class="demo-chips" data-demo-chips></div>
-      <p class="demo-note">Illustrative example: names and prices are fictional.</p>
     </div>
   </div>
-  <script type="application/json" id="demo-data">
-  {
-    "you": "You",
-    "types": [
-      { "label": "Dental clinic", "name": "Smile Clinic", "hello": "Welcome to Smile Clinic! How can I help?",
-        "qa": [
-          { "q": "How much is a teeth cleaning?", "a": "A cleaning is 25 JOD and takes about 30 minutes. Shall I book you in?" },
-          { "q": "Any appointment tomorrow?", "a": "Sure. Tomorrow we have 11:00 AM or 4:30 PM. Which suits you?", "log": "Tentative appointment added to the calendar" },
-          { "q": "Where are you located?", "a": "We're in Khalda, Wasfi Al-Tal Street, 2nd floor. Here's the Google Maps link, and there's parking under the building." }
-        ] },
-      { "label": "Online shop", "name": "Lamsa Store", "hello": "Welcome to Lamsa Store! What are you looking for today?",
-        "qa": [
-          { "q": "Do you deliver to Irbid?", "a": "Yes, we deliver to every governorate within 1 to 2 days. Delivery to Irbid is 3 JOD." },
-          { "q": "Is the black jacket in size L?", "a": "Size L is in stock. Want me to confirm the order? Just send your name and address.", "log": "Interested customer added to the orders sheet" },
-          { "q": "Where is my order?", "a": "Order #2041 left with the courier today and will reach you tomorrow before 6 PM." }
-        ] },
-      { "label": "Beauty center", "name": "Rose Center", "hello": "Welcome to Rose Center! How can I help?",
-        "qa": [
-          { "q": "How much is a laser session?", "a": "A facial laser session is 30 JOD, and this month there's a 5-session package for 120 JOD." },
-          { "q": "I'd like to book Saturday", "a": "On Saturday we have 12:00 PM and 3:00 PM. What's your name so I can confirm?", "log": "Tentative appointment added to the calendar" },
-          { "q": "Are you open on Friday?", "a": "We're closed on Fridays, but you can message here anytime. I'll reply right away and book you for the next working day." }
-        ] }
-    ]
-  }
-  </script>
+  <script src="/assets/js/demo-en.js?v=202612170250" defer></script>
+  <script src="/assets/js/demo-player.js?v=202612170250" defer></script>
 </section>
 
 <section class="section" id="services">
@@ -1029,7 +1065,7 @@ html.offer-ended .o-off { display: inline; }
       <h2 class="h2">From first session to a live bot connected to your system.</h2>
     </div>
     <ol class="steps">
-      <li class="step"><h3>Discovery</h3><p>We learn your business, channels and CRM, and define exactly what the bot must do.</p><span class="step-time">Free</span></li>
+      <li class="step"><h3>Try it</h3><p>Try the bot yourself on WhatsApp, pick a plan and subscribe online.</p><span class="step-time">Free</span></li>
       <li class="step"><h3>Scenario design</h3><p>We map conversation flows, rules and the fields written to your system, and you approve before we build.</p><span class="step-time">See before you pay</span></li>
       <li class="step"><h3>Build, train, connect</h3><p>We train the bot on your data, connect channels and CRM, and test it with you on real conversations.</p><span class="step-time">Days, not months</span></li>
       <li class="step"><h3>Launch &amp; improve</h3><p>We monitor conversations, refine replies and send regular performance reports.</p><span class="step-time">Ongoing</span></li>
@@ -1038,121 +1074,108 @@ html.offer-ended .o-off { display: inline; }
 </section>
 
 <!-- ============ PRICING ============
-  Regular prices in USD; the 30%-off price shows until data-deadline, then the site
-  switches back to regular prices on its own (site.js adds .offer-ended).
-  Buttons use the BUY token per plan: the Whop checkout link from build.sh, or /en/start?plan= if empty.
+  Prices in Jordanian dinars. 3 plans + the founder offer.
+  Founder spots left: FOUNDER_SPOTS_LEFT at the top of build.sh. At 0 the offer hides itself everywhere.
+  Plan mapping: Basic = launch, Growth = core, Pro = pro (same conversation limits as the database).
 -->
 <section class="section section--tint pricing-sec" id="plans">
   <div class="container">
-    <div class="offer" data-offer data-deadline="2026-12-31T23:59:59+03:00">
-      <span class="offer-tag">Year-end offer</span>
-      <p class="offer-txt"><b>30% off</b> every plan when you subscribe before Dec 31</p>
-      <div class="countdown" data-countdown aria-label="Time left in the offer">
-        <span><b data-cd="d">--</b>days</span><span><b data-cd="h">--</b>hrs</span><span><b data-cd="m">--</b>min</span><span><b data-cd="s">--</b>sec</span>
-      </div>
+    <div class="offer founder-offer" data-founder>
+      <span class="offer-tag">Founder offer</span>
+      <p class="offer-txt"><b>First 10 clients only:</b> Growth at <b>99 JOD</b> instead of 119, locked in for as long as you stay + free setup</p>
+      <span class="founder-left"><b>10</b> of 10 left</span>
     </div>
 
     <div class="section-head section-head--center">
       <p class="eyebrow">Plans</p>
-      <h2 class="h2">Clear plans, clear prices.</h2>
-      <p class="lead">A monthly subscription based on how many conversations your business gets. A conversation is all messages with one customer within 24 hours. Every plan includes a dashboard to follow conversations and customers.</p>
+      <h2 class="h2">Less than a third of a salary, working 24/7.</h2>
+      <p class="lead">A monthly subscription in JOD based on conversations. A conversation is all of one customer's messages within 24 hours, however many. No contract, cancel anytime.</p>
     </div>
 
-    <div class="pricing">
+    <div class="pricing pricing--3">
       <article class="price-card">
-        <h3>Launch</h3>
-        <p class="pc-for">For small businesses getting started</p>
-        <div class="pc-price"><s class="o-on">$70</s><b><span class="o-on">$49</span><span class="o-off">$70</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $21 a month</p>
-        <a class="btn btn-ghost btn-block" href="https://whop.com/aya-academy/mowazef-ai-launch/" data-start="plan-launch">Get Launch</a>
+        <h3>Basic</h3>
+        <p class="pc-for">For a page that's starting to get busy</p>
+        <div class="pc-price"><b>69</b><small>JOD / month</small></div>
+        <a class="btn btn-ghost btn-block" href="/checkout?plan=launch" data-start="plan-launch">Get Basic</a>
         <ul>
           <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>600</b> conversations a month</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 1 AI agent</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> WhatsApp, Messenger &amp; Instagram</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 1 number or page per channel</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 50 MB knowledge base</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Dashboard: conversations &amp; customers</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Export customers to Google Sheets</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> WhatsApp, Messenger and Instagram</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> One number or page per channel</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Understands voice notes and images</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Captures interested customers and sends them to your WhatsApp</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Dashboard: conversations and customers</li>
         </ul>
       </article>
 
-      <article class="price-card">
-        <h3>Core</h3>
-        <p class="pc-for">For clinics and small shops</p>
-        <div class="pc-price"><s class="o-on">$141</s><b><span class="o-on">$99</span><span class="o-off">$141</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $42 a month</p>
-        <a class="btn btn-ghost btn-block" href="https://whop.com/aya-academy/mowazef-ai-core/" data-start="plan-core">Get Core</a>
+      <article class="price-card is-pop">
+        <span class="pc-badge">Most popular</span>
+        <h3>Growth</h3>
+        <p class="pc-for">For a shop or page that's busy every day</p>
+        <div class="pc-price"><s data-founder>119</s><b><span data-founder>99</span><span class="founder-off">119</span></b><small>JOD / month</small></div>
+        <p class="pc-save" data-founder>Founder price, locked in for as long as you stay</p>
+        <a class="btn btn-primary btn-block" href="/checkout?plan=founder" data-start="plan-founder" data-founder>Claim the founder price</a>
+        <a class="btn btn-primary btn-block founder-off" href="/checkout?plan=core" data-start="plan-core">Get Growth</a>
+        <p class="pc-terms" data-founder>Pay 3 months upfront (297 JOD), setup free</p>
         <ul>
           <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>1,350</b> conversations a month</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 1 AI agent</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> WhatsApp, Messenger &amp; Instagram</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 1 number or page per channel</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 50 MB knowledge base</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Dashboard with weekly stats</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Automatic appointment booking</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Everything in Basic, plus:</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Books appointments in your calendar</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Weekly stats on WhatsApp</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Sends your product photos to customers</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Set up on your pages within 48 hours</li>
         </ul>
       </article>
 
       <article class="price-card">
         <h3>Pro</h3>
-        <p class="pc-for">For businesses busy all day</p>
-        <div class="pc-price"><s class="o-on">$284</s><b><span class="o-on">$199</span><span class="o-off">$284</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $85 a month</p>
-        <a class="btn btn-ghost btn-block" href="https://whop.com/aya-academy/mowazef-ai-pro/" data-start="plan-pro">Get Pro</a>
+        <p class="pc-for">For more branches, or busy all day</p>
+        <div class="pc-price"><b>199</b><small>JOD / month</small></div>
+        <a class="btn btn-ghost btn-block" href="/checkout?plan=pro" data-start="plan-pro">Get Pro</a>
         <ul>
           <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>2,900</b> conversations a month</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 1 AI agent</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> WhatsApp, Messenger &amp; Instagram</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 1 number or page per channel</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Everything in Growth, plus:</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> CRM: HubSpot, Zoho and Odoo</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Smart handoff to your team</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Detailed reports</li>
           <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 200 MB knowledge base</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Dashboard with detailed reports</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> CRM: HubSpot, Zoho, Odoo</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Smart handoff to staff</li>
-        </ul>
-      </article>
-
-      <article class="price-card is-pop">
-        <span class="pc-badge">Best for clinics</span>
-        <h3>Growth</h3>
-        <p class="pc-for">For growing teams</p>
-        <div class="pc-price"><s class="o-on">$499</s><b><span class="o-on">$349</span><span class="o-off">$499</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $150 a month</p>
-        <a class="btn btn-primary btn-block" href="https://whop.com/aya-academy/mowazef-ai-growth/" data-start="plan-growth">Get Growth</a>
-        <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>5,500</b> conversations a month</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 2 AI agents</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> WhatsApp, Messenger &amp; Instagram</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 2 numbers or pages per channel</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 500 MB knowledge base</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Team dashboard with staff accounts</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> CRM and automatic follow-ups</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Priority support</li>
-        </ul>
-      </article>
-
-      <article class="price-card">
-        <h3>Scale</h3>
-        <p class="pc-for">For companies with several branches</p>
-        <div class="pc-price"><s class="o-on">$784</s><b><span class="o-on">$549</span><span class="o-off">$784</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $235 a month</p>
-        <a class="btn btn-ghost btn-block" href="https://whop.com/aya-academy/mowazef-ai-scale/" data-start="plan-scale">Get Scale</a>
-        <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>8,750</b> conversations a month</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 3 AI agents</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> WhatsApp, Messenger &amp; Instagram</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 3 numbers or pages per channel</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 2 GB knowledge base</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Everything in Growth</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Custom API integrations</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> Dedicated account manager</li>
         </ul>
       </article>
     </div>
 
+    <div class="conv-compare">
+      <h3>We count whole conversations, not replies</h3>
+      <p>Many platforms count every reply the bot sends, so a customer who asks 5 questions uses 5 of your credits. Here, all of a customer's messages within 24 hours are one conversation.</p>
+      <div class="cc-grid">
+        <div class="cc-them"><small>Per-reply platform</small><b>1,350 replies</b><span>≈ 270 customers a month</span></div>
+        <div class="cc-us"><small>Mowazef AI, Growth</small><b>1,350 conversations</b><span>= 1,350 customers a month</span></div>
+      </div>
+      <p class="cc-note">Based on an average of 5 replies per conversation.</p>
+    </div>
+
+<style>
+.pricing--3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 1040px; margin-inline: auto; }
+.pc-terms { font-size: .82rem; color: var(--muted); margin: -10px 0 14px; text-align: center; }
+.founder-offer { justify-content: space-between; }
+.founder-left { font-size: .9rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--accent); white-space: nowrap; }
+.conv-compare { margin: 36px auto 0; max-width: 760px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 20px; padding: 26px; text-align: center; }
+.conv-compare h3 { margin: 0 0 8px; }
+.conv-compare p { margin: 0 auto 16px; max-width: 600px; color: rgba(0,0,0,.7); }
+.cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cc-grid > div { border-radius: 16px; padding: 18px 12px; display: grid; gap: 4px; }
+.cc-them { background: rgba(0,0,0,.04); }
+.cc-us { background: #fff1f2; border: 2px solid var(--accent); }
+.cc-grid b { font-size: 1.6rem; }
+.cc-grid span { font-weight: 600; }
+.cc-us span { color: var(--accent); }
+.conv-compare .cc-note { font-size: .85rem; margin: 12px auto 0; }
+@media (max-width: 520px) { .cc-grid { grid-template-columns: 1fr; } }
+</style>
+
     <div class="pricing-foot">
-      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#refresh"/></svg> <b>Full refund within 7 days</b> of your first payment, cancel anytime. <a href="/en/terms#refund">Details</a></p>
-      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#shield"/></svg> Prices in US dollars. Official WhatsApp message fees from Meta (if any) are not included.</p>
-      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#chat"/></svg> Not sure which fits? <a href="https://wa.me/96265236672?text=Hi,%20I%27d%20like%20help%20choosing%20the%20right%20plan" data-wa="plans-help" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p>
+      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>Setup 149 JOD one time</b>, free when you pay 3 months upfront. Yearly: pay 10 months, get 12.</p>
+      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#refresh"/></svg> Payments are non-refundable; cancel anytime before your next renewal. <a href="/en/terms#refund">Details</a></p>
+      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#chat"/></svg> Bigger business or many branches? <a href="https://wa.me/96265236672?text=Hi,%20I%20have%20a%20bigger%20business%20and%20want%20a%20custom%20plan" data-wa="plans-custom" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p>
     </div>
   </div>
 </section>
@@ -1185,10 +1208,10 @@ html.offer-ended .o-off { display: inline; }
     </div>
     <div class="faq">
       <details><summary>How is your bot different from ready-made bots?</summary><div class="answer"><p>Ready-made bots reply with fixed templates. We build an AI bot trained on your business data and rules that understands questions however they're phrased, and connects to your CRM and systems to actually act: log a lead, take an order or book an appointment.</p></div></details>
-      <details><summary>Which CRMs and systems do you integrate with?</summary><div class="answer"><p>HubSpot, Zoho CRM, Salesforce, Odoo, Pipedrive, Google Sheets, Shopify, WooCommerce and Google Calendar, plus any system with an API or webhooks. If you run a custom system, we'll review it with you in the discovery call.</p></div></details>
+      <details><summary>Which CRMs and systems do you integrate with?</summary><div class="answer"><p>HubSpot, Zoho CRM, Salesforce, Odoo, Pipedrive, Google Sheets, Shopify, WooCommerce and Google Calendar, plus any system with an API or webhooks. If you run a custom system, tell us about it on WhatsApp and we'll review it.</p></div></details>
       <details><summary>Can the bot give wrong information?</summary><div class="answer"><p>The bot answers from the knowledge base we prepare with you, under clear rules: if it doesn't know or the question is sensitive, it hands the conversation to a human instead of guessing.</p></div></details>
-      <details><summary>How long until it's live?</summary><div class="answer"><p>A basic single-channel bot is ready within days. Multi-channel projects with CRM integrations are scoped after discovery, usually weeks, not months.</p></div></details>
-      <details><summary>How much does it cost?</summary><div class="answer"><p>Pricing depends on channels, integrations and conversation volume. After the free discovery call we send a clear, itemized quote with no obligation.</p></div></details>
+      <details><summary>How long until it's live?</summary><div class="answer"><p>A basic single-channel bot is ready within days. Multi-channel projects with CRM integrations take longer, usually weeks, not months.</p></div></details>
+      <details><summary>How much does it cost?</summary><div class="answer"><p>Plans start at 69 JOD a month based on conversation volume, with every price on the pricing page. Monthly, no contract, cancel anytime.</p></div></details>
       <details><summary>Is my customers' data safe?</summary><div class="answer"><p>Your data is yours. We use it only to run your bot, apply access controls and encrypted connections, and you can ask us to delete it at any time.</p></div></details>
     </div>
   </div>
@@ -1197,9 +1220,9 @@ html.offer-ended .o-off { display: inline; }
 <section class="container">
   <div class="cta-band">
     <h2>Ready for an employee who never sleeps?</h2>
-    <p>Book a free discovery call and we'll map the right bot and integrations for your business, with a clear quote.</p>
+    <p>Try the bot yourself on WhatsApp now. If you like it, subscribe and we'll set it up for your business.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/en/start" data-start="final-cta"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> Book a free call</a>
+      <a class="btn btn-primary" href="/dashboard" data-start="final-cta">Try the bot free</a>
       <a class="btn btn-ghost" href="https://wa.me/96265236672?text=Hi,%20I%20have%20a%20question%20about%20Mowazef%20AI" data-wa="final-cta" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg> Or chat on WhatsApp</a>
     </div>
     <small>Pick a time that suits you and get a Google Meet link by email instantly.</small>
@@ -1214,10 +1237,10 @@ html.offer-ended .o-off { display: inline; }
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "How is your bot different from ready-made bots?", "acceptedAnswer": { "@type": "Answer", "text": "Ready-made bots reply with fixed templates. We build an AI bot trained on your business data and rules that understands questions however they're phrased, and connects to your CRM and systems to actually act: log a lead, take an order or book an appointment." } },
-    { "@type": "Question", "name": "Which CRMs and systems do you integrate with?", "acceptedAnswer": { "@type": "Answer", "text": "HubSpot, Zoho CRM, Salesforce, Odoo, Pipedrive, Google Sheets, Shopify, WooCommerce and Google Calendar, plus any system with an API or webhooks. If you run a custom system, we'll review it with you in the discovery call." } },
+    { "@type": "Question", "name": "Which CRMs and systems do you integrate with?", "acceptedAnswer": { "@type": "Answer", "text": "HubSpot, Zoho CRM, Salesforce, Odoo, Pipedrive, Google Sheets, Shopify, WooCommerce and Google Calendar, plus any system with an API or webhooks. If you run a custom system, tell us about it on WhatsApp and we'll review it." } },
     { "@type": "Question", "name": "Can the bot give wrong information?", "acceptedAnswer": { "@type": "Answer", "text": "The bot answers from the knowledge base we prepare with you, under clear rules: if it doesn't know or the question is sensitive, it hands the conversation to a human instead of guessing." } },
-    { "@type": "Question", "name": "How long until it's live?", "acceptedAnswer": { "@type": "Answer", "text": "A basic single-channel bot is ready within days. Multi-channel projects with CRM integrations are scoped after discovery, usually weeks, not months." } },
-    { "@type": "Question", "name": "How much does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Pricing depends on channels, integrations and conversation volume. After the free discovery call we send a clear, itemized quote with no obligation." } },
+    { "@type": "Question", "name": "How long until it's live?", "acceptedAnswer": { "@type": "Answer", "text": "A basic single-channel bot is ready within days. Multi-channel projects with CRM integrations take longer, usually weeks, not months." } },
+    { "@type": "Question", "name": "How much does it cost?", "acceptedAnswer": { "@type": "Answer", "text": "Plans start at 69 JOD a month based on conversation volume, with every price on the pricing page. Monthly, no contract, cancel anytime." } },
     { "@type": "Question", "name": "Is my customers' data safe?", "acceptedAnswer": { "@type": "Answer", "text": "Your data is yours. We use it only to run your bot, apply access controls and encrypted connections, and you can ask us to delete it at any time." } }
   ]
 }

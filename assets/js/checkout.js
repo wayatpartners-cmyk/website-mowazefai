@@ -1,13 +1,18 @@
 // Checkout inside mowazefai.com: Whop's embedded checkout (cards, Apple Pay, Google Pay).
 // The customer is set up by the payment.succeeded webhook (api/whop-webhook.mjs), never by this page.
+//
+// الأسعار بالدينار. لكل باقة لازم تعملي منتج على Whop وتحطي هون:
+//   id  = Plan ID من Whop (plan_...)    url = رابط صفحة المنتج على Whop
+// اسم المنتج على Whop لازم يحتوي الكلمة بين قوسين، مثلاً "موظف AI - نمو (core)"، عشان النظام يعرف حدود الباقة.
+// إذا id فاضي، الصفحة بتعرض زر "احجز مكانك على واتساب" بدل الدفع.
 (function () {
   'use strict';
   var PLANS = {
-    launch: { id: 'plan_s2cHMyvekxJPG', name: 'انطلاقة', price: 49, convs: 600, url: 'https://whop.com/aya-academy/mowazef-ai-launch/' },
-    core:   { id: 'plan_n9EGAWmiGUgcB', name: 'أساس', price: 99, convs: 1350, url: 'https://whop.com/aya-academy/mowazef-ai-core/' },
-    pro:    { id: 'plan_P7RAa5dLb8ZMk', name: 'محترف', price: 199, convs: 2900, url: 'https://whop.com/aya-academy/mowazef-ai-pro/' },
-    growth: { id: 'plan_KwZslNPqifKy3', name: 'نمو', price: 349, convs: 5500, url: 'https://whop.com/aya-academy/mowazef-ai-growth/' },
-    scale:  { id: 'plan_wcZUqoBmv6XhJ', name: 'مؤسسات', price: 549, convs: 8750, url: 'https://whop.com/aya-academy/mowazef-ai-scale/' }
+    launch:  { id: '', url: '', key: 'launch', name: 'أساسي',  price: 69,  per: 'دينار / شهرياً', convs: 600 },
+    core:    { id: '', url: '', key: 'core',   name: 'نمو',    price: 119, per: 'دينار / شهرياً', convs: 1350 },
+    pro:     { id: '', url: '', key: 'pro',    name: 'احترافي', price: 199, per: 'دينار / شهرياً', convs: 2900 },
+    // عرض المؤسسين: نمو بـ 99 دينار، 3 شهور مقدماً، والتأسيس ببلاش. منتج Whop اسمه لازم يحتوي "(core)".
+    founder: { id: '', url: '', key: 'core',   name: 'نمو · سعر المؤسسين', price: 297, per: 'دينار / 3 شهور (99 بالشهر)', convs: 1350 }
   };
   var $ = function (s) { return document.querySelector(s); };
   var q = new URLSearchParams(location.search);
@@ -22,17 +27,20 @@
   var status = q.get('status');
   if (status === 'succeeded') { done(); return; }
 
-  $('[data-co-title]').textContent = 'اشترك بباقة ' + plan.name;
+  $('[data-co-title]').textContent = key === 'founder' ? 'احجز مكانك بسعر المؤسسين' : 'اشترك بباقة ' + plan.name;
   $('[data-co-name]').textContent = 'باقة ' + plan.name;
-  $('[data-co-price]').textContent = '$' + plan.price;
-  $('[data-co-convs]').textContent = plan.convs.toLocaleString('ar-JO') + ' محادثة بالشهر';
-  $('[data-co-fallback-link]').href = plan.url;
+  $('[data-co-price]').textContent = String(plan.price);
+  var per = $('[data-co-per]'); if (per) per.textContent = plan.per;
+  $('[data-co-convs]').textContent = plan.convs.toLocaleString('en-US') + ' محادثة بالشهر' + (key === 'founder' ? ' · التأسيس ببلاش · السعر مثبّت طول ما إنت مشترك' : '');
+  if (plan.url) $('[data-co-fallback-link]').href = plan.url; else { $('[data-co-fallback-link]').remove(); var w0 = $('[data-co-wa]'); if (w0) { w0.className = 'btn btn-primary btn-block'; w0.style.marginTop = '0'; } }
+  var wa = $('[data-co-wa]');
+  if (wa) wa.href = wa.href.replace(/text=[^&]*/, 'text=' + encodeURIComponent('مرحبا، بدي أشترك بباقة ' + plan.name + ' (' + plan.price + ' ' + plan.per + ')'));
 
   var box = $('[data-co-plans]');
-  Object.keys(PLANS).forEach(function (k) {
+  ['launch', 'core', 'pro'].forEach(function (k) {
     var a = document.createElement('a');
     a.href = '/checkout?plan=' + k;
-    a.textContent = PLANS[k].name + ' · $' + PLANS[k].price;
+    a.textContent = PLANS[k].name + ' · ' + PLANS[k].price + ' دينار';
     if (k === key) a.setAttribute('aria-current', 'true');
     box.appendChild(a);
   });
@@ -45,13 +53,16 @@
     document.querySelector('.co-grid').hidden = true;
     $('[data-co-done]').hidden = false;
     $('[data-co-title]').textContent = 'تم الاشتراك';
-    try { if (window.fbq) window.fbq('track', 'Purchase', { value: plan.price, currency: 'USD' }); } catch (e) {}
+    try { if (window.fbq) window.fbq('track', 'Purchase', { value: plan.price, currency: 'JOD' }); } catch (e) {}
   }
 
   function fallback() {
     $('[data-co-loading]').hidden = true;
     $('[data-co-fallback]').hidden = false;
+    if (!plan.id) { var t = $('[data-co-fallback-txt]'); if (t) t.textContent = 'احجز مكانك واحنا بنبعتلك رابط الدفع على واتساب خلال دقايق.'; }
   }
+
+  if (!plan.id) return fallback();
 
   var started = false;
   function start() {
@@ -61,7 +72,7 @@
     try {
       var checkout = window.WhopElements().checkout.create({
         plan: plan.id,
-        metadata: clientKey ? { source: 'mowazefai.com', plan_key: key, client_key: clientKey } : { source: 'mowazefai.com', plan_key: key },
+        metadata: clientKey ? { source: 'mowazefai.com', plan_key: plan.key, offer: key, client_key: clientKey } : { source: 'mowazefai.com', plan_key: plan.key, offer: key },
         returnUrl: location.origin + '/checkout?plan=' + key,
         onComplete: function (c) { if (c && c.result === 'payment') done(); }
       });

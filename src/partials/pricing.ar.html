@@ -1,136 +1,88 @@
 <!-- ============ PRICING ============
-  الأسعار الأصلية بالدولار، والسعر بعد خصم 30% بيظهر لحد الموعد بـ data-deadline.
-  بعد الموعد، الموقع بيرجع يعرض الأسعار الأصلية لحاله (site.js بيضيف offer-ended).
-  لتغيير الخصم أو الموعد: عدّلي data-deadline والأسعار بـ .o-on/.o-off هون وبـ pricing.en.html.
+  الأسعار بالدينار الأردني. 3 باقات + عرض المؤسسين.
+  عدد مقاعد المؤسسين الضايلة: FOUNDER_SPOTS_LEFT بأول build.sh. لما يصير 0، كرت العرض والبانر بيختفوا لحالهم.
+  ربط الباقات بالنظام: أساسي = launch، نمو = core، احترافي = pro (نفس حدود المحادثات بقاعدة البيانات).
 -->
 <section class="section section--tint pricing-sec" id="plans">
   <div class="container">
-    <div class="offer" data-offer data-deadline="2026-12-31T23:59:59+03:00">
-      <span class="offer-tag">عرض نهاية السنة</span>
-      <p class="offer-txt"><b>خصم 30%</b> على كل الباقات للمشتركين قبل 31 ديسمبر</p>
-      <div class="countdown" data-countdown aria-label="الوقت المتبقي على نهاية العرض">
-        <span><b data-cd="d">--</b>يوم</span><span><b data-cd="h">--</b>ساعة</span><span><b data-cd="m">--</b>دقيقة</span><span><b data-cd="s">--</b>ثانية</span>
-      </div>
+    <div class="offer founder-offer" data-founder>
+      <span class="offer-tag">عرض المؤسسين</span>
+      <p class="offer-txt"><b>أول 10 عملاء بس:</b> باقة نمو بـ <b>99 دينار</b> بدل 119، مثبّتة طول ما إنت مشترك + التأسيس ببلاش</p>
+      <span class="founder-left">ضايل <b>{{FOUNDER_LEFT}}</b> من 10</span>
     </div>
 
     <div class="section-head section-head--center">
       <p class="eyebrow">الباقات</p>
-      <h2 class="h2">باقات واضحة، وبسعر واضح.</h2>
-      <p class="lead">اشتراك شهري حسب عدد المحادثات اللي بتوصل شغلك. المحادثة هي كل الرسائل مع عميل واحد خلال 24 ساعة. كل الباقات فيها لوحة تحكم تتابع منها المحادثات والعملاء.</p>
+      <h2 class="h2">أرخص من ثلث راتب موظف، وبيشتغل 24 ساعة.</h2>
+      <p class="lead">اشتراك شهري بالدينار حسب عدد المحادثات. المحادثة هي كل رسائل الزبون خلال 24 ساعة، مهما كثرت. بدون عقد، وبتلغي بأي وقت.</p>
     </div>
 
-    <div class="pricing">
+    <div class="pricing pricing--3">
       <article class="price-card">
-        <h3>انطلاقة</h3>
-        <p class="pc-for">للمشاريع الصغيرة اللي بتبلّش</p>
-        <div class="pc-price"><s class="o-on">$70</s><b><span class="o-on">$49</span><span class="o-off">$70</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $21 كل شهر</p>
-        <a class="btn btn-ghost btn-block" href="{{BUY:launch}}" data-start="plan-launch">اشترك بانطلاقة</a>
+        <h3>أساسي</h3>
+        <p class="pc-for">لصفحة بلّش عليها ضغط رسائل</p>
+        <div class="pc-price"><b>69</b><small>دينار / شهرياً</small></div>
+        <a class="btn btn-ghost btn-block" href="{{BUY:launch}}" data-start="plan-launch">اشترك بأساسي</a>
         <ul>
           <li>{{i:check}} <b>600</b> محادثة بالشهر</li>
-          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
-          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
-          <li>{{i:check}} وكيل AI واحد</li>
           <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
           <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
-          <li>{{i:check}} قاعدة معرفة 50 MB</li>
-          <li>{{i:check}} لوحة تحكم: المحادثات والعملاء</li>
-          <li>{{i:check}} تصدير العملاء لـ Google Sheets</li>
-        </ul>
-      </article>
-
-      <article class="price-card">
-        <h3>أساس</h3>
-        <p class="pc-for">للعيادات والمحلات الصغيرة</p>
-        <div class="pc-price"><s class="o-on">$141</s><b><span class="o-on">$99</span><span class="o-off">$141</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $42 كل شهر</p>
-        <a class="btn btn-ghost btn-block" href="{{BUY:core}}" data-start="plan-core">اشترك بأساس</a>
-        <ul>
-          <li>{{i:check}} <b>1,350</b> محادثة بالشهر</li>
-          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
-          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
-          <li>{{i:check}} وكيل AI واحد</li>
-          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
-          <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
-          <li>{{i:check}} قاعدة معرفة 50 MB</li>
-          <li>{{i:check}} لوحة تحكم مع إحصائيات أسبوعية</li>
-          <li>{{i:check}} حجز مواعيد تلقائي</li>
-        </ul>
-      </article>
-
-      <article class="price-card">
-        <h3>محترف</h3>
-        <p class="pc-for">لشغل شغّال طول اليوم</p>
-        <div class="pc-price"><s class="o-on">$284</s><b><span class="o-on">$199</span><span class="o-off">$284</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $85 كل شهر</p>
-        <a class="btn btn-ghost btn-block" href="{{BUY:pro}}" data-start="plan-pro">اشترك بمحترف</a>
-        <ul>
-          <li>{{i:check}} <b>2,900</b> محادثة بالشهر</li>
-          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
-          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
-          <li>{{i:check}} وكيل AI واحد</li>
-          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
-          <li>{{i:check}} رقم أو صفحة وحدة لكل قناة</li>
-          <li>{{i:check}} قاعدة معرفة 200 MB</li>
-          <li>{{i:check}} لوحة تحكم مع تقارير مفصّلة</li>
-          <li>{{i:check}} ربط CRM: HubSpot و Zoho و Odoo</li>
-          <li>{{i:check}} تحويل ذكي لموظف</li>
+          <li>{{i:check}} بيفهم الرسائل الصوتية والصور</li>
+          <li>{{i:check}} بيسجّل الزباين المهتمين وبيبعتلك إياهم على واتساب</li>
+          <li>{{i:check}} لوحة تحكم: المحادثات والزباين</li>
         </ul>
       </article>
 
       <article class="price-card is-pop">
-        <span class="pc-badge">الأنسب للعيادات</span>
+        <span class="pc-badge">الأكثر طلباً</span>
         <h3>نمو</h3>
-        <p class="pc-for">للفرق اللي بتكبر</p>
-        <div class="pc-price"><s class="o-on">$499</s><b><span class="o-on">$349</span><span class="o-off">$499</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $150 كل شهر</p>
-        <a class="btn btn-primary btn-block" href="{{BUY:growth}}" data-start="plan-growth">اشترك بنمو</a>
+        <p class="pc-for">لمحل أو صفحة عليها ضغط كل يوم</p>
+        <div class="pc-price"><s data-founder>119</s><b><span data-founder>99</span><span class="founder-off">119</span></b><small>دينار / شهرياً</small></div>
+        <p class="pc-save" data-founder>سعر المؤسسين، مثبّت إلك طول ما إنت مشترك</p>
+        <a class="btn btn-primary btn-block" href="/checkout?plan=founder" data-start="plan-founder" data-founder>احجز مكانك بسعر المؤسسين</a>
+        <a class="btn btn-primary btn-block founder-off" href="{{BUY:core}}" data-start="plan-core">اشترك بنمو</a>
+        <p class="pc-terms" data-founder>بتدفع 3 شهور مقدماً (297 دينار) والتأسيس ببلاش</p>
         <ul>
-          <li>{{i:check}} <b>5,500</b> محادثة بالشهر</li>
-          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
-          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
-          <li>{{i:check}} وكيلين AI</li>
-          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
-          <li>{{i:check}} رقمين أو صفحتين لكل قناة</li>
-          <li>{{i:check}} قاعدة معرفة 500 MB</li>
-          <li>{{i:check}} لوحة تحكم لفريقك مع حسابات للموظفين</li>
-          <li>{{i:check}} ربط CRM ومتابعات تلقائية</li>
-          <li>{{i:check}} دعم بأولوية</li>
+          <li>{{i:check}} <b>1,350</b> محادثة بالشهر</li>
+          <li>{{i:check}} كل اللي بأساسي، وفوقه:</li>
+          <li>{{i:check}} بيحجز المواعيد بجدولك لحاله</li>
+          <li>{{i:check}} إحصائيات أسبوعية على واتساب</li>
+          <li>{{i:check}} بيبعت صور منتجاتك للزبون</li>
+          <li>{{i:check}} بنجهّزه على صفحاتك خلال 48 ساعة</li>
         </ul>
       </article>
 
       <article class="price-card">
-        <h3>مؤسسات</h3>
-        <p class="pc-for">للشركات والفروع المتعددة</p>
-        <div class="pc-price"><s class="o-on">$784</s><b><span class="o-on">$549</span><span class="o-off">$784</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $235 كل شهر</p>
-        <a class="btn btn-ghost btn-block" href="{{BUY:scale}}" data-start="plan-scale">اشترك بمؤسسات</a>
+        <h3>احترافي</h3>
+        <p class="pc-for">لفروع أكثر، أو ضغط طول اليوم</p>
+        <div class="pc-price"><b>199</b><small>دينار / شهرياً</small></div>
+        <a class="btn btn-ghost btn-block" href="{{BUY:pro}}" data-start="plan-pro">اشترك باحترافي</a>
         <ul>
-          <li>{{i:check}} <b>8,750</b> محادثة بالشهر</li>
-          <li>{{i:check}} بيفهم الرسائل الصوتية وبيرد عليها</li>
-          <li>{{i:check}} بيسجّل العملاء المحتملين وبيبعتلك إياهم على واتساب</li>
-          <li>{{i:check}} 3 وكلاء AI</li>
-          <li>{{i:check}} واتساب وماسنجر وإنستغرام</li>
-          <li>{{i:check}} 3 أرقام أو صفحات لكل قناة</li>
-          <li>{{i:check}} قاعدة معرفة 2 GB</li>
-          <li>{{i:check}} كل ميزات باقة نمو</li>
-          <li>{{i:check}} تكاملات مخصصة عبر API</li>
-          <li>{{i:check}} مدير حساب مخصص</li>
+          <li>{{i:check}} <b>2,900</b> محادثة بالشهر</li>
+          <li>{{i:check}} كل اللي بنمو، وفوقه:</li>
+          <li>{{i:check}} ربط CRM: HubSpot و Zoho و Odoo</li>
+          <li>{{i:check}} تحويل ذكي لموظف من فريقك</li>
+          <li>{{i:check}} تقارير مفصّلة</li>
+          <li>{{i:check}} قاعدة معرفة 200 MB</li>
         </ul>
       </article>
     </div>
 
     <div class="conv-compare">
       <h3>بنحسب المحادثة كاملة، مش كل رد</h3>
-      <p>منصات كثيرة بتحسب كل رد بيبعته البوت، يعني زبون سأل 5 أسئلة بياخد 5 من رصيدك. عنا كل رسائل الزبون خلال 24 ساعة محادثة وحدة، مهما كثرت.</p>
+      <p>منصات كثيرة بتحسب كل رد بيبعته البوت، يعني زبون سأل 5 أسئلة بياخد 5 من رصيدك. عنا كل رسائل الزبون خلال 24 ساعة محادثة وحدة.</p>
       <div class="cc-grid">
-        <div class="cc-them"><small>منصة بتحسب بالرد، $49</small><b>600 رد</b><span>≈ 120 زبون بالشهر</span></div>
-        <div class="cc-us"><small>موظف AI، نفس السعر</small><b>600 محادثة</b><span>= 600 زبون بالشهر</span></div>
+        <div class="cc-them"><small>منصة بتحسب بالرد</small><b>1,350 رد</b><span>≈ 270 زبون بالشهر</span></div>
+        <div class="cc-us"><small>موظف AI، باقة نمو</small><b>1,350 محادثة</b><span>= 1,350 زبون بالشهر</span></div>
       </div>
       <p class="cc-note">على أساس 5 ردود بالمحادثة بالمتوسط.</p>
     </div>
 
 <style>
+.pricing--3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 1040px; margin-inline: auto; }
+.pc-terms { font-size: .82rem; color: var(--muted); margin: -10px 0 14px; text-align: center; }
+.founder-offer { justify-content: space-between; }
+.founder-left { font-size: .9rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--accent); white-space: nowrap; }
 .conv-compare { margin: 36px auto 0; max-width: 760px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 20px; padding: 26px; text-align: center; }
 .conv-compare h3 { margin: 0 0 8px; }
 .conv-compare p { margin: 0 auto 16px; max-width: 600px; color: rgba(0,0,0,.7); }
@@ -146,9 +98,9 @@
 </style>
 
     <div class="pricing-foot">
-      <p>{{i:refresh}} <b>استرجاع كامل خلال 7 أيام</b> من أول دفعة، وإلغاء بأي وقت. <a href="/terms#refund">التفاصيل</a></p>
-      <p>{{i:shield}} الأسعار بالدولار الأمريكي. رسوم رسائل واتساب الرسمية من Meta (إن وجدت) مش مشمولة.</p>
-      <p>{{i:chat}} مش متأكد شو بيناسبك؟ <a href="wa:مرحبا، بدي مساعدة باختيار الباقة المناسبة" data-wa="plans-help" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
+      <p>{{i:check}} <b>التأسيس 149 دينار مرة وحدة</b>، وببلاش إذا دفعت 3 شهور مقدماً. السنوي: ادفع 10 شهور وخذ 12.</p>
+      <p>{{i:refresh}} ما في استرجاع للمبالغ المدفوعة، وبتقدر تلغي بأي وقت قبل التجديد الجاي. <a href="/terms#refund">التفاصيل</a></p>
+      <p>{{i:chat}} شغلك أكبر، أو عندك فروع كثير؟ <a href="wa:مرحبا، شغلي كبير وبدي باقة مخصصة" data-wa="plans-custom" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
     </div>
   </div>
 </section>

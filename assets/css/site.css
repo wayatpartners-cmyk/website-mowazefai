@@ -836,3 +836,9 @@ html.offer-ended .o-off { display: inline; }
 .hu-drop.has-files span { color: #0f5e33; }
 .how-form .how-cta .btn { border: 0; cursor: pointer; font: inherit; }
 .how-err { text-align: center; color: var(--accent); min-height: 1.4em; margin: 10px 0 0; font-size: .9rem; }
+
+/* Founder offer (FOUNDER_SPOTS_LEFT in build.sh): hidden everywhere once full */
+.founder-off { display: none !important; }
+html.founder-full [data-founder] { display: none !important; }
+html.founder-full .founder-off { display: inline-flex !important; }
+html.founder-full span.founder-off { display: inline !important; }

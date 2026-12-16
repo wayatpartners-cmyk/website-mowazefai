@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.mowazefai.com/">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#FFFFFF">
+<meta name="founder-left" content="10">
 <meta name="color-scheme" content="light">
 <meta name="format-detection" content="telephone=no">
 
@@ -41,14 +42,12 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap"></noscript>
 <style>
-
 :root {
 --font: "IBM Plex Sans Arabic", "Manrope", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
 --container: 1240px;
 --gutter: 20px;
 --header-h: 72px;
 --ease: cubic-bezier(.16, 1, .3, 1);
-
 --paper: #FFFFFF;
 --paper-2: #F7F7F8;
 --white: #FFFFFF;
@@ -71,8 +70,6 @@ color-scheme: light;
 }
 @media (min-width: 640px) { :root { --gutter: 32px; } }
 @media (min-width: 1024px) { :root { --gutter: 56px; --header-h: 84px; } }
-
-
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 20px); }
 body {
@@ -94,11 +91,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; border-radius: 6px; }
 .flip { transform: scaleX(1); }
 html[dir="rtl"] .flip { transform: scaleX(-1); }
-
 .skip-link { position: absolute; inset-inline-start: 16px; top: -100px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; }
 .skip-link:focus { top: 12px; }
-
-
 .container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
 .section { padding-block: clamp(84px, 11vw, 160px); }
 .section + .section { border-block-start: 1px solid var(--line); }
@@ -106,7 +100,6 @@ html[dir="rtl"] .flip { transform: scaleX(-1); }
 .section--white { background: var(--white); }
 .section--ink { background: var(--ink); color: var(--text); border: 0 !important; --line: rgba(20, 20, 22, .12); --line-strong: rgba(20, 20, 22, .26); --muted: #5C5C66; --faint: #807C74; }
 .section--ink + .section { border: 0; }
-
 .eyebrow { display: inline-flex; align-items: center; gap: 12px; font-size: .82rem; font-weight: 500; letter-spacing: .04em; color: var(--muted); margin-block-end: 22px; }
 html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .74rem; }
 .eyebrow::before { content: ""; width: 28px; height: 1px; background: var(--brass); }
@@ -120,8 +113,6 @@ html[lang="en"] .eyebrow { text-transform: uppercase; letter-spacing: .14em; fon
 .section-head--split .lead { margin: 0; }
 .section-head--center .lead { margin-inline: auto; }
 .muted { color: var(--muted); }
-
-
 .btn {
 position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
 min-height: 54px; padding-inline: 26px; border-radius: 14px;
@@ -145,8 +136,6 @@ html[dir="ltr"] .btn-primary:hover .arr { transform: translateX(4px); }
 .link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; border-block-end: 1px solid var(--line-strong); padding-block-end: 4px; transition: border-color .2s, gap .3s var(--ease); }
 .link-arrow:hover { border-color: currentColor; gap: 12px; }
 .link-arrow svg { width: 16px; height: 16px; }
-
-
 .site-header { position: sticky; top: 0; z-index: 50; transition: background-color .3s, box-shadow .3s, transform .4s var(--ease); }
 .site-header.is-scrolled { background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: saturate(160%) blur(16px); backdrop-filter: saturate(160%) blur(16px); box-shadow: 0 1px 0 var(--line); }
 .site-header.is-hidden { transform: translateY(-100%); }
@@ -177,8 +166,6 @@ html[dir="ltr"] .btn-primary:hover .arr { transform: translateX(4px); }
 .nav-links, .nav-cta { display: flex; }
 .menu-btn { display: none; }
 }
-
-
 .hero { position: relative; padding-block: clamp(36px, 6vw, 72px) clamp(72px, 9vw, 120px); overflow: clip; }
 .hero-grid { display: grid; gap: 56px; align-items: center; }
 @media (min-width: 1024px) { .hero-grid { grid-template-columns: 1.02fr 1fr; gap: 64px; } }
@@ -195,8 +182,6 @@ html[lang="en"] .hero-title { line-height: 1.06; letter-spacing: -.03em; font-si
 .hero-proof div { padding: 20px 0 0; padding-inline-end: 16px; }
 .hero-proof b { display: block; font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 500; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .hero-proof div > span { display: block; font-size: .84rem; color: var(--muted); margin-block-start: 6px; line-height: 1.5; }
-
-
 .visual { position: relative; padding-block: 24px 40px; }
 .browser { position: relative; border-radius: 14px; background: #FFFFFF; box-shadow: 0 1px 0 var(--line), 0 40px 80px -30px rgba(12, 12, 13, .35), 0 0 0 1px var(--line); overflow: hidden; transform: perspective(1600px) rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)); transition: transform .6s var(--ease); }
 .browser-bar { display: flex; align-items: center; gap: 12px; height: 40px; padding-inline: 14px; border-block-end: 1px solid var(--line); background: #F4F4F5; direction: ltr; }
@@ -217,16 +202,12 @@ html[dir="rtl"] .serp-url { text-align: end; }
 .serp-stars span { color: var(--muted); letter-spacing: 0; }
 .visual-note { position: absolute; bottom: -6px; inset-inline-end: 0; font-size: .72rem; color: var(--faint); }
 @media (max-width: 639px) { .serp { inset-inline-end: 0; top: -10%; width: 74%; } .phone-shot { inset-inline-start: 0; } }
-
-
 .strip { border-block: 1px solid var(--line); padding-block: 26px; overflow: hidden; }
 .strip-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px; justify-content: space-between; }
 .strip-label { font-size: .84rem; color: var(--muted); flex: none; }
 .strip ul { display: flex; flex-wrap: wrap; gap: 10px 36px; }
 .strip li { font-size: 1.02rem; font-weight: 500; color: var(--text); display: inline-flex; align-items: center; gap: 10px; }
 .strip li svg { width: 18px; height: 18px; color: var(--brass); }
-
-
 .svc-list { border-block-start: 1px solid var(--line); counter-reset: svc; }
 .svc { display: grid; gap: 18px 48px; padding-block: clamp(34px, 4vw, 52px); border-block-end: 1px solid var(--line); position: relative; }
 @media (min-width: 960px) { .svc { grid-template-columns: 90px 1.1fr 1fr auto; align-items: start; } }
@@ -243,8 +224,6 @@ html[dir="rtl"] .svc:hover .svc-go { transform: rotate(45deg); }
 .svc:hover h3 { transform: translateX(-6px); }
 html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .svc > a.cover { position: absolute; inset: 0; z-index: 1; }
-
-
 .seo-grid { display: grid; gap: 56px; align-items: center; }
 @media (min-width: 1024px) { .seo-grid { grid-template-columns: 1fr 1fr; gap: 88px; } }
 .scores { background: rgba(20, 20, 22, .03); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(24px, 3.4vw, 40px); }
@@ -270,8 +249,6 @@ html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .seo-list svg { width: 20px; height: 20px; flex: none; color: var(--brass-soft); margin-block-start: 4px; }
 .seo-list b { display: block; font-weight: 500; }
 .seo-list span { display: block; font-size: .9rem; color: var(--muted); font-weight: 300; line-height: 1.6; }
-
-
 .case { display: grid; gap: 48px; align-items: center; }
 @media (min-width: 1024px) { .case { grid-template-columns: 1.25fr 1fr; gap: 80px; } }
 .case-media { position: relative; border-radius: var(--radius); background: radial-gradient(120% 90% at 50% 0%, rgba(255, 45, 63,.28), transparent 60%), #F7F7F8; border: 1px solid var(--line); padding: clamp(24px, 5vw, 64px) clamp(20px, 4vw, 56px) 0; overflow: hidden; }
@@ -286,8 +263,6 @@ html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .check-list li { display: flex; gap: 12px; align-items: flex-start; padding-block: 7px; }
 .check-list svg { width: 18px; height: 18px; flex: none; margin-block-start: 6px; color: var(--brass); }
 .case-copy .btn-row { margin-block-start: 30px; }
-
-
 .steps { display: grid; gap: 0; counter-reset: step; border-block-start: 1px solid var(--line); }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(4, 1fr); } }
 .step { position: relative; counter-increment: step; padding: 36px 0 32px; border-block-end: 1px solid var(--line); }
@@ -297,8 +272,6 @@ html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .step p { color: var(--muted); margin-block-start: 10px; font-weight: 300; }
 .step-time { display: inline-block; margin-block-start: 16px; font-size: .78rem; padding: 3px 12px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--muted); }
 .section--tint .step-time { background: var(--paper); }
-
-
 .plans { display: grid; gap: 16px; }
 @media (min-width: 960px) { .plans { grid-template-columns: repeat(3, 1fr); } }
 .plan { display: flex; flex-direction: column; padding: clamp(28px, 3vw, 40px); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
@@ -311,10 +284,7 @@ html[dir="ltr"] .svc:hover h3 { transform: translateX(6px); }
 .plan li { display: flex; gap: 12px; padding-block: 7px; font-size: .96rem; }
 .plan li svg { width: 17px; height: 17px; flex: none; margin-block-start: 6px; color: var(--brass); }
 .plan--feat li svg { color: var(--brass-soft); }
-
 .plans-note { text-align: center; color: var(--muted); font-size: .9rem; margin-block-start: 28px; }
-
-
 .why { display: grid; gap: 56px; }
 @media (min-width: 1024px) { .why { grid-template-columns: 1fr 1.1fr; gap: 96px; } }
 .founder blockquote { margin: 0; font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.6; font-weight: 300; }
@@ -330,16 +300,12 @@ html[lang="en"] .founder blockquote::before { content: "“"; }
 .why-item svg { width: 26px; height: 26px; color: var(--brass); margin-block-start: 4px; }
 .why-item h3 { font-size: 1.18rem; font-weight: 500; }
 .why-item p { color: var(--muted); margin-block-start: 6px; font-weight: 300; }
-
-
 .grid-3 { display: grid; gap: 16px; }
 @media (min-width: 900px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
 .card { padding: 32px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
 .quote-card blockquote { margin: 0; font-size: 1.1rem; }
 .quote-card figcaption { margin-block-start: 20px; font-weight: 500; }
 .quote-card figcaption span { display: block; font-weight: 400; font-size: .88rem; color: var(--muted); }
-
-
 .faq-wrap { display: grid; gap: 40px; }
 @media (min-width: 1024px) { .faq-wrap { grid-template-columns: .8fr 1.2fr; gap: 96px; } .faq-wrap .section-head { position: sticky; top: calc(var(--header-h) + 32px); align-self: start; } }
 .faq { max-width: 880px; margin-inline: auto; border-block-start: 1px solid var(--line); }
@@ -352,16 +318,12 @@ html[lang="en"] .founder blockquote::before { content: "“"; }
 .faq summary:hover { color: var(--brass); }
 .faq .answer { overflow: hidden; }
 .faq .answer p { color: var(--muted); padding-block-end: 26px; max-width: 70ch; font-weight: 300; }
-
-
 .cta-band { position: relative; overflow: hidden; background: radial-gradient(90% 120% at 100% 0%, rgba(255, 45, 63,.35), transparent 55%), linear-gradient(160deg, #0F2440, #081321); border: 1px solid var(--line-strong); color: var(--text); border-radius: calc(var(--radius) + 8px); padding: clamp(48px, 8vw, 110px) clamp(24px, 6vw, 96px); margin-block: clamp(32px, 6vw, 80px) clamp(72px, 9vw, 120px); --muted: #5C5C66; }
 .cta-band::after { content: ""; position: absolute; inset-inline-end: -120px; top: -120px; width: 420px; height: 420px; border-radius: 50%; border: 1px solid rgba(255, 45, 63, .22); box-shadow: 0 0 0 60px rgba(255, 45, 63, .04), 0 0 0 140px rgba(255, 45, 63, .03); pointer-events: none; }
 .cta-band h2 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 500; max-width: 18ch; position: relative; }
 .cta-band p { color: var(--muted); margin-block-start: 20px; max-width: 56ch; font-size: 1.12rem; font-weight: 300; position: relative; }
 .cta-band .btn-row { margin-block-start: 36px; position: relative; }
 .cta-band small { display: block; margin-block-start: 22px; color: var(--muted); font-size: .9rem; position: relative; }
-
-
 .site-footer { background: var(--paper-2); border-block-start: 1px solid var(--line); color: var(--text); padding-block: clamp(64px, 8vw, 104px) 32px; --line: rgba(20, 20, 22, .12); --muted: #5C5C66; }
 .footer-grid { display: grid; gap: 44px; }
 @media (min-width: 900px) { .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr 1.1fr; gap: 40px; } }
@@ -378,14 +340,11 @@ html[lang="en"] .footer-h { text-transform: uppercase; letter-spacing: .14em; fo
 .footer-mark { font-size: clamp(3.4rem, 15vw, 13rem); font-weight: 600; letter-spacing: -.05em; line-height: .9; margin-block: clamp(56px, 8vw, 96px) 28px; color: transparent; -webkit-text-stroke: 1px rgba(255, 45, 63, .18); direction: ltr; text-align: center; user-select: none; white-space: nowrap; }
 .footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block-start: 24px; border-block-start: 1px solid var(--line); font-size: .86rem; color: var(--muted); }
 .footer-bottom a:hover { color: var(--text); }
-
 .wa-float { position: fixed; z-index: 40; bottom: 20px; inset-inline-start: 20px; display: inline-flex; align-items: center; gap: 10px; height: 54px; padding-inline: 16px; border-radius: 999px; background: #1F7A4D; color: #fff; box-shadow: 0 14px 30px -10px rgba(12, 12, 13, .45); transition: transform .3s var(--ease), background-color .2s; }
 .wa-float:hover { transform: translateY(-3px); background: #18663F; }
 .wa-float svg { width: 24px; height: 24px; }
 .wa-float span { display: none; font-size: .92rem; font-weight: 500; }
 @media (min-width: 900px) { .wa-float span { display: inline; } .wa-float { padding-inline: 18px 22px; } html[dir="rtl"] .wa-float { padding-inline: 18px 22px; } }
-
-
 .page-hero { padding-block: clamp(48px, 7vw, 96px) clamp(56px, 8vw, 110px); border-block-end: 1px solid var(--line); }
 .breadcrumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .86rem; color: var(--muted); margin-block-end: 32px; }
 .breadcrumbs a:hover { color: var(--text); }
@@ -420,8 +379,6 @@ html[lang="en"] .page-hero h1 { line-height: 1.05; letter-spacing: -.035em; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
 .notfound { text-align: center; }
 .notfound .big { font-size: clamp(6rem, 22vw, 14rem); font-weight: 300; line-height: 1; letter-spacing: -.05em; color: var(--brass); }
-
-
 @media (prefers-reduced-motion: no-preference) {
 html.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); transition-delay: var(--d, 0s); }
 html.js [data-reveal].is-in { opacity: 1; transform: none; }
@@ -433,8 +390,6 @@ html.js .phone-shot { opacity: 0; animation: pop 1s var(--ease) .9s forwards; }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
 @keyframes pop { from { opacity: 0; transform: translateY(16px) scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-
-
 .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; background: radial-gradient(50% 45% at 70% 30%, rgba(255, 45, 63, .22), transparent 70%), radial-gradient(40% 40% at 15% 70%, rgba(255, 45, 63, .10), transparent 70%); pointer-events: none; z-index: -1; }
 .hero::after { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(20, 20, 22, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(20, 20, 22, .05) 1px, transparent 1px); background-size: 64px 64px; -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); mask-image: radial-gradient(70% 60% at 50% 30%, #000, transparent); pointer-events: none; z-index: -1; }
 .hero { isolation: isolate; }
@@ -450,8 +405,6 @@ html.js .phone-shot { opacity: 0; animation: pop 1s var(--ease) .9s forwards; }
 .plan, .related a, .card { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 html[lang="en"] .hero-title { font-weight: 500; }
 html[lang="en"] .h2 { letter-spacing: -.03em; }
-
-
 .flow { position: relative; display: grid; grid-template-columns: 1fr 1.2fr 1fr; gap: 34px; align-items: center; padding: clamp(18px, 2.4vw, 30px); border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(180deg, rgba(20, 20, 22, .04), rgba(20, 20, 22, .015)); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6); }
 .flow-h { font-size: .68rem; letter-spacing: .14em; color: var(--faint); margin-block-end: 12px; font-weight: 600; }
 html[lang="ar"] .flow-h { letter-spacing: .02em; font-size: .76rem; }
@@ -481,10 +434,7 @@ html[lang="ar"] .flow-h { letter-spacing: .02em; font-size: .76rem; }
 .node + .node { margin: 0; }
 .node { white-space: normal; }
 }
-
 .case-media .serp { inset-inline-end: 4%; top: 6%; width: min(320px, 60%); }
-
-
 .intro { display: none; }
 html.intro-on .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 45%, #10284A, #07111E 70%); animation: introOut .9s cubic-bezier(.76, 0, .24, 1) 1.75s forwards; }
 html.intro-on body { overflow: hidden; animation: unlock 0s linear 2.4s forwards; }
@@ -501,8 +451,6 @@ html.intro-on body { overflow: hidden; animation: unlock 0s linear 2.4s forwards
 @keyframes introOut { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
 html.intro-on .hero [data-hero] { animation-delay: calc(var(--d, 0s) + 2s) !important; }
 html.intro-on .hero .visual { animation-delay: 2.3s !important; }
-
-
 .uses { display: grid; gap: 14px; }
 @media (min-width: 720px) { .uses { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1080px) { .uses { grid-template-columns: repeat(3, 1fr); } }
@@ -518,8 +466,6 @@ html.intro-on .hero .visual { animation-delay: 2.3s !important; }
 .use-ui span:nth-child(2) { transition-delay: .25s; } .use-ui span:nth-child(3) { transition-delay: .5s; } .use-ui span:nth-child(4) { transition-delay: .75s; }
 .use h3 { font-size: 1.22rem; font-weight: 500; }
 .use p { color: var(--muted); margin-block-start: 10px; font-weight: 300; font-size: .96rem; }
-
-
 .int-grid { display: grid; gap: 14px; }
 @media (min-width: 640px) { .int-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1080px) { .int-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -531,8 +477,6 @@ html.intro-on .hero .visual { animation-delay: 2.3s !important; }
 .int-cat li { font-size: .8rem; padding: 5px 10px; border-radius: 8px; background: #F4F4F5; border: 1px solid var(--line); color: var(--muted); }
 .int-cat--api { background: linear-gradient(160deg, rgba(255, 45, 63, .2), rgba(255, 45, 63, .04)); border-color: rgba(255, 45, 63, .4); }
 .int-list li { font-family: "Manrope", var(--font); font-weight: 600; letter-spacing: -.01em; color: var(--muted); direction: ltr; }
-
-
 .crm-card { background: rgba(20, 20, 22, .03); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(20px, 3vw, 32px); box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .7); }
 .crm-head { display: flex; justify-content: space-between; align-items: center; margin-block-end: 18px; font-size: .86rem; direction: ltr; }
 .crm-head span { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-size: .76rem; }
@@ -550,8 +494,6 @@ html[dir="rtl"] .crm-row { transform: translateX(14px); }
 .crm-foot { display: flex; justify-content: space-between; margin-block-start: 16px; font-size: .82rem; color: var(--muted); }
 .crm-foot b { color: var(--ok); }
 .crm-card small { display: block; margin-block-start: 12px; font-size: .72rem; color: var(--faint); }
-
-
 @media (prefers-reduced-motion: no-preference) {
 html.js .section-head[data-reveal] .h2 { filter: blur(10px); transition: filter 1.1s var(--ease) .1s; }
 html.js .section-head[data-reveal].is-in .h2 { filter: none; }
@@ -734,27 +676,138 @@ html.offer-ended .o-off { display: inline; }
 @media (max-width: 639px) { .topbar { font-size: .78rem; } .offer { border-radius: 16px; } .countdown span { min-width: 48px; } }
 .nav-login { display: none; font-size: .92rem; font-weight: 500; color: var(--muted); padding: 8px 10px; transition: color .2s; }
 .nav-login:hover { color: var(--accent); }
-@media (min-width: 1024px) { .nav-login { display: inline-block; } }</style>
-<script src="/assets/js/site.js?v=202612110403" defer></script>
+@media (min-width: 1024px) { .nav-login { display: inline-block; } }
+.demo-head .rdemo-sound { margin-inline-start: auto; flex: none; font-size: .78rem; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; color: var(--text); cursor: pointer; }
+.demo-head .rdemo-sound[aria-pressed="true"] { border-color: #25d366; color: #0f5e33; background: #e7f8ee; }
+.rdemo-chat { height: 470px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 16px 14px; background: #efeae2; scroll-behavior: smooth; overscroll-behavior: contain; }
+.rm { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: .9rem; line-height: 1.6; white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0,0,0,.06); color: #111; animation: dIn .35s var(--ease) both; }
+.rm-you { align-self: flex-start; background: #d9fdd3; }
+.rm-bot { align-self: flex-end; background: #fff; }
+.rm-typing { opacity: .6; font-size: .8rem; }
+.rm-time { align-self: center; background: #e1f2fb; color: #3d5a6b; font-size: .74rem; padding: 3px 10px; border-radius: 8px; max-width: none; }
+.rm-photo { padding: 4px; }
+.rm-photo img { display: block; width: 220px; max-width: 100%; max-height: 260px; object-fit: cover; border-radius: 9px; background: #ddd; }
+.rm-photo span { display: block; padding: 5px 6px 2px; }
+.rm-voice { display: flex; align-items: center; gap: 8px; min-width: 220px; direction: ltr; }
+.rm-play { width: 30px; height: 30px; flex: none; border-radius: 50%; border: 0; background: #25d366; color: #fff; font-size: 11px; cursor: pointer; }
+.rm-wave { display: flex; gap: 2px; align-items: center; height: 24px; flex: 1; }
+.rm-wave i { width: 3px; border-radius: 2px; background: #9fb7a1; }
+.rm-wave i.on { background: #128c4a; }
+.rm-voice small { color: #5c6b5d; font-size: .74rem; }
+.rm-notify { align-self: center; max-width: 92%; background: #141416; color: #fff; border-radius: 14px; padding: 10px 14px; box-shadow: 0 8px 24px rgba(0,0,0,.22); }
+.rm-notify small { display: block; opacity: .65; font-size: .72rem; }
+.rm-notify b { display: block; }
+.rdemo-cap { min-height: 1.7em; margin: 0; padding: 8px 14px 0; text-align: center; font-weight: 600; font-size: .9rem; color: #128c4a; }
+.rdemo-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px 14px; font-size: .74rem; color: var(--faint); }
+.rdemo-replay { border: 1px solid var(--line-strong); background: none; border-radius: 999px; padding: 5px 12px; font-size: .8rem; color: var(--text); cursor: pointer; }
+.rdemo-rail { margin-block-start: 22px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper-2); }
+.rdemo-rail-title { margin: 0 0 10px; font-weight: 600; font-size: .95rem; }
+.rdemo-feats { display: flex; flex-wrap: wrap; gap: 6px; }
+.rfeat { display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; background: #fff; border: 1px solid var(--line-strong); font-size: .84rem; transition: background-color .35s, color .35s, opacity .35s, transform .35s, border-color .35s; }
+.rfeat i { font-style: normal; }
+.rdemo-feats.playing .rfeat { opacity: .45; }
+.rdemo-feats.playing .rfeat.on { opacity: 1; background: #e7f8ee; border-color: #25d366; color: #0f5e33; }
+.rdemo-feats.playing .rfeat.now { background: #25d366; border-color: #25d366; color: #fff; transform: scale(1.05); }
+@media (max-width: 600px) { .rdemo-chat { height: 420px; } .rm { max-width: 88%; } }
+@media (prefers-reduced-motion: reduce) { .rm { animation: none; } .rdemo-chat { scroll-behavior: auto; } .rfeat { transition: none; } .rdemo-feats.playing .rfeat.now { transform: none; } }
+.how { list-style: none; margin: 48px 0 0; padding: 0; display: grid; gap: 18px; }
+@media (min-width: 900px) { .how { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+.how-card { position: relative; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 26px; transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.how-card:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(20,20,22,.35); }
+.how-n { position: absolute; inset-block-start: -14px; inset-inline-start: 22px; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; display: grid; place-items: center; box-shadow: 0 8px 20px -8px rgba(224,24,47,.7); }
+.how-card h3 { margin: 18px 0 6px; font-size: 1.2rem; }
+.how-card p { margin: 0; color: var(--muted); line-height: 1.7; }
+.how-ui { min-height: 196px; border-radius: 16px; background: var(--paper-2); border: 1px solid var(--line); padding: 16px; display: flex; flex-direction: column; justify-content: center; gap: 10px; overflow: hidden; }
+.hu-field { background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 12px; font-size: .85rem; direction: ltr; text-align: left; color: var(--muted); }
+.hu-otp { display: flex; gap: 5px; direction: ltr; justify-content: center; }
+.hu-otp i { width: 26px; height: 32px; border-radius: 7px; background: #fff; border: 1px solid var(--line-strong); font-style: normal; font-weight: 600; display: grid; place-items: center; font-size: .9rem; }
+.hu-otp i:empty { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224,24,47,.12); }
+.hu-otp i:empty ~ i:empty { border-color: var(--line-strong); box-shadow: none; }
+.hu-btn { align-self: stretch; text-align: center; background: var(--accent); color: #fff; border-radius: 10px; padding: 8px; font-size: .85rem; font-weight: 600; }
+.hu-btn--soft { background: #e7f8ee; color: #0f5e33; }
+.hu-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.hu-chips span, .hu-chips b { font-size: .78rem; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; font-weight: 500; }
+.hu-chips b { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hu-line { background: #fff; border-radius: 9px; padding: 6px 10px; font-size: .8rem; border: 1px solid var(--line); }
+.hu-line small { display: block; color: var(--faint); font-size: .7rem; }
+.hu-qr { align-self: center; width: 96px; height: 96px; border-radius: 12px; background: #fff; border: 1px solid var(--line); padding: 8px; position: relative; overflow: hidden; }
+.hu-qr-svg { display: block; width: 100%; height: 100%; }
+.hu-qr::after { content: ""; position: absolute; inset-inline: 6px; height: 2px; background: #25d366; box-shadow: 0 0 12px #25d366; inset-block-start: 10px; animation: huScan 2.4s var(--ease) infinite alternate; }
+@keyframes huScan { to { inset-block-start: calc(100% - 12px); } }
+.hu-ok { align-self: center; font-size: .85rem; font-weight: 600; color: #0f5e33; background: #e7f8ee; border-radius: 999px; padding: 5px 12px; }
+.how-cta { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
+.how-cta span { color: var(--faint); font-size: .9rem; }
+.calc { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 960px) { .calc { grid-template-columns: 1.1fr .9fr; gap: 56px; } }
+.calc-inputs { margin-top: 28px; display: grid; gap: 22px; }
+.calc-in { display: grid; gap: 10px; }
+.calc-in > span { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; }
+.calc-in b { color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-in input[type=range] { width: 100%; accent-color: var(--accent); height: 28px; cursor: pointer; }
+.calc-result { background: var(--ink); color: #fff; border-radius: calc(var(--radius) + 6px); padding: 32px 28px; box-shadow: 0 40px 80px -40px rgba(20,20,22,.6); position: relative; overflow: hidden; }
+.calc-result::before { content: ""; position: absolute; inset-block-start: -120px; inset-inline-end: -120px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(255,45,63,.45), transparent 65%); pointer-events: none; }
+.calc-k { margin: 0; opacity: .7; }
+.calc-big { margin: 6px 0 4px; font-size: clamp(2.8rem, 6vw, 4.2rem); font-weight: 700; line-height: 1.05; color: #ff4d5d; font-variant-numeric: tabular-nums; }
+.calc-big small { font-size: 1.1rem; color: #fff; opacity: .8; font-weight: 500; }
+.calc-sub { margin: 0 0 22px; opacity: .85; }
+.calc-bars { display: grid; gap: 10px; margin-bottom: 24px; }
+.calc-bar { display: grid; grid-template-columns: 70px 1fr auto; align-items: center; gap: 10px; font-size: .85rem; }
+.calc-bar i { display: block; height: 12px; border-radius: 999px; background: linear-gradient(90deg, #ff2d3f, #ff6b78); transition: width .5s var(--ease); }
+.calc-bar--ok i { background: #25d366; }
+.calc-bar b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-result .btn { width: 100%; justify-content: center; }
+.calc-note { display: block; margin-top: 12px; opacity: .55; font-size: .78rem; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .how-card, .calc-bar i { transition: none; } .hu-qr::after { animation: none; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hu-input { width: 100%; background: #fff; border: 1px solid var(--line-strong); border-radius: 10px; padding: 11px 12px; font: inherit; font-size: .9rem; color: var(--text); text-align: left; }
+.hu-input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224,24,47,.14); }
+.hu-input::placeholder { color: var(--faint); text-align: right; direction: rtl; }
+.hu-otp i { color: var(--faint); }
+.hu-hint { display: block; text-align: center; color: var(--faint); font-size: .78rem; }
+.hu-hint a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.hu-pass { position: relative; }
+.hu-pass .hu-input { padding-right: 40px; }
+.hu-eye { position: absolute; inset-block: 0; right: 4px; width: 34px; border: 0; background: none; cursor: pointer; font-size: .95rem; opacity: .6; }
+.hu-eye[aria-pressed="true"] { opacity: 1; }
+.hu-chips label { cursor: pointer; }
+.hu-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.hu-chips label span { display: inline-block; font-size: .8rem; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: #fff; transition: background-color .2s, color .2s, border-color .2s; }
+.hu-chips label:hover span { border-color: var(--accent); }
+.hu-chips input:checked + span { background: var(--accent); border-color: var(--accent); color: #fff; }
+.hu-chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hu-drop { position: relative; display: grid; gap: 4px; text-align: center; border: 1.5px dashed var(--line-strong); border-radius: 12px; background: #fff; padding: 12px; cursor: pointer; transition: border-color .2s, background-color .2s; }
+.hu-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.hu-drop b { font-size: .88rem; }
+.hu-drop span { font-size: .76rem; color: var(--faint); line-height: 1.5; }
+.hu-drop:hover, .hu-drop.is-over { border-color: var(--accent); background: rgba(224,24,47,.04); }
+.hu-drop.has-files { border-style: solid; border-color: #25d366; background: #f1fbf5; }
+.hu-drop.has-files span { color: #0f5e33; }
+.how-form .how-cta .btn { border: 0; cursor: pointer; font: inherit; }
+.how-err { text-align: center; color: var(--accent); min-height: 1.4em; margin: 10px 0 0; font-size: .9rem; }
+.founder-off { display: none !important; }
+html.founder-full [data-founder] { display: none !important; }
+html.founder-full .founder-off { display: inline-flex !important; }
+html.founder-full span.founder-off { display: inline !important; }</style>
+<script src="/assets/js/site.js?v=202612170250" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="290 291 499 499"><path pathLength="1" d="M297 782V540A242 242 0 1 1 539 782Z"/><path pathLength="1" d="M539 387C539 467 612 540 692 540C612 540 539 613 539 693C539 613 466 540 386 540C466 540 539 467 539 387Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
 <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
-<a class="topbar" href="/pricing" data-offer-bar><b>عرض نهاية السنة</b> خصم 30% على كل الباقات لحد 31 ديسمبر <span>شوف الأسعار</span></a>
+<a class="topbar" href="/pricing#plans" data-founder><b>عرض المؤسسين</b> أول 10 عملاء: باقة نمو بـ 99 دينار مثبّتة + التأسيس ببلاش · ضايل 10 <span>احجز مكانك</span></a>
 <header class="site-header">
   <div class="container nav">
     <a class="logo" href="/" aria-label="موظف AI — شات بوت ووكيل صوتي ذكي"><svg aria-hidden="true"><use href="/assets/img/icons.svg#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
     <nav class="nav-links" aria-label="القائمة الرئيسية">
-      <a href="/#services" data-nav="services">الخدمات</a>
-      <a href="/#usecases" data-nav="usecases">شو بيعمل</a>
-      <a href="/#stack" data-nav="stack">التكاملات</a>
+      <a href="/#demo" data-nav="demo">شوفه شغّال</a>
+      <a href="/#how" data-nav="how">كيف بيشتغل</a>
+      <a href="/#calc" data-nav="calc">احسبها</a>
       <a href="/pricing" data-nav="plans">الباقات</a>
       <a href="/#faq" data-nav="faq">الأسئلة الشائعة</a>
     </nav>
     <div class="nav-actions">
-      <a class="nav-login" href="https://chat.mowazefai.com/app/login" data-login="header">تسجيل الدخول</a>
+      <a class="nav-login" href="/dashboard" data-login="header">تسجيل الدخول</a>
       <a class="icon-btn lang-btn" href="/en" hreflang="en" lang="en" aria-label="English version">EN</a>
-      <a class="btn btn-primary btn-sm nav-cta" href="/pricing" data-start="header">ابدأ الآن</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="/dashboard" data-start="header">جرّبه ببلاش</a>
       <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="mobile-menu" aria-expanded="false" aria-label="القائمة">
         <svg class="i-menu" aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg>
         <svg class="i-close" aria-hidden="true"><use href="/assets/img/icons.svg#close"/></svg>
@@ -763,13 +816,13 @@ html.offer-ended .o-off { display: inline; }
   </div>
 </header>
 <nav class="mobile-menu" id="mobile-menu" aria-label="قائمة الموبايل">
-  <a href="/#services">الخدمات</a>
-  <a href="/#usecases">شو بيعمل</a>
-  <a href="/#stack">التكاملات</a>
+  <a href="/#demo">شوفه شغّال</a>
+  <a href="/#how">كيف بيشتغل</a>
+  <a href="/#calc">احسبها</a>
   <a href="/pricing">الباقات</a>
   <a href="/#faq">الأسئلة الشائعة</a>
-  <a href="https://chat.mowazefai.com/app/login" data-login="mobile-menu">تسجيل الدخول للوحة التحكم</a>
-  <a class="btn btn-primary btn-block" href="/start" data-start="mobile-menu"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> احجز جلسة اكتشاف</a>
+  <a href="/dashboard" data-login="mobile-menu">تسجيل الدخول للوحة التحكم</a>
+  <a class="btn btn-primary btn-block" href="/dashboard" data-start="mobile-menu">جرّب البوت مجاناً</a>
 </nav>
 <main id="main">
 
@@ -777,18 +830,19 @@ html.offer-ended .o-off { display: inline; }
 <section class="hero">
   <div class="container hero-grid">
     <div class="hero-copy">
-      <p class="hero-badge" data-hero><b>عمّان</b> شات بوت ذكاء اصطناعي للعيادات والمتاجر والشركات</p>
+      <a class="hero-badge" href="#plans" data-hero data-founder><b>عرض المؤسسين</b> أول 10 عملاء: 99 دينار مثبّتة + التأسيس ببلاش · ضايل 10</a>
+      <p class="hero-badge founder-off" data-hero><b>عمّان</b> موظف مبيعات AI للمحلات والصفحات والعيادات</p>
       <h1 class="hero-title" data-hero style="--d:.08s">عميلك بعتلك الساعة 11 بالليل. <em>مين رد عليه؟</em></h1>
-      <p class="hero-sub" data-hero style="--d:.16s">موظف AI بيرد على عملائك على واتساب وإنستغرام وماسنجر بثواني، بالعربي وبلهجتهم. بيجاوب عن أسعارك وخدماتك، بيحجز المواعيد، وبيسجّلك كل عميل مهتم، حتى وإنت نايم.</p>
+      <p class="hero-sub" data-hero style="--d:.16s">موظف AI بيرد على زباينك على واتساب وإنستغرام وماسنجر خلال ثواني، بلهجتهم: بيجاوب عن الأسعار، بياخد الطلب، بيحجز الموعد، وبيبعتلك كل زبون مهتم. حتى وإنت نايم.</p>
       <div class="btn-row" data-hero style="--d:.24s">
-        <a class="btn btn-primary" href="#plans" data-start="hero">شوف الباقات والأسعار</a>
-        <a class="btn btn-ghost" href="#demo">جرّب البوت بنفسك</a>
+        <a class="btn btn-primary" href="#how" data-start="hero">جرّبه على شغلك ببلاش</a>
+        <a class="btn btn-ghost" href="#demo">▶ شوف كيف بيرد</a>
       </div>
       <div class="hero-proof" data-hero style="--d:.32s">
-        <div><b>24/7</b><span>رد فوري بالعربي والإنجليزي</span></div>
-        <div><b><span data-count="100">100</span>%</b><span>مخصص لبياناتك وقواعدك</span></div>
+        <div><b>24/7</b><span>رد فوري بأي لغة ولهجة</span></div>
+        <div><b>دقيقتين</b><span>وبتشوفه بيرد على شغلك</span></div>
         <div><b>ثواني</b><span>وقت الرد على كل رسالة</span></div>
-        <div><b>$49</b><span>تبدأ الباقات بالشهر</span></div>
+        <div><b>69 دينار</b><span>تبدأ الباقات بالشهر</span></div>
       </div>
     </div>
 
@@ -825,128 +879,253 @@ html.offer-ended .o-off { display: inline; }
   </div>
 </section>
 
-<!-- ============ INTEGRATIONS STRIP ============ -->
-<div class="strip">
-  <div class="container strip-inner">
-    <p class="strip-label">بنربط مع أنظمتك:</p>
-    <ul class="int-list">
-      <li>HubSpot</li><li>Zoho CRM</li><li>Salesforce</li><li>Odoo</li><li>Pipedrive</li><li>Google Sheets</li><li>Shopify</li><li>WooCommerce</li><li>Google Calendar</li>
-    </ul>
-  </div>
-</div>
-
-<!-- ============ TRY IT (scripted demo) ============
-  ردود مكتوبة مسبقاً للعرض فقط. الأسماء والأسعار أمثلة تخيّلية.
-  لتعديل الأسئلة أو الردود: عدّلي الـ JSON تحت (demo-data).
+<!-- ============ TRY IT (recorded demo) ============
+  محادثات مسجّلة لكل نوع شغل: رسائل صوتية، صور، طلبات، حجوزات وإشعار صاحب الشغل.
+  الأسماء والأسعار أمثلة تخيّلية. السكربتات بـ assets/js/demo-player.js (ونفسها باللوحة).
 -->
-<section class="section demo" id="demo">
+<section class="section demo" id="demo" data-rdemo>
   <div class="container demo-grid">
     <div class="demo-copy">
-      <p class="eyebrow">جرّب بنفسك</p>
-      <h2 class="h2">اسأل البوت، وشوف كيف رح يرد على عملائك.</h2>
-      <p class="lead">اختار نوع شغلك واكبس على سؤال. هيك بالزبط بتكون تجربة عميلك لما يبعتلك على واتساب، بالليل أو بالنهار.</p>
-      <div class="demo-types" role="tablist" aria-label="نوع الشغل" data-demo-types></div>
+      <p class="eyebrow">شوفه شغّال</p>
+      <h2 class="h2">هيك بيرد البوت على زباينك، من أول رسالة لحد الطلب.</h2>
+      <p class="lead">اختار نوع شغلك وشوف محادثة كاملة: زبون بيبعت صوت وصور، بيسأل عن السعر وبيتردد، والبوت بيقنعه وبياخد الطلب أو بيحجزله، وإنت بيوصلك إشعار.</p>
+      <div class="demo-types" role="tablist" aria-label="نوع الشغل" data-rdemo-types></div>
+      <div class="rdemo-rail">
+        <p class="rdemo-rail-title">شو بيعمل البوت؟</p>
+        <div class="rdemo-feats" data-rdemo-feats></div>
+      </div>
       <div class="btn-row">
-        <a class="btn btn-primary" href="/start" data-start="demo">بدي بوت زي هاد لشغلي</a>
+        <a class="btn btn-primary" href="/dashboard" data-start="demo">جرّبه على معلومات شغلك ببلاش</a>
       </div>
     </div>
     <div class="demo-phone">
       <div class="demo-head">
-        <span class="demo-avatar" data-demo-avatar><svg aria-hidden="true"><use href="/assets/img/icons.svg#m-mark"/></svg></span>
-        <div><b data-demo-name>موظف AI</b><span class="demo-status">متصل الآن، بيرد خلال ثواني</span></div>
+        <span class="demo-avatar"><svg aria-hidden="true"><use href="/assets/img/icons.svg#m-mark"/></svg></span>
+        <div><b data-rdemo-name>متجر لمسة</b><span class="demo-status">متصل الآن، بيرد خلال ثواني</span></div>
+        <button class="rdemo-sound" type="button" data-rdemo-sound aria-pressed="false">🔇 شغّل الصوت</button>
       </div>
-      <div class="demo-body" data-demo-body aria-live="polite">
-        <div class="dmsg dmsg-bot">أهلاً! اختار نوع شغلك من الأزرار، واسألني أي سؤال من الأسئلة اللي تحت.</div>
+      <div class="rdemo-chat" data-rdemo-chat aria-live="polite"></div>
+      <p class="rdemo-cap" data-rdemo-cap aria-live="polite"></p>
+      <div class="rdemo-foot">
+        <button class="rdemo-replay" type="button" data-rdemo-replay>↻ من الأول</button>
+        <span>مثال توضيحي: الأسماء والأسعار تخيّلية.</span>
       </div>
-      <div class="demo-chips" data-demo-chips></div>
-      <p class="demo-note">مثال توضيحي: الأسماء والأسعار تخيّلية.</p>
     </div>
   </div>
-  <script type="application/json" id="demo-data">
-  {
-    "you": "إنت",
-    "types": [
-      { "label": "عيادة أسنان", "name": "عيادة الابتسامة", "hello": "أهلاً وسهلاً بعيادة الابتسامة! كيف بقدر أساعدك؟",
-        "qa": [
-          { "q": "كم سعر تنظيف الأسنان؟", "a": "تنظيف الأسنان عنا بـ 25 دينار، وبياخد حوالي نص ساعة. بتحب أحجزلك موعد؟" },
-          { "q": "في موعد بكرا؟", "a": "أكيد. عنا بكرا الساعة 11:00 الصبح أو 4:30 العصر. أي وقت بيناسبك؟", "log": "انحجز موعد مبدئي بالتقويم" },
-          { "q": "وين موقعكم؟", "a": "إحنا بخلدا، شارع وصفي التل، الطابق الثاني. هاد رابط الموقع على خرائط جوجل، وفي موقف سيارات تحت العمارة." }
-        ] },
-      { "label": "متجر أونلاين", "name": "متجر لمسة", "hello": "أهلاً فيك بمتجر لمسة! شو بتدوّر عليه اليوم؟",
-        "qa": [
-          { "q": "بتوصلوا لإربد؟", "a": "أكيد، بنوصّل لكل المحافظات خلال يوم أو يومين، والتوصيل لإربد 3 دنانير." },
-          { "q": "في مقاس L من الجاكيت الأسود؟", "a": "مقاس L متوفر. بتحب أثبتلك الطلب؟ بس ابعتلي اسمك والعنوان.", "log": "انضاف عميل مهتم لجدول الطلبات" },
-          { "q": "وين وصل طلبي؟", "a": "طلبك رقم 2041 طلع مع شركة التوصيل اليوم، وبيوصلك بكرا قبل الساعة 6 المسا." }
-        ] },
-      { "label": "مركز تجميل", "name": "مركز روز", "hello": "أهلاً فيكِ بمركز روز! كيف بقدر أساعدك؟",
-        "qa": [
-          { "q": "كم سعر جلسة الليزر؟", "a": "جلسة الليزر للوجه بـ 30 دينار، وفي عرض 5 جلسات بـ 120 دينار هالشهر." },
-          { "q": "بدي أحجز يوم السبت", "a": "السبت عنا 12:00 الظهر و 3:00 العصر. شو اسمك عشان أثبتلك الحجز؟", "log": "انحجز موعد مبدئي بالتقويم" },
-          { "q": "بتفتحوا يوم الجمعة؟", "a": "الجمعة مسكّرين، بس فيكِ تبعتيلي هون بأي وقت وبرد عليكِ فوراً، وبحجزلك بأول يوم دوام." }
-        ] }
-    ]
-  }
-  </script>
+  <script src="/assets/js/demo-player.js?v=202612170250" defer></script>
 </section>
 
-<!-- ============ WHAT WE BUILD ============ -->
-<section class="section" id="services">
+<!-- ============ HOW (3 steps, self-serve) ============ -->
+<section class="section" id="how">
   <div class="container">
-    <div class="section-head section-head--split">
-      <div>
-        <p class="eyebrow">شو بنبني</p>
-        <h2 class="h2">مش أداة جاهزة. نظام بنصمّمه حوالين شغلك.</h2>
-      </div>
-      <p class="lead">كل مشروع بيبلّش بفهم كيف شركتك بتشتغل فعلاً: مين عملاءك، شو بيسألوا، وين بتسجّل بياناتهم. وبعدين بنبني البوت والتكاملات اللي بتناسبك إنت بالذات.</p>
+    <div class="section-head section-head--center">
+      <p class="eyebrow">سهلة لدرجة</p>
+      <h2 class="h2">3 خطوات، 5 دقايق، وبوتك بيرد على زباينك.</h2>
+      <p class="lead">ما في اجتماعات ولا انتظار. بتجرّبه ببلاش على معلومات شغلك قبل ما تدفع ولا قرش، وبدون بطاقة.</p>
+    </div>
+    <form class="how-form" data-ob novalidate>
+    <ol class="how">
+      <li class="how-card">
+        <span class="how-n">1</span>
+        <div class="how-ui">
+          <label class="sr-only" for="ob-email">إيميلك</label>
+          <input class="hu-input" id="ob-email" type="email" name="email" placeholder="إيميلك" autocomplete="email" dir="ltr" required>
+          <label class="sr-only" for="ob-phone">رقم واتساب</label>
+          <input class="hu-input" id="ob-phone" type="tel" name="phone" placeholder="رقم واتساب" autocomplete="tel" inputmode="tel" dir="ltr" required>
+          <label class="sr-only" for="ob-pass">كلمة السر</label>
+          <div class="hu-pass">
+            <input class="hu-input" id="ob-pass" type="password" name="password" placeholder="كلمة سر (8 أحرف أو أكثر)" autocomplete="new-password" dir="ltr" minlength="8" required>
+            <button class="hu-eye" type="button" data-ob-eye aria-label="اعرض كلمة السر" aria-pressed="false">👁</button>
+          </div>
+          <small class="hu-hint">كلمة السر بتنحفظ بحسابك، وبتدخل فيها كل مرة. <a href="/dashboard">عندك حساب؟ ادخل</a></small>
+        </div>
+        <h3>اعمل حسابك</h3>
+        <p>إيميل ورقم واتساب وكلمة سر وخلص. أول مرة بس بيوصلك رمز على الإيميل نتأكد إنه إلك. بدون بطاقة ائتمان.</p>
+      </li>
+      <li class="how-card">
+        <span class="how-n">2</span>
+        <div class="how-ui">
+          <div class="hu-chips" role="radiogroup" aria-label="نوع شغلك">
+            <label><input type="radio" name="type" value="store"><span>متجر</span></label>
+            <label><input type="radio" name="type" value="clinic"><span>عيادة</span></label>
+            <label><input type="radio" name="type" value="restaurant"><span>مطعم</span></label>
+            <label><input type="radio" name="type" value="salon"><span>صالون</span></label>
+            <label><input type="radio" name="type" value="other"><span>غيره</span></label>
+          </div>
+          <label class="hu-drop" data-ob-drop>
+            <input type="file" name="files" multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt" data-ob-files>
+            <b>📎 ارفع المنيو أو قائمة الأسعار</b>
+            <span data-ob-names>صور، PDF، Word أو Excel. البوت بيقرأهم وبيتعلّم شغلك لحاله.</span>
+          </label>
+        </div>
+        <h3>احكيله عن شغلك</h3>
+        <p>اختار نوع شغلك، أو ارفع صورة المنيو والأسعار، والبوت بيعبّي كل المعلومات لحاله وبتجرّبه قدامك.</p>
+      </li>
+      <li class="how-card">
+        <span class="how-n">3</span>
+        <div class="how-ui" aria-hidden="true">
+          <div class="hu-qr" data-qr></div>
+          <div class="hu-ok">✓ واتساب مربوط على رقمك</div>
+          <small class="hu-hint">بتعملها من لوحتك بعد ما تجرّب</small>
+        </div>
+        <h3>امسح QR وخلص</h3>
+        <p>من واتساب على تلفونك بتمسح الرمز، والبوت بيبلّش يرد على نفس رقمك. وبتقدر تحطه على موقعك كمان.</p>
+      </li>
+    </ol>
+    <div class="how-cta">
+      <button class="btn btn-primary" type="submit" data-start="how">ابدأ تجربتك المجانية</button>
+      <span>10 ردود تجريبية ببلاش · إلغاء بأي وقت</span>
+    </div>
+    <p class="how-err" data-ob-msg role="status"></p>
+    </form>
+  </div>
+</section>
+
+<!-- ============ PACKAGES ============ -->
+<!-- ============ PRICING ============
+  الأسعار بالدينار الأردني. 3 باقات + عرض المؤسسين.
+  عدد مقاعد المؤسسين الضايلة: FOUNDER_SPOTS_LEFT بأول build.sh. لما يصير 0، كرت العرض والبانر بيختفوا لحالهم.
+  ربط الباقات بالنظام: أساسي = launch، نمو = core، احترافي = pro (نفس حدود المحادثات بقاعدة البيانات).
+-->
+<section class="section section--tint pricing-sec" id="plans">
+  <div class="container">
+    <div class="offer founder-offer" data-founder>
+      <span class="offer-tag">عرض المؤسسين</span>
+      <p class="offer-txt"><b>أول 10 عملاء بس:</b> باقة نمو بـ <b>99 دينار</b> بدل 119، مثبّتة طول ما إنت مشترك + التأسيس ببلاش</p>
+      <span class="founder-left">ضايل <b>10</b> من 10</span>
     </div>
 
-    <div class="svc-list">
-      <article class="svc">
-        <span class="svc-num">01</span>
-        <h3>شات بوت ذكي مخصص<small>واتساب، إنستغرام، ماسنجر، الموقع</small></h3>
-        <div>
-          <p>بوت مدرّب على خدماتك وأسعارك وسياساتك ولهجة عملاءك. بيجاوب، بيقترح، بيجمع البيانات، وبيحوّل المحادثة لموظف بشري لما يلزم، كله بصندوق وارد واحد.</p>
-          <div class="tags"><span>ذكاء اصطناعي</span><span>قاعدة معرفة</span><span>تحويل لموظف</span></div>
-        </div>
-        <span class="svc-go"><svg class="flip" aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg></span>
-        <a class="cover" href="/services/chatbot" aria-label="تفاصيل الشات بوت المخصص"></a>
+    <div class="section-head section-head--center">
+      <p class="eyebrow">الباقات</p>
+      <h2 class="h2">أرخص من ثلث راتب موظف، وبيشتغل 24 ساعة.</h2>
+      <p class="lead">اشتراك شهري بالدينار حسب عدد المحادثات. المحادثة هي كل رسائل الزبون خلال 24 ساعة، مهما كثرت. بدون عقد، وبتلغي بأي وقت.</p>
+    </div>
+
+    <div class="pricing pricing--3">
+      <article class="price-card">
+        <h3>أساسي</h3>
+        <p class="pc-for">لصفحة بلّش عليها ضغط رسائل</p>
+        <div class="pc-price"><b>69</b><small>دينار / شهرياً</small></div>
+        <a class="btn btn-ghost btn-block" href="/checkout?plan=launch" data-start="plan-launch">اشترك بأساسي</a>
+        <ul>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>600</b> محادثة بالشهر</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقم أو صفحة وحدة لكل قناة</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> بيفهم الرسائل الصوتية والصور</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> بيسجّل الزباين المهتمين وبيبعتلك إياهم على واتساب</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم: المحادثات والزباين</li>
+        </ul>
       </article>
-      <article class="svc">
-        <span class="svc-num">02</span>
-        <h3>تكاملات CRM والأنظمة<small>HubSpot، Zoho، Odoo، Salesforce وغيرها</small></h3>
-        <div>
-          <p>كل محادثة بتنكتب تلقائياً بنظامك: عميل محتمل جديد، تحديث مرحلة الصفقة، طلب، موعد، أو تذكرة. بدون نسخ ولصق، وبدون بيانات ضايعة بين القنوات.</p>
-          <div class="tags"><span>API</span><span>Webhooks</span><span>مزامنة لحظية</span></div>
-        </div>
-        <span class="svc-go"><svg class="flip" aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg></span>
-        <a class="cover" href="#integrations" aria-label="تفاصيل تكاملات CRM"></a>
+
+      <article class="price-card is-pop">
+        <span class="pc-badge">الأكثر طلباً</span>
+        <h3>نمو</h3>
+        <p class="pc-for">لمحل أو صفحة عليها ضغط كل يوم</p>
+        <div class="pc-price"><s data-founder>119</s><b><span data-founder>99</span><span class="founder-off">119</span></b><small>دينار / شهرياً</small></div>
+        <p class="pc-save" data-founder>سعر المؤسسين، مثبّت إلك طول ما إنت مشترك</p>
+        <a class="btn btn-primary btn-block" href="/checkout?plan=founder" data-start="plan-founder" data-founder>احجز مكانك بسعر المؤسسين</a>
+        <a class="btn btn-primary btn-block founder-off" href="/checkout?plan=core" data-start="plan-core">اشترك بنمو</a>
+        <p class="pc-terms" data-founder>بتدفع 3 شهور مقدماً (297 دينار) والتأسيس ببلاش</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>1,350</b> محادثة بالشهر</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> كل اللي بأساسي، وفوقه:</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> بيحجز المواعيد بجدولك لحاله</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> إحصائيات أسبوعية على واتساب</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> بيبعت صور منتجاتك للزبون</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> بنجهّزه على صفحاتك خلال 48 ساعة</li>
+        </ul>
       </article>
-      <article class="svc">
-        <span class="svc-num">03</span>
-        <h3>وكيل صوتي للمكالمات<small>بيرد ويتصل بصوت طبيعي بالعربي</small></h3>
-        <div>
-          <p>نفس الذكاء على التلفون: بيرد على المكالمات الواردة، بيتصل بالعملاء للمتابعة والتذكير، بيحجز وبيسجّل، وبيعيد الاتصال تلقائياً بالمكالمات الفايتة.</p>
-          <div class="tags"><span>مكالمات واردة وصادرة</span><span>لهجات عربية</span><span>إعادة اتصال</span></div>
-        </div>
-        <span class="svc-go"><svg class="flip" aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg></span>
-        <a class="cover" href="#usecases" aria-label="تفاصيل الوكيل الصوتي"></a>
+
+      <article class="price-card">
+        <h3>احترافي</h3>
+        <p class="pc-for">لفروع أكثر، أو ضغط طول اليوم</p>
+        <div class="pc-price"><b>199</b><small>دينار / شهرياً</small></div>
+        <a class="btn btn-ghost btn-block" href="/checkout?plan=pro" data-start="plan-pro">اشترك باحترافي</a>
+        <ul>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>2,900</b> محادثة بالشهر</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> كل اللي بنمو، وفوقه:</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> ربط CRM: HubSpot و Zoho و Odoo</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تحويل ذكي لموظف من فريقك</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تقارير مفصّلة</li>
+          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 200 MB</li>
+        </ul>
       </article>
-      <article class="svc">
-        <span class="svc-num">04</span>
-        <h3>أتمتة سير العمل<small>متابعات، تذكيرات، تقارير</small></h3>
-        <div>
-          <p>رسائل متابعة تلقائية للعملاء اللي ما كمّلوا، تذكير مواعيد، تنبيه فوري لفريق المبيعات، وتقارير أسبوعية عن المحادثات والتحويلات.</p>
-          <div class="tags"><span>Follow-up</span><span>تنبيهات</span><span>تقارير</span></div>
-        </div>
-        <span class="svc-go"><svg class="flip" aria-hidden="true"><use href="/assets/img/icons.svg#arrow"/></svg></span>
-        <a class="cover" href="/services/automation" aria-label="تفاصيل أتمتة سير العمل"></a>
-      </article>
+    </div>
+
+    <div class="conv-compare">
+      <h3>بنحسب المحادثة كاملة، مش كل رد</h3>
+      <p>منصات كثيرة بتحسب كل رد بيبعته البوت، يعني زبون سأل 5 أسئلة بياخد 5 من رصيدك. عنا كل رسائل الزبون خلال 24 ساعة محادثة وحدة.</p>
+      <div class="cc-grid">
+        <div class="cc-them"><small>منصة بتحسب بالرد</small><b>1,350 رد</b><span>≈ 270 زبون بالشهر</span></div>
+        <div class="cc-us"><small>موظف AI، باقة نمو</small><b>1,350 محادثة</b><span>= 1,350 زبون بالشهر</span></div>
+      </div>
+      <p class="cc-note">على أساس 5 ردود بالمحادثة بالمتوسط.</p>
+    </div>
+
+<style>
+.pricing--3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 1040px; margin-inline: auto; }
+.pc-terms { font-size: .82rem; color: var(--muted); margin: -10px 0 14px; text-align: center; }
+.founder-offer { justify-content: space-between; }
+.founder-left { font-size: .9rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--accent); white-space: nowrap; }
+.conv-compare { margin: 36px auto 0; max-width: 760px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 20px; padding: 26px; text-align: center; }
+.conv-compare h3 { margin: 0 0 8px; }
+.conv-compare p { margin: 0 auto 16px; max-width: 600px; color: rgba(0,0,0,.7); }
+.cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.cc-grid > div { border-radius: 16px; padding: 18px 12px; display: grid; gap: 4px; }
+.cc-them { background: rgba(0,0,0,.04); }
+.cc-us { background: #fff1f2; border: 2px solid var(--accent); }
+.cc-grid b { font-size: 1.6rem; }
+.cc-grid span { font-weight: 600; }
+.cc-us span { color: var(--accent); }
+.conv-compare .cc-note { font-size: .85rem; margin: 12px auto 0; }
+@media (max-width: 520px) { .cc-grid { grid-template-columns: 1fr; } }
+</style>
+
+    <div class="pricing-foot">
+      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>التأسيس 149 دينار مرة وحدة</b>، وببلاش إذا دفعت 3 شهور مقدماً. السنوي: ادفع 10 شهور وخذ 12.</p>
+      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#refresh"/></svg> ما في استرجاع للمبالغ المدفوعة، وبتقدر تلغي بأي وقت قبل التجديد الجاي. <a href="/terms#refund">التفاصيل</a></p>
+      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#chat"/></svg> شغلك أكبر، أو عندك فروع كثير؟ <a href="https://wa.me/96265236672?text=مرحبا،%20شغلي%20كبير%20وبدي%20باقة%20مخصصة" data-wa="plans-custom" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
     </div>
   </div>
 </section>
 
-<!-- ============ USE CASES + STACK ============ -->
-<section class="section section--tint" id="usecases">
+<!-- ============ LOSS CALCULATOR ============
+  حسبة تقديرية على المتصفح (assets/js/home.js). ما بتنحفظ ولا بتنبعت لأي مكان.
+-->
+<section class="section section--tint" id="calc">
+  <div class="container calc" data-calc>
+    <div class="calc-copy">
+      <p class="eyebrow">احسبها بنفسك</p>
+      <h2 class="h2">قديش زبون بيضيع عليك كل شهر؟</h2>
+      <p class="lead">كل رسالة بتستنى ساعات قبل ما حدا يرد عليها، زبون ممكن يروح لغيرك. حرّك الأرقام حسب شغلك وشوف.</p>
+      <div class="calc-inputs">
+        <label class="calc-in"><span>رسائل بتوصلك باليوم <b data-out="msgs">30</b></span>
+          <input type="range" min="5" max="300" step="5" value="30" data-in="msgs"></label>
+        <label class="calc-in"><span>منها بتوصل بالليل أو وإنت مشغول <b data-out="late">40%</b></span>
+          <input type="range" min="10" max="80" step="5" value="40" data-in="late"></label>
+        <label class="calc-in"><span>من اللي بينرد عليهم بسرعة، قديش بيشتروا <b data-out="conv">20%</b></span>
+          <input type="range" min="5" max="60" step="5" value="20" data-in="conv"></label>
+        <label class="calc-in"><span>قديش بيصرف الزبون معك بالمتوسط <b data-out="value">40 دينار</b></span>
+          <input type="range" min="5" max="500" step="5" value="40" data-in="value"></label>
+      </div>
+    </div>
+    <div class="calc-result" aria-live="polite">
+      <p class="calc-k">ممكن يضيع عليك كل شهر حوالي</p>
+      <p class="calc-big"><span data-res="money">2,880</span> <small>دينار</small></p>
+      <p class="calc-sub"><b data-res="customers">72</b> زبون من <b data-res="missed">360</b> رسالة ما انرد عليها بوقتها</p>
+      <div class="calc-bars">
+        <div class="calc-bar"><span>بتخسر</span><i data-bar="loss"></i><b data-res="money2">2,880 دينار</b></div>
+        <div class="calc-bar calc-bar--ok"><span>موظف AI</span><i data-bar="cost"></i><b>من 69 دينار</b></div>
+      </div>
+      <a class="btn btn-primary" href="/dashboard" data-start="calc">رجّعهم بموظف ما بينام</a>
+      <small class="calc-note">حسبة تقديرية من الأرقام اللي اخترتها، مش وعد بنتيجة.</small>
+    </div>
+  </div>
+  <script src="/assets/js/home.js?v=202612170250" defer></script>
+</section>
+
+<!-- ============ USE CASES ============ -->
+<section class="section" id="usecases">
   <div class="container">
     <div class="section-head section-head--split">
       <div>
@@ -976,206 +1155,19 @@ html.offer-ended .o-off { display: inline; }
         <h3>الطلبات وتتبعها</h3>
         <p>بياخد الطلب كامل من المحادثة، بيأكد التفاصيل، بيسجّله بالمتجر أو النظام، وبيرد على «وين طلبي؟» برقم الطلب وحالته الحقيقية.</p>
       </article>
-      <article class="use">
-        <div class="use-ui" aria-hidden="true"><span>فاتورة مستحقة</span><span class="blue">تذكير تلقائي</span><span class="ok">رابط دفع مرسل</span></div>
-        <h3>التحصيل وتذكير الدفع</h3>
-        <p>تذكيرات دفع بأسلوب لطيف ومحترم، رابط دفع مباشر، وتسجيل الالتزام بالدفع، مع تحويل الحالات الحساسة لموظف من فريقك.</p>
-      </article>
-      <article class="use">
-        <div class="use-ui" aria-hidden="true"><span>غير نشط 6 شهور</span><span class="blue">عرض مخصص</span><span class="ok">رجع اشترى</span></div>
-        <h3>استرجاع العملاء والتجديد</h3>
-        <p>حملات متابعة للعملاء القدامى والصفقات اللي بردت، تذكير بالتجديد، وعروض حسب سلوك العميل، والرد المهتم بيتحوّل فوراً للمبيعات.</p>
-      </article>
     </div>
   </div>
 </section>
 
-<section class="section" id="stack">
-  <div class="container">
-    <div class="section-head section-head--split">
-      <div>
-        <p class="eyebrow">التكاملات</p>
-        <h2 class="h2">مربوط بالأدوات اللي شغلك ماشي عليها أصلاً.</h2>
-      </div>
-      <p class="lead">البوت بيقرأ ويكتب بأنظمتك وسط المحادثة: يجيب بيانات لحظية، يحدّث سجل، أو ينفّذ عملية. وأي نظام عنده API أو Webhook بنربطه.</p>
-    </div>
-    <div class="int-grid">
-      <div class="int-cat"><h3><svg aria-hidden="true"><use href="/assets/img/icons.svg#users"/></svg> أنظمة CRM</h3><ul><li>HubSpot</li><li>Zoho CRM</li><li>Salesforce</li><li>Odoo</li><li>Pipedrive</li></ul></div>
-      <div class="int-cat"><h3><svg aria-hidden="true"><use href="/assets/img/icons.svg#chat"/></svg> قنوات التواصل</h3><ul><li>WhatsApp Business</li><li>Instagram</li><li>Messenger</li><li>Website chat</li><li>مكالمات هاتفية</li></ul></div>
-      <div class="int-cat"><h3><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> المواعيد</h3><ul><li>Google Calendar</li><li>Calendly</li><li>Outlook</li><li>أنظمة حجز خاصة</li></ul></div>
-      <div class="int-cat"><h3><svg aria-hidden="true"><use href="/assets/img/icons.svg#store"/></svg> المتاجر والطلبات</h3><ul><li>Shopify</li><li>WooCommerce</li><li>Salla</li><li>Zid</li></ul></div>
-      <div class="int-cat"><h3><svg aria-hidden="true"><use href="/assets/img/icons.svg#file"/></svg> الدعم والتذاكر</h3><ul><li>Zendesk</li><li>Freshdesk</li><li>Chatwoot</li><li>Gmail</li></ul></div>
-      <div class="int-cat"><h3><svg aria-hidden="true"><use href="/assets/img/icons.svg#layers"/></svg> البيانات والتقارير</h3><ul><li>Google Sheets</li><li>Airtable</li><li>Notion</li><li>Supabase</li></ul></div>
-      <div class="int-cat"><h3><svg aria-hidden="true"><use href="/assets/img/icons.svg#bolt"/></svg> التنبيهات والفرق</h3><ul><li>Slack</li><li>Telegram</li><li>Email</li><li>SMS</li></ul></div>
-      <div class="int-cat int-cat--api"><h3><svg aria-hidden="true"><use href="/assets/img/icons.svg#plug"/></svg> أي نظام آخر</h3><ul><li>REST API</li><li>Webhooks</li><li>n8n</li><li>أنظمة داخلية</li></ul></div>
-    </div>
+<!-- ============ INTEGRATIONS STRIP ============ -->
+<div class="strip">
+  <div class="container strip-inner">
+    <p class="strip-label">بنربط مع أنظمتك:</p>
+    <ul class="int-list">
+      <li>HubSpot</li><li>Zoho CRM</li><li>Salesforce</li><li>Odoo</li><li>Pipedrive</li><li>Google Sheets</li><li>Shopify</li><li>WooCommerce</li><li>Google Calendar</li>
+    </ul>
   </div>
-</section>
-
-<!-- ============ INTEGRATIONS / CUSTOMIZATION ============ -->
-<section class="section section--ink" id="integrations">
-  <div class="container seo-grid">
-    <div>
-      <p class="eyebrow">التخصيص والتكاملات</p>
-      <h2 class="h2">كل إشي بالبوت بيتعدّل على مقاسك.</h2>
-      <p class="lead">من نبرة الصوت لحد آخر حقل بالـ CRM. البوت بيشتغل بقواعدك إنت، وبيكتب بالمكان اللي فريقك بيشتغل منه أصلاً.</p>
-      <ul class="seo-list">
-        <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#layers"/></svg><div><b>قاعدة معرفة خاصة فيك</b><span>خدماتك، أسعارك، سياساتك، والأسئلة المتكررة. البوت ما بيخترع جواب من عنده.</span></div></li>
-        <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#chat"/></svg><div><b>شخصية ولهجة</b><span>أردني، خليجي، فصحى أو إنجليزي، رسمي أو ودود، حسب جمهورك.</span></div></li>
-        <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#shield"/></svg><div><b>قواعد وحدود</b><span>شو يحكي وشو لا، متى يعطي سعر، ومتى يحوّل لموظف بشري.</span></div></li>
-        <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#plug"/></svg><div><b>ربط بالـ CRM</b><span>حقول مخصصة، مراحل الصفقات، تعيين تلقائي للموظف المسؤول.</span></div></li>
-        <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#refresh"/></svg><div><b>متابعات تلقائية</b><span>رسائل للعملاء اللي ما ردّوا، تذكيرات، وعروض حسب سلوك العميل.</span></div></li>
-        <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#gauge"/></svg><div><b>لوحة تقارير</b><span>عدد المحادثات، العملاء المحتملين، نسب التحويل، وأكثر الأسئلة تكراراً.</span></div></li>
-      </ul>
-    </div>
-    <div class="crm-card" aria-hidden="true">
-      <div class="crm-head"><b>CRM · Leads</b><span>Live</span></div>
-      <div class="crm-row"><div><b>أحمد خالد</b><span>واتساب · شقة 3 غرف، عبدون</span></div><em>ليد مؤهّل</em></div>
-      <div class="crm-row"><div><b>سارة م.</b><span>إنستغرام · كورس تصميم، مسائي</span></div><em>تم التسجيل</em></div>
-      <div class="crm-row"><div><b>Omar R.</b><span>Website · Order #2041</span></div><em>طلب جديد</em></div>
-      <div class="crm-row"><div><b>ليلى ع.</b><span>ماسنجر · صيانة مكيف</span></div><em>تذكرة مفتوحة</em></div>
-      <div class="crm-foot"><span>تمت المزامنة تلقائياً من المحادثات</span><b>+4</b></div>
-      <small>مثال توضيحي، الأسماء غير حقيقية.</small>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PROCESS ============ -->
-<section class="section" id="process">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">آلية العمل</p>
-      <h2 class="h2">من أول جلسة لبوت شغّال ومربوط بنظامك.</h2>
-    </div>
-    <ol class="steps">
-      <li class="step"><h3>جلسة اكتشاف</h3><p>بنفهم شغلك وقنواتك والـ CRM اللي بتستخدمه، وبنحدد شو لازم البوت يعمل بالضبط.</p><span class="step-time">مجاناً</span></li>
-      <li class="step"><h3>تصميم السيناريو</h3><p>بنرسم مسارات المحادثة والقواعد والحقول اللي رح تنكتب بنظامك، وبتوافق عليها قبل البناء.</p><span class="step-time">تشوف قبل ما تدفع</span></li>
-      <li class="step"><h3>بناء وتدريب وربط</h3><p>بندرّب البوت على بياناتك، بنربطه بالقنوات والـ CRM، وبنجرّبه معك على محادثات حقيقية.</p><span class="step-time">أيام مش شهور</span></li>
-      <li class="step"><h3>إطلاق وتحسين</h3><p>بنراقب المحادثات، بنحسّن الردود، وبنبعتلك تقارير أداء دورية.</p><span class="step-time">مستمر</span></li>
-    </ol>
-  </div>
-</section>
-
-<!-- ============ PACKAGES ============ -->
-<!-- ============ PRICING ============
-  الأسعار الأصلية بالدولار، والسعر بعد خصم 30% بيظهر لحد الموعد بـ data-deadline.
-  بعد الموعد، الموقع بيرجع يعرض الأسعار الأصلية لحاله (site.js بيضيف offer-ended).
-  لتغيير الخصم أو الموعد: عدّلي data-deadline والأسعار بـ .o-on/.o-off هون وبـ pricing.en.html.
--->
-<section class="section section--tint pricing-sec" id="plans">
-  <div class="container">
-    <div class="offer" data-offer data-deadline="2026-12-31T23:59:59+03:00">
-      <span class="offer-tag">عرض نهاية السنة</span>
-      <p class="offer-txt"><b>خصم 30%</b> على كل الباقات للمشتركين قبل 31 ديسمبر</p>
-      <div class="countdown" data-countdown aria-label="الوقت المتبقي على نهاية العرض">
-        <span><b data-cd="d">--</b>يوم</span><span><b data-cd="h">--</b>ساعة</span><span><b data-cd="m">--</b>دقيقة</span><span><b data-cd="s">--</b>ثانية</span>
-      </div>
-    </div>
-
-    <div class="section-head section-head--center">
-      <p class="eyebrow">الباقات</p>
-      <h2 class="h2">باقات واضحة، وبسعر واضح.</h2>
-      <p class="lead">اشتراك شهري حسب عدد المحادثات اللي بتوصل شغلك. المحادثة هي كل الرسائل مع عميل واحد خلال 24 ساعة. كل الباقات فيها لوحة تحكم تتابع منها المحادثات والعملاء.</p>
-    </div>
-
-    <div class="pricing">
-      <article class="price-card">
-        <h3>انطلاقة</h3>
-        <p class="pc-for">للمشاريع الصغيرة اللي بتبلّش</p>
-        <div class="pc-price"><s class="o-on">$70</s><b><span class="o-on">$49</span><span class="o-off">$70</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $21 كل شهر</p>
-        <a class="btn btn-ghost btn-block" href="https://whop.com/aya-academy/mowazef-ai-launch/" data-start="plan-launch">اشترك بانطلاقة</a>
-        <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>600</b> محادثة بالشهر</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> وكيل AI واحد</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقم أو صفحة وحدة لكل قناة</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 50 MB</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم: المحادثات والعملاء</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تصدير العملاء لـ Google Sheets</li>
-        </ul>
-      </article>
-
-      <article class="price-card">
-        <h3>أساس</h3>
-        <p class="pc-for">للعيادات والمحلات الصغيرة</p>
-        <div class="pc-price"><s class="o-on">$141</s><b><span class="o-on">$99</span><span class="o-off">$141</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $42 كل شهر</p>
-        <a class="btn btn-ghost btn-block" href="https://whop.com/aya-academy/mowazef-ai-core/" data-start="plan-core">اشترك بأساس</a>
-        <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>1,350</b> محادثة بالشهر</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> وكيل AI واحد</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقم أو صفحة وحدة لكل قناة</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 50 MB</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم مع إحصائيات أسبوعية</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> حجز مواعيد تلقائي</li>
-        </ul>
-      </article>
-
-      <article class="price-card">
-        <h3>محترف</h3>
-        <p class="pc-for">لشغل شغّال طول اليوم</p>
-        <div class="pc-price"><s class="o-on">$284</s><b><span class="o-on">$199</span><span class="o-off">$284</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $85 كل شهر</p>
-        <a class="btn btn-ghost btn-block" href="https://whop.com/aya-academy/mowazef-ai-pro/" data-start="plan-pro">اشترك بمحترف</a>
-        <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>2,900</b> محادثة بالشهر</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> وكيل AI واحد</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقم أو صفحة وحدة لكل قناة</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 200 MB</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم مع تقارير مفصّلة</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> ربط CRM: HubSpot و Zoho و Odoo</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تحويل ذكي لموظف</li>
-        </ul>
-      </article>
-
-      <article class="price-card is-pop">
-        <span class="pc-badge">الأنسب للعيادات</span>
-        <h3>نمو</h3>
-        <p class="pc-for">للفرق اللي بتكبر</p>
-        <div class="pc-price"><s class="o-on">$499</s><b><span class="o-on">$349</span><span class="o-off">$499</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $150 كل شهر</p>
-        <a class="btn btn-primary btn-block" href="https://whop.com/aya-academy/mowazef-ai-growth/" data-start="plan-growth">اشترك بنمو</a>
-        <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>5,500</b> محادثة بالشهر</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> وكيلين AI</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> رقمين أو صفحتين لكل قناة</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 500 MB</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> لوحة تحكم لفريقك مع حسابات للموظفين</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> ربط CRM ومتابعات تلقائية</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> دعم بأولوية</li>
-        </ul>
-      </article>
-
-      <article class="price-card">
-        <h3>مؤسسات</h3>
-        <p class="pc-for">للشركات والفروع المتعددة</p>
-        <div class="pc-price"><s class="o-on">$784</s><b><span class="o-on">$549</span><span class="o-off">$784</span></b><small>/ شهرياً</small></div>
-        <p class="pc-save o-on">بتوفّر $235 كل شهر</p>
-        <a class="btn btn-ghost btn-block" href="https://whop.com/aya-academy/mowazef-ai-scale/" data-start="plan-scale">اشترك بمؤسسات</a>
-        <ul>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> <b>8,750</b> محادثة بالشهر</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 3 وكلاء AI</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> واتساب وماسنجر وإنستغرام</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> 3 أرقام أو صفحات لكل قناة</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> قاعدة معرفة 2 GB</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> كل ميزات باقة نمو</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> تكاملات مخصصة عبر API</li>
-          <li><svg aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg> مدير حساب مخصص</li>
-        </ul>
-      </article>
-    </div>
-
-    <div class="pricing-foot">
-      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#refresh"/></svg> <b>استرجاع كامل خلال 7 أيام</b> من أول دفعة، وإلغاء بأي وقت. <a href="/terms#refund">التفاصيل</a></p>
-      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#shield"/></svg> الأسعار بالدولار الأمريكي. رسوم رسائل واتساب الرسمية من Meta (إن وجدت) مش مشمولة.</p>
-      <p><svg aria-hidden="true"><use href="/assets/img/icons.svg#chat"/></svg> مش متأكد شو بيناسبك؟ <a href="https://wa.me/96265236672?text=مرحبا،%20بدي%20مساعدة%20باختيار%20الباقة%20المناسبة" data-wa="plans-help" target="_blank" rel="noopener">احكي معنا على واتساب</a></p>
-    </div>
-  </div>
-</section>
+</div>
 
 <!-- ============ WHY ============ -->
 <section class="section" id="why">
@@ -1227,19 +1219,27 @@ html.offer-ended .o-off { display: inline; }
       </details>
       <details>
         <summary>مع أي CRM أو نظام بتربطوا؟</summary>
-        <div class="answer"><p>بنربط مع HubSpot وZoho CRM وSalesforce وOdoo وPipedrive وGoogle Sheets وShopify وWooCommerce وGoogle Calendar، ومع أي نظام عنده API أو Webhooks. إذا عندك نظام خاص، بنشوفه معك بجلسة الاكتشاف.</p></div>
+        <div class="answer"><p>بنربط مع HubSpot وZoho CRM وSalesforce وOdoo وPipedrive وGoogle Sheets وShopify وWooCommerce وGoogle Calendar، ومع أي نظام عنده API أو Webhooks. إذا عندك نظام خاص، احكيلنا عنه على واتساب وبنشوفه.</p></div>
       </details>
       <details>
         <summary>هل البوت ممكن يعطي معلومات غلط؟</summary>
-        <div class="answer"><p>البوت بيجاوب من قاعدة المعرفة اللي بنجهّزها معك، وبنحطله قواعد واضحة: إذا ما عرف الجواب أو السؤال حساس، بيحوّل المحادثة لموظف بشري بدل ما يخمّن.</p></div>
+        <div class="answer"><p>البوت بيجاوب بس من المعلومات اللي إنت بتعطيه إياها، وإله قواعد واضحة: إذا ما عرف الجواب أو السؤال حساس، بيحوّل المحادثة لموظف بشري بدل ما يخمّن.</p></div>
       </details>
       <details>
         <summary>قديش بياخد وقت لحد ما يشتغل؟</summary>
-        <div class="answer"><p>البوت الأساسي على قناة وحدة بيكون جاهز خلال أيام. المشاريع اللي فيها عدة قنوات وتكاملات CRM بنحدد مدتها معك بعد جلسة الاكتشاف، وغالباً بتكون أسابيع مش شهور.</p></div>
+        <div class="answer"><p>دقايق. بتسجّل، بتكتب معلومات شغلك أو بتختار مثال جاهز وبتعدّله، بتجرّبه بالمحاكاة، وبتربط رقم واتساب بمسح رمز QR. وإذا بدك ربط CRM أو نظام خاص، بنساعدك فيه.</p></div>
       </details>
       <details>
         <summary>قديش بتكلف الخدمة؟</summary>
-        <div class="answer"><p>السعر بيعتمد على عدد القنوات والتكاملات وحجم المحادثات. بعد جلسة الاكتشاف المجانية بنبعتلك عرض سعر واضح ومفصّل بدون أي التزام.</p></div>
+        <div class="answer"><p>الباقات بتبلّش من 69 دينار بالشهر حسب عدد المحادثات، والأكثر طلباً باقة نمو بـ 119 دينار. ولأول 10 عملاء: نمو بـ 99 دينار مثبّتة والتأسيس ببلاش. اشتراك شهري بدون عقد، وبتلغي بأي وقت.</p></div>
+      </details>
+      <details>
+        <summary>لازم أغيّر رقمي أو أفتح رقم جديد؟</summary>
+        <div class="answer"><p>لا. البوت بيشتغل على نفس رقم واتساب تبعك، وبتضل ترد من موبايلك عادي. أول ما ترد إنت بإيدك على زبون، البوت بيسكت عنه عشان ما يقاطعك.</p></div>
+      </details>
+      <details>
+        <summary>شو بصير بعد ما أدفع؟</summary>
+        <div class="answer"><p>بنجهّز البوت على أسعارك ومنتجاتك وبنربطه على واتساب وإنستغرام وماسنجر تبعك خلال 48 ساعة. بتجرّبه وبتوافق عليه قبل ما يبلّش يرد على زباينك.</p></div>
       </details>
       <details>
         <summary>بيانات عملائي آمنة؟</summary>
@@ -1253,12 +1253,13 @@ html.offer-ended .o-off { display: inline; }
 <section class="container">
   <div class="cta-band">
     <h2>جاهز يكون عندك موظف ما بينام؟</h2>
-    <p>احجز جلسة اكتشاف مجانية، وبنرسملك سيناريو البوت والتكاملات المناسبة لشركتك مع عرض سعر واضح.</p>
+    <p>سجّل وجرّب البوت على معلومات شغلك ببلاش خلال دقيقتين. إذا عجبك، بنجهّزه على صفحاتك خلال 48 ساعة.</p>
+    <p data-founder><b>عرض المؤسسين:</b> ضايل 10 من 10 مقاعد بسعر 99 دينار مثبّت.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/start" data-start="final-cta"><svg aria-hidden="true"><use href="/assets/img/icons.svg#calendar"/></svg> احجز مكالمة مجانية</a>
+      <a class="btn btn-primary" href="/dashboard" data-start="final-cta">جرّب البوت مجاناً</a>
       <a class="btn btn-ghost" href="https://wa.me/96265236672?text=مرحبا،%20عندي%20استفسار%20عن%20موظف%20AI" data-wa="final-cta" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg#whatsapp"/></svg> أو احكي معنا واتساب</a>
     </div>
-    <small>بتختار الوقت اللي بناسبك، وبيوصلك رابط Google Meet على إيميلك فوراً.</small>
+    <small>بدون بطاقة ائتمان · 10 ردود تجريبية · إلغاء بأي وقت</small>
   </div>
 </section>
 
@@ -1270,10 +1271,12 @@ html.offer-ended .o-off { display: inline; }
   "@type": "FAQPage",
   "mainEntity": [
     { "@type": "Question", "name": "شو الفرق بين بوتكم والبوتات الجاهزة؟", "acceptedAnswer": { "@type": "Answer", "text": "البوتات الجاهزة بترد بقوالب ثابتة. إحنا بنبني بوت ذكاء اصطناعي مدرّب على بيانات شركتك وقواعدها، بيفهم السؤال بأي صياغة، ومربوط بالـ CRM وأنظمتك عشان ينفّذ فعلاً: يسجّل عميل، ياخد طلب، أو يحجز موعد." } },
-    { "@type": "Question", "name": "مع أي CRM أو نظام بتربطوا؟", "acceptedAnswer": { "@type": "Answer", "text": "بنربط مع HubSpot وZoho CRM وSalesforce وOdoo وPipedrive وGoogle Sheets وShopify وWooCommerce وGoogle Calendar، ومع أي نظام عنده API أو Webhooks. إذا عندك نظام خاص، بنشوفه معك بجلسة الاكتشاف." } },
-    { "@type": "Question", "name": "هل البوت ممكن يعطي معلومات غلط؟", "acceptedAnswer": { "@type": "Answer", "text": "البوت بيجاوب من قاعدة المعرفة اللي بنجهّزها معك، وبنحطله قواعد واضحة: إذا ما عرف الجواب أو السؤال حساس، بيحوّل المحادثة لموظف بشري بدل ما يخمّن." } },
-    { "@type": "Question", "name": "قديش بياخد وقت لحد ما يشتغل؟", "acceptedAnswer": { "@type": "Answer", "text": "البوت الأساسي على قناة وحدة بيكون جاهز خلال أيام. المشاريع اللي فيها عدة قنوات وتكاملات CRM بنحدد مدتها معك بعد جلسة الاكتشاف، وغالباً بتكون أسابيع مش شهور." } },
-    { "@type": "Question", "name": "قديش بتكلف الخدمة؟", "acceptedAnswer": { "@type": "Answer", "text": "السعر بيعتمد على عدد القنوات والتكاملات وحجم المحادثات. بعد جلسة الاكتشاف المجانية بنبعتلك عرض سعر واضح ومفصّل بدون أي التزام." } },
+    { "@type": "Question", "name": "مع أي CRM أو نظام بتربطوا؟", "acceptedAnswer": { "@type": "Answer", "text": "بنربط مع HubSpot وZoho CRM وSalesforce وOdoo وPipedrive وGoogle Sheets وShopify وWooCommerce وGoogle Calendar، ومع أي نظام عنده API أو Webhooks. إذا عندك نظام خاص، احكيلنا عنه على واتساب وبنشوفه." } },
+    { "@type": "Question", "name": "هل البوت ممكن يعطي معلومات غلط؟", "acceptedAnswer": { "@type": "Answer", "text": "البوت بيجاوب بس من المعلومات اللي إنت بتعطيه إياها، وإله قواعد واضحة: إذا ما عرف الجواب أو السؤال حساس، بيحوّل المحادثة لموظف بشري بدل ما يخمّن." } },
+    { "@type": "Question", "name": "قديش بياخد وقت لحد ما يشتغل؟", "acceptedAnswer": { "@type": "Answer", "text": "دقايق. بتسجّل، بتكتب معلومات شغلك أو بتختار مثال جاهز وبتعدّله، بتجرّبه بالمحاكاة، وبتربط رقم واتساب بمسح رمز QR. وإذا بدك ربط CRM أو نظام خاص، بنساعدك فيه." } },
+    { "@type": "Question", "name": "قديش بتكلف الخدمة؟", "acceptedAnswer": { "@type": "Answer", "text": "الباقات بتبلّش من 69 دينار بالشهر حسب عدد المحادثات، والأكثر طلباً باقة نمو بـ 119 دينار. ولأول 10 عملاء: نمو بـ 99 دينار مثبّتة والتأسيس ببلاش. اشتراك شهري بدون عقد، وبتلغي بأي وقت." } },
+    { "@type": "Question", "name": "لازم أغيّر رقمي أو أفتح رقم جديد؟", "acceptedAnswer": { "@type": "Answer", "text": "لا. البوت بيشتغل على نفس رقم واتساب تبعك، وبتضل ترد من موبايلك عادي. أول ما ترد إنت بإيدك على زبون، البوت بيسكت عنه عشان ما يقاطعك." } },
+    { "@type": "Question", "name": "شو بصير بعد ما أدفع؟", "acceptedAnswer": { "@type": "Answer", "text": "بنجهّز البوت على أسعارك ومنتجاتك وبنربطه على واتساب وإنستغرام وماسنجر تبعك خلال 48 ساعة. بتجرّبه وبتوافق عليه قبل ما يبلّش يرد على زباينك." } },
     { "@type": "Question", "name": "بيانات عملائي آمنة؟", "acceptedAnswer": { "@type": "Answer", "text": "بياناتك ملكك. بنستخدمها فقط لتشغيل البوت تبعك، وبنطبّق صلاحيات واتصال مشفّر، وبتقدر تطلب حذفها بأي وقت." } }
   ]
 }
@@ -1294,7 +1297,7 @@ html.offer-ended .o-off { display: inline; }
         <ul>
           <li><a href="/services/chatbot">شات بوت مخصص</a></li>
           <li><a href="/#usecases">وكيل صوتي للمكالمات</a></li>
-          <li><a href="/#stack">تكاملات CRM</a></li>
+          <li><a href="/#integrations">تكاملات CRM</a></li>
           <li><a href="/services/automation">أتمتة سير العمل</a></li>
         </ul>
       </div>
@@ -1302,7 +1305,7 @@ html.offer-ended .o-off { display: inline; }
         <p class="footer-h">الشركة</p>
         <ul>
           <li><a href="/#usecases">شو بيعمل موظف AI</a></li>
-          <li><a href="/#process">كيف بنشتغل</a></li>
+          <li><a href="/#how">كيف بيشتغل</a></li>
           <li><a href="/#faq">الأسئلة الشائعة</a></li>
           <li><a href="/privacy">سياسة الخصوصية</a></li>
           <li><a href="/terms">الشروط وسياسة الاسترجاع</a></li>

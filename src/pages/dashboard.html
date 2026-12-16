@@ -128,7 +128,7 @@ robots: noindex, nofollow
       </ol>
       <div class="dash-actions">
         <a class="btn btn-primary" href="#bot">يلا نبلّش</a>
-        <span class="dash-note">عندك <b data-trial-left>10</b> ردود تجريبية ببلاش.</span>
+        <span class="dash-note">عندك <b data-trial-left>10</b> ردود تجريبية ببلاش. <a href="/pricing#plans">شوف الباقات</a></span>
       </div>
     </div>
 
@@ -247,13 +247,19 @@ robots: noindex, nofollow
       <p class="dash-note" data-sim-msg role="status"></p>
       <div class="dash-pay" data-trial-cta hidden>
         <p class="trial-cta-title" data-trial-cta-title>شفت كيف بيرد؟ 🎉</p>
-        <p>هاد نفس البوت اللي رح يرد على زباينك الحقيقيين، 24 ساعة، على واتساب وإنستغرام وموقعك. بيشتغل خلال دقايق: بتمسح رمز QR وخلص.</p>
+        <p>هاد نفس البوت اللي رح يرد على زباينك الحقيقيين، 24 ساعة، على واتساب وإنستغرام وماسنجر. بنجهّزه على صفحاتك خلال 48 ساعة، وما بيشتغل إلا بعد ما توافق.</p>
+        <div class="trial-offer" data-founder>
+          <b>عرض المؤسسين · ضايل {{FOUNDER_LEFT}} من 10</b>
+          <span>باقة نمو بـ <b>99 دينار</b> بالشهر بدل 119، مثبّتة طول ما إنت مشترك. بتدفع 3 شهور مقدماً (297 دينار) والتأسيس ببلاش.</span>
+        </div>
         <div class="dash-actions">
-          <a class="btn btn-primary" href="/checkout?plan=launch">انطلاقة $49 بالشهر</a>
-          <a class="btn btn-ghost" href="/checkout?plan=core">أساس $99 بالشهر</a>
-          <a class="btn btn-ghost" href="/pricing">كل الباقات</a>
+          <a class="btn btn-primary" href="/checkout?plan=founder" data-founder>احجز مكانك بسعر المؤسسين</a>
+          <a class="btn btn-primary founder-off" href="/checkout?plan=core">اشترك بنمو · 119 دينار</a>
+          <a class="btn btn-ghost" href="/pricing#plans">كل الباقات</a>
+          <a class="btn btn-ghost" href="wa:مرحبا، جربت البوت وبدي أعرف أكثر عن الاشتراك" target="_blank" rel="noopener">احكي معنا واتساب</a>
         </div>
         <p class="dash-note">ادفع بنفس الإيميل اللي داخل فيه (<span data-email></span>)، وبيتحوّل حسابك لحاله.</p>
+        <style>.trial-offer { display: grid; gap: 4px; margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: #fff1f2; border: 1px solid rgba(224,24,47,.25); } .trial-offer > b { color: var(--accent); }</style>
       </div>
     </div>
 
@@ -297,7 +303,7 @@ robots: noindex, nofollow
       </fieldset>
       <fieldset class="dash-book dash-follow" data-follow>
         <legend>متابعات تلقائية وتذكير بالمواعيد</legend>
-        <p class="dash-note" data-follow-lock hidden>متوفرة بباقة نمو ومؤسسات: البوت بيرجع يحكي مع الزبون اللي سأل وما حجز، وبيذكّر الزباين بمواعيدهم. <a href="/pricing">شوف الباقات</a></p>
+        <p class="dash-note" data-follow-lock hidden>متوفرة بالباقات المخصصة للشغل الكبير: البوت بيرجع يحكي مع الزبون اللي سأل وما حجز، وبيذكّر الزباين بمواعيدهم. <a href="wa:مرحبا، بدي المتابعات التلقائية" target="_blank" rel="noopener">احكي معنا</a></p>
         <div data-follow-fields>
           <label class="dash-check"><input type="checkbox" name="followup_enabled"> تابع العملاء المحتملين اللي ما حجزوا ولا رجعوا حكوا</label>
           <div class="dash-fields">
@@ -374,7 +380,7 @@ robots: noindex, nofollow
           <button type="button" data-days="7" aria-pressed="true">أسبوع</button><button type="button" data-days="30" aria-pressed="false">شهر</button><button type="button" data-days="90" aria-pressed="false">3 شهور</button>
         </div>
       </div>
-      <p class="dash-note" data-rep-lock hidden>الإحصائيات الأسبوعية من باقة أساس، والتقارير المفصّلة من باقة محترف. <a href="/pricing">شوف الباقات</a></p>
+      <p class="dash-note" data-rep-lock hidden>الإحصائيات الأسبوعية من باقة نمو، والتقارير المفصّلة من باقة احترافي. <a href="/pricing">شوف الباقات</a></p>
       <div data-rep-body hidden>
         <div class="rep-tiles" data-rep-tiles></div>
         <h4>كل يوم</h4>
@@ -392,7 +398,7 @@ robots: noindex, nofollow
 
     <div class="dash-card" data-paid-only id="agents">
       <h3>الوكلاء والأرقام</h3>
-      <p class="dash-note" data-agents-lock hidden>وكيل AI ثاني برقم واتساب ثاني (لفرع ثاني أو قسم ثاني) متوفر بباقة نمو، وثلاث وكلاء بباقة مؤسسات. <a href="/pricing">شوف الباقات</a></p>
+      <p class="dash-note" data-agents-lock hidden>وكيل AI ثاني برقم واتساب ثاني (لفرع ثاني أو قسم ثاني) متوفر بالباقات المخصصة. <a href="wa:مرحبا، بدي وكيل ثاني لفرع ثاني" target="_blank" rel="noopener">احكي معنا</a></p>
       <p class="dash-note" data-agents-note hidden>الوكيل الأول هو البوت اللي فوق. كل وكيل زيادة إله رقم واتساب لحاله، وبياخد كل معلومة بتخليها فاضية من الوكيل الأول. عبّي بس اللي بيختلف (مثلاً العنوان والدوام لفرع ثاني).</p>
       <div data-agents></div>
     </div>

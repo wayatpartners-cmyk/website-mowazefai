@@ -1,136 +1,88 @@
 <!-- ============ PRICING ============
-  Regular prices in USD; the 30%-off price shows until data-deadline, then the site
-  switches back to regular prices on its own (site.js adds .offer-ended).
-  Buttons use the BUY token per plan: the Whop checkout link from build.sh, or /en/start?plan= if empty.
+  Prices in Jordanian dinars. 3 plans + the founder offer.
+  Founder spots left: FOUNDER_SPOTS_LEFT at the top of build.sh. At 0 the offer hides itself everywhere.
+  Plan mapping: Basic = launch, Growth = core, Pro = pro (same conversation limits as the database).
 -->
 <section class="section section--tint pricing-sec" id="plans">
   <div class="container">
-    <div class="offer" data-offer data-deadline="2026-12-31T23:59:59+03:00">
-      <span class="offer-tag">Year-end offer</span>
-      <p class="offer-txt"><b>30% off</b> every plan when you subscribe before Dec 31</p>
-      <div class="countdown" data-countdown aria-label="Time left in the offer">
-        <span><b data-cd="d">--</b>days</span><span><b data-cd="h">--</b>hrs</span><span><b data-cd="m">--</b>min</span><span><b data-cd="s">--</b>sec</span>
-      </div>
+    <div class="offer founder-offer" data-founder>
+      <span class="offer-tag">Founder offer</span>
+      <p class="offer-txt"><b>First 10 clients only:</b> Growth at <b>99 JOD</b> instead of 119, locked in for as long as you stay + free setup</p>
+      <span class="founder-left"><b>{{FOUNDER_LEFT}}</b> of 10 left</span>
     </div>
 
     <div class="section-head section-head--center">
       <p class="eyebrow">Plans</p>
-      <h2 class="h2">Clear plans, clear prices.</h2>
-      <p class="lead">A monthly subscription based on how many conversations your business gets. A conversation is all messages with one customer within 24 hours. Every plan includes a dashboard to follow conversations and customers.</p>
+      <h2 class="h2">Less than a third of a salary, working 24/7.</h2>
+      <p class="lead">A monthly subscription in JOD based on conversations. A conversation is all of one customer's messages within 24 hours, however many. No contract, cancel anytime.</p>
     </div>
 
-    <div class="pricing">
+    <div class="pricing pricing--3">
       <article class="price-card">
-        <h3>Launch</h3>
-        <p class="pc-for">For small businesses getting started</p>
-        <div class="pc-price"><s class="o-on">$70</s><b><span class="o-on">$49</span><span class="o-off">$70</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $21 a month</p>
-        <a class="btn btn-ghost btn-block" href="{{BUY:launch}}" data-start="plan-launch">Get Launch</a>
+        <h3>Basic</h3>
+        <p class="pc-for">For a page that's starting to get busy</p>
+        <div class="pc-price"><b>69</b><small>JOD / month</small></div>
+        <a class="btn btn-ghost btn-block" href="{{BUY:launch}}" data-start="plan-launch">Get Basic</a>
         <ul>
           <li>{{i:check}} <b>600</b> conversations a month</li>
-          <li>{{i:check}} Understands voice notes and replies to them</li>
-          <li>{{i:check}} Captures leads and sends them to your WhatsApp</li>
-          <li>{{i:check}} 1 AI agent</li>
-          <li>{{i:check}} WhatsApp, Messenger &amp; Instagram</li>
-          <li>{{i:check}} 1 number or page per channel</li>
-          <li>{{i:check}} 50 MB knowledge base</li>
-          <li>{{i:check}} Dashboard: conversations &amp; customers</li>
-          <li>{{i:check}} Export customers to Google Sheets</li>
+          <li>{{i:check}} WhatsApp, Messenger and Instagram</li>
+          <li>{{i:check}} One number or page per channel</li>
+          <li>{{i:check}} Understands voice notes and images</li>
+          <li>{{i:check}} Captures interested customers and sends them to your WhatsApp</li>
+          <li>{{i:check}} Dashboard: conversations and customers</li>
         </ul>
       </article>
 
-      <article class="price-card">
-        <h3>Core</h3>
-        <p class="pc-for">For clinics and small shops</p>
-        <div class="pc-price"><s class="o-on">$141</s><b><span class="o-on">$99</span><span class="o-off">$141</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $42 a month</p>
-        <a class="btn btn-ghost btn-block" href="{{BUY:core}}" data-start="plan-core">Get Core</a>
+      <article class="price-card is-pop">
+        <span class="pc-badge">Most popular</span>
+        <h3>Growth</h3>
+        <p class="pc-for">For a shop or page that's busy every day</p>
+        <div class="pc-price"><s data-founder>119</s><b><span data-founder>99</span><span class="founder-off">119</span></b><small>JOD / month</small></div>
+        <p class="pc-save" data-founder>Founder price, locked in for as long as you stay</p>
+        <a class="btn btn-primary btn-block" href="/checkout?plan=founder" data-start="plan-founder" data-founder>Claim the founder price</a>
+        <a class="btn btn-primary btn-block founder-off" href="{{BUY:core}}" data-start="plan-core">Get Growth</a>
+        <p class="pc-terms" data-founder>Pay 3 months upfront (297 JOD), setup free</p>
         <ul>
           <li>{{i:check}} <b>1,350</b> conversations a month</li>
-          <li>{{i:check}} Understands voice notes and replies to them</li>
-          <li>{{i:check}} Captures leads and sends them to your WhatsApp</li>
-          <li>{{i:check}} 1 AI agent</li>
-          <li>{{i:check}} WhatsApp, Messenger &amp; Instagram</li>
-          <li>{{i:check}} 1 number or page per channel</li>
-          <li>{{i:check}} 50 MB knowledge base</li>
-          <li>{{i:check}} Dashboard with weekly stats</li>
-          <li>{{i:check}} Automatic appointment booking</li>
+          <li>{{i:check}} Everything in Basic, plus:</li>
+          <li>{{i:check}} Books appointments in your calendar</li>
+          <li>{{i:check}} Weekly stats on WhatsApp</li>
+          <li>{{i:check}} Sends your product photos to customers</li>
+          <li>{{i:check}} Set up on your pages within 48 hours</li>
         </ul>
       </article>
 
       <article class="price-card">
         <h3>Pro</h3>
-        <p class="pc-for">For businesses busy all day</p>
-        <div class="pc-price"><s class="o-on">$284</s><b><span class="o-on">$199</span><span class="o-off">$284</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $85 a month</p>
+        <p class="pc-for">For more branches, or busy all day</p>
+        <div class="pc-price"><b>199</b><small>JOD / month</small></div>
         <a class="btn btn-ghost btn-block" href="{{BUY:pro}}" data-start="plan-pro">Get Pro</a>
         <ul>
           <li>{{i:check}} <b>2,900</b> conversations a month</li>
-          <li>{{i:check}} Understands voice notes and replies to them</li>
-          <li>{{i:check}} Captures leads and sends them to your WhatsApp</li>
-          <li>{{i:check}} 1 AI agent</li>
-          <li>{{i:check}} WhatsApp, Messenger &amp; Instagram</li>
-          <li>{{i:check}} 1 number or page per channel</li>
+          <li>{{i:check}} Everything in Growth, plus:</li>
+          <li>{{i:check}} CRM: HubSpot, Zoho and Odoo</li>
+          <li>{{i:check}} Smart handoff to your team</li>
+          <li>{{i:check}} Detailed reports</li>
           <li>{{i:check}} 200 MB knowledge base</li>
-          <li>{{i:check}} Dashboard with detailed reports</li>
-          <li>{{i:check}} CRM: HubSpot, Zoho, Odoo</li>
-          <li>{{i:check}} Smart handoff to staff</li>
-        </ul>
-      </article>
-
-      <article class="price-card is-pop">
-        <span class="pc-badge">Best for clinics</span>
-        <h3>Growth</h3>
-        <p class="pc-for">For growing teams</p>
-        <div class="pc-price"><s class="o-on">$499</s><b><span class="o-on">$349</span><span class="o-off">$499</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $150 a month</p>
-        <a class="btn btn-primary btn-block" href="{{BUY:growth}}" data-start="plan-growth">Get Growth</a>
-        <ul>
-          <li>{{i:check}} <b>5,500</b> conversations a month</li>
-          <li>{{i:check}} Understands voice notes and replies to them</li>
-          <li>{{i:check}} Captures leads and sends them to your WhatsApp</li>
-          <li>{{i:check}} 2 AI agents</li>
-          <li>{{i:check}} WhatsApp, Messenger &amp; Instagram</li>
-          <li>{{i:check}} 2 numbers or pages per channel</li>
-          <li>{{i:check}} 500 MB knowledge base</li>
-          <li>{{i:check}} Team dashboard with staff accounts</li>
-          <li>{{i:check}} CRM and automatic follow-ups</li>
-          <li>{{i:check}} Priority support</li>
-        </ul>
-      </article>
-
-      <article class="price-card">
-        <h3>Scale</h3>
-        <p class="pc-for">For companies with several branches</p>
-        <div class="pc-price"><s class="o-on">$784</s><b><span class="o-on">$549</span><span class="o-off">$784</span></b><small>/ month</small></div>
-        <p class="pc-save o-on">You save $235 a month</p>
-        <a class="btn btn-ghost btn-block" href="{{BUY:scale}}" data-start="plan-scale">Get Scale</a>
-        <ul>
-          <li>{{i:check}} <b>8,750</b> conversations a month</li>
-          <li>{{i:check}} Understands voice notes and replies to them</li>
-          <li>{{i:check}} Captures leads and sends them to your WhatsApp</li>
-          <li>{{i:check}} 3 AI agents</li>
-          <li>{{i:check}} WhatsApp, Messenger &amp; Instagram</li>
-          <li>{{i:check}} 3 numbers or pages per channel</li>
-          <li>{{i:check}} 2 GB knowledge base</li>
-          <li>{{i:check}} Everything in Growth</li>
-          <li>{{i:check}} Custom API integrations</li>
-          <li>{{i:check}} Dedicated account manager</li>
         </ul>
       </article>
     </div>
 
     <div class="conv-compare">
       <h3>We count whole conversations, not replies</h3>
-      <p>Many platforms count every reply the bot sends, so a customer who asks 5 questions uses 5 of your credits. With us, all of a customer's messages within 24 hours are one conversation, however many there are.</p>
+      <p>Many platforms count every reply the bot sends, so a customer who asks 5 questions uses 5 of your credits. Here, all of a customer's messages within 24 hours are one conversation.</p>
       <div class="cc-grid">
-        <div class="cc-them"><small>Per-reply platform, $49</small><b>600 replies</b><span>≈ 120 customers a month</span></div>
-        <div class="cc-us"><small>Mowazef AI, same price</small><b>600 conversations</b><span>= 600 customers a month</span></div>
+        <div class="cc-them"><small>Per-reply platform</small><b>1,350 replies</b><span>≈ 270 customers a month</span></div>
+        <div class="cc-us"><small>Mowazef AI, Growth</small><b>1,350 conversations</b><span>= 1,350 customers a month</span></div>
       </div>
       <p class="cc-note">Based on an average of 5 replies per conversation.</p>
     </div>
 
 <style>
+.pricing--3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); max-width: 1040px; margin-inline: auto; }
+.pc-terms { font-size: .82rem; color: var(--muted); margin: -10px 0 14px; text-align: center; }
+.founder-offer { justify-content: space-between; }
+.founder-left { font-size: .9rem; font-weight: 600; padding: 6px 14px; border-radius: 999px; background: #fff; color: var(--accent); white-space: nowrap; }
 .conv-compare { margin: 36px auto 0; max-width: 760px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 20px; padding: 26px; text-align: center; }
 .conv-compare h3 { margin: 0 0 8px; }
 .conv-compare p { margin: 0 auto 16px; max-width: 600px; color: rgba(0,0,0,.7); }
@@ -146,9 +98,9 @@
 </style>
 
     <div class="pricing-foot">
-      <p>{{i:refresh}} <b>Full refund within 7 days</b> of your first payment, cancel anytime. <a href="/en/terms#refund">Details</a></p>
-      <p>{{i:shield}} Prices in US dollars. Official WhatsApp message fees from Meta (if any) are not included.</p>
-      <p>{{i:chat}} Not sure which fits? <a href="wa:Hi, I'd like help choosing the right plan" data-wa="plans-help" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p>
+      <p>{{i:check}} <b>Setup 149 JOD one time</b>, free when you pay 3 months upfront. Yearly: pay 10 months, get 12.</p>
+      <p>{{i:refresh}} Payments are non-refundable; cancel anytime before your next renewal. <a href="/en/terms#refund">Details</a></p>
+      <p>{{i:chat}} Bigger business or many branches? <a href="wa:Hi, I have a bigger business and want a custom plan" data-wa="plans-custom" target="_blank" rel="noopener">Chat with us on WhatsApp</a></p>
     </div>
   </div>
 </section>
