@@ -1703,14 +1703,14 @@
     });
   }
   // How-to for adding Mowazef AI as a partner: a real screen recording when META_VIDEO is set, otherwise an animated walkthrough.
-  var META_VIDEO = '/assets/video/meta-partner.mp4'; // real screen recording; set to '' to fall back to the animation
+  var META_VIDEO = ''; // real screen recording; set to '' to fall back to the animation
   function setupMetaGuide() {
     var root = $('[data-mg]'); if (!root) return;
     if (META_VIDEO) {
       var v = $('[data-mg-video]', root); v.poster = '/assets/video/meta-partner.jpg'; v.src = META_VIDEO; v.hidden = false;
       $('[data-mg-stage]', root).hidden = true; $('.mg-ctrl', root).hidden = true; return;
     }
-    var CAPS = ['1. الإعدادات ← الشركاء', '2. إضافة ← منح شريك صلاحية الوصول', '3. الصق رقم Mowazef AI ← التالي', '4. علّم صفحتك ← الوصول الكامل ← تعيين أصول'];
+    var CAPS = ['1. الإعدادات ← الأشخاص', '2. دعوة أشخاص ← info@mowazefai.com', '3. صلاحية أساسية ← علّم صفحتك', '4. وصول جزئي (الرسائل) ← دعوة'];
     var frames = $$('[data-f]', root), dots = $$('[data-mg-steps] button', root), cap = $('[data-mg-cap]', root), play = $('[data-mg-play]', root);
     var at = 0, timer = null;
     function go(i) {
