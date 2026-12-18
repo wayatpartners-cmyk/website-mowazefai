@@ -325,12 +325,14 @@
     var m = document.querySelector('meta[name="founder-left"]');
     var left = m ? parseInt(m.getAttribute('content'), 10) : 0;
     if (!(left > 0)) root.classList.add('founder-full');
+    if (left >= 10) root.classList.add('founder-fresh');
     // Live count from Whop (api/founder-spots.mjs); keeps the built number if unavailable.
     if (left > 0 && window.fetch) {
       fetch('/api/founder-spots').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         if (!j || typeof j.left !== 'number') return;
         document.querySelectorAll('[data-fl]').forEach(function (el) { el.textContent = String(j.left); });
         if (j.left <= 0) root.classList.add('founder-full');
+        root.classList.toggle('founder-fresh', j.left >= 10);
       }).catch(function () {});
     }
   })();

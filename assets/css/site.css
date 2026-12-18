@@ -842,3 +842,13 @@ html.offer-ended .o-off { display: inline; }
 html.founder-full [data-founder] { display: none !important; }
 html.founder-full .founder-off { display: inline-flex !important; }
 html.founder-full span.founder-off { display: inline !important; }
+
+/* founder counter: hide "10 of 10" until the first spot sells */
+.fl-fresh{display:none}
+html.founder-fresh .fl-count{display:none!important}
+html.founder-fresh .fl-fresh{display:inline!important}
+html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
+/* homepage keeps plans short; full table lives on /pricing */
+.home-plans .cmp-wrap,.home-plans .conv-compare{display:none}
+.home-plans-more{display:none}
+.home-plans .home-plans-more{display:block;text-align:center;margin:22px 0 0}
