@@ -326,6 +326,7 @@
     $$('[data-email]').forEach(function (el) { el.textContent = userEmail; });
     if (trial) $('[data-bot-approve]').hidden = true;
     $('[data-name]').textContent = u.name;
+    userName = u.name || '';
     $('[data-plan]').textContent = trial ? 'تجربة مجانية' : 'باقة ' + (u.plan_name || u.plan || '');
     $('[data-used]').textContent = num(used);
     $('[data-limit]').textContent = limit > 0 ? num(limit) : 'بدون حد';
@@ -387,6 +388,7 @@
     var used = 10 - n, cta = $('[data-trial-cta]');
     if (cta && isTrial && (used >= 3 || n <= 0)) {
       var firstShow = cta.hidden;
+      trialSeen = true; sendFollowup();
       cta.hidden = false;
       $$('[data-steps] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });
       // Point to the offer from inside the chat, where the customer is looking.
@@ -1971,6 +1973,24 @@
     });
   }
 
+  // ---- Trial follow-up: once the client has seen the bot work and we have their number,
+  // n8n sends them one WhatsApp follow-up. Once per person; failures stay silent. ----
+  var FOLLOWUP_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/trial-followup';
+  var trialSeen = false, userName = '', userPhone = '';
+  function sendFollowup() {
+    if (!trialSeen || !isTrial || !userPhone) return;
+    var key = 'mz_followup_sent:' + (userEmail || userPhone);
+    try { if (localStorage.getItem(key)) return; localStorage.setItem(key, String(Date.now())); } catch (e) {}
+    if (sendFollowup.done) return; sendFollowup.done = true;
+    try {
+      fetch(FOLLOWUP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: userName, phone: userPhone })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
   // ---- The client's own WhatsApp number (so Aya can reach them). Taken from the homepage sign-up, or asked once here. ----
   var phoneChecked = false;
   function checkPhone() {
@@ -1980,9 +2000,11 @@
     try { var ob = JSON.parse(localStorage.getItem('mz_onboard') || 'null'); fromHome = (ob && ob.phone) || ''; } catch (e) {}
     sb.rpc('my_phone').then(function (r) {
       if (r.error) return;
-      if (r.data) return;                       // already saved
+      if (r.data) { userPhone = fromHome || r.data; sendFollowup(); return; }   // already saved
       if (fromHome) {
-        sb.rpc('set_my_phone', { p_phone: fromHome }).then(function (s) { if (!(s.data && s.data.ok)) box.hidden = false; });
+        sb.rpc('set_my_phone', { p_phone: fromHome }).then(function (s) {
+          if (s.data && s.data.ok) { userPhone = fromHome; sendFollowup(); } else box.hidden = false;
+        });
         return;
       }
       box.hidden = false;
@@ -1990,10 +2012,11 @@
     box.addEventListener('submit', function (e) {
       e.preventDefault();
       var m = $('[data-phone-msg]', box), btn = box.querySelector('[type=submit]');
+      var typed = box.elements.phone.value.trim();
       btn.disabled = true; m.textContent = '';
-      sb.rpc('set_my_phone', { p_phone: box.elements.phone.value }).then(function (r) {
+      sb.rpc('set_my_phone', { p_phone: typed }).then(function (r) {
         btn.disabled = false;
-        if (r.data && r.data.ok) { m.textContent = 'انحفظ ✓ شكراً!'; setTimeout(function () { box.hidden = true; }, 1500); }
+        if (r.data && r.data.ok) { userPhone = typed; sendFollowup(); m.textContent = 'انحفظ ✓ شكراً!'; setTimeout(function () { box.hidden = true; }, 1500); }
         else m.textContent = 'الرقم مش واضح. اكتبه هيك: 0791234567 أو مع رمز الدولة.';
       });
     });
