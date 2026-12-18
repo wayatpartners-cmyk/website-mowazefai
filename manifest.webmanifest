@@ -1,0 +1,16 @@
+{
+  "name": "موظف AI",
+  "short_name": "موظف AI",
+  "description": "لوحة تحكم موظفك الذكي: المحادثات، العملاء المحتملين، وربط واتساب وإنستغرام.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F5F6F8",
+  "theme_color": "#FFFFFF",
+  "icons": [
+    { "src": "/assets/img/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

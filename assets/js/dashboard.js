@@ -7,14 +7,15 @@
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var STATUS = { active: 'فعّال', trial: 'تجربة', paused: 'موقوف', cancelled: 'ملغي' };
   var fmtDate = function (d) {
-    try { return new Date(d).toLocaleDateString('ar-JO', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    try { return new Date(d).toLocaleDateString('ar-JO-u-nu-latn', { day: 'numeric', month: 'long', year: 'numeric' }); }
     catch (e) { return String(d).slice(0, 10); }
   };
-  var num = function (n) { return Number(n || 0).toLocaleString('ar-JO'); };
+  var num = function (n) { return Number(n || 0).toLocaleString('en-US'); };
 
   function show(view) {
     $$('[data-view]').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== view; });
     document.body.classList.toggle('is-auth', view === 'login');
+    document.body.classList.toggle('app-mode', view === 'app');
   }
   function fail(msg) {
     var el = $('[data-error]');
@@ -229,23 +230,25 @@
   });
 
   // ---- Layout: trial = 3 steps (biz → try → launch); paid = 4 tabs (setup, bot, inbox, account) ----
-  var PANES_TRIAL = ['biz', 'try', 'launch'], PANES_PAID = ['setup', 'bot', 'inbox', 'account'], curPane = '';
+  var PANES_TRIAL = ['biz', 'try', 'launch'], PANES_PAID = ['overview', 'bot', 'connect', 'inbox', 'leads', 'account'], curPane = '';
+  var PANE_TITLES = { overview: 'نظرة عامة', bot: 'البوت', connect: 'الربط', inbox: 'المحادثات', leads: 'العملاء المحتملين', account: 'الحساب والباقة',
+    biz: '1 · شغلك', 'try': '2 · جرّب بوتك', launch: '3 · شغّله على صفحاتك' };
   function goPane(p, noScroll) {
     var list = isTrial ? PANES_TRIAL : PANES_PAID;
     if (list.indexOf(p) < 0) p = list[0];
     curPane = p;
     $$('[data-pane]').forEach(function (el) { el.classList.toggle('pane-off', el.getAttribute('data-pane').split(' ').indexOf(p) < 0); });
-    $$('[data-go]').forEach(function (b) {
-      var on = b.getAttribute('data-go') === p;
-      if (b.closest('[data-steps],[data-tabs]')) { b.setAttribute('aria-current', on ? 'step' : 'false'); }
+    $$('[data-nav-paid] [data-go], [data-nav-trial] [data-go]').forEach(function (b) {
+      b.setAttribute('aria-current', b.getAttribute('data-go') === p ? 'page' : 'false');
     });
+    var tt = $('[data-pane-title]'); if (tt) tt.textContent = PANE_TITLES[p] || '';
     if (isTrial) {
       var at = list.indexOf(p);
-      $$('[data-steps] button').forEach(function (b, i) { b.classList.toggle('is-done', i < at); });
+      $$('[data-nav-trial] button').forEach(function (b) { b.classList.toggle('is-done', list.indexOf(b.getAttribute('data-go')) < at); });
       if (p === 'launch') { var c = $('[data-trial-cta]'); if (c) c.hidden = false; }
     }
     try { history.replaceState(null, '', location.pathname + '#' + p); } catch (e) {}
-    if (!noScroll) { var nav = $(isTrial ? '[data-steps]' : '[data-tabs]'); if (nav && nav.scrollIntoView) nav.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    if (!noScroll) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('[data-go]');
@@ -271,6 +274,18 @@
     var t = $('[data-st-connect]');
     if (t) t.textContent = setupState.wa ? 'واتساب مربوط ✓' : setupState.meta ? 'ماسنجر وإنستغرام مربوطين ✓' : 'امسح رمز الواتساب تحت، أو ابعتلنا طلب ربط صفحاتك.';
     var ga = $('[data-go-approve]'); if (ga) ga.hidden = approved;
+    var live = connected && approved;
+    var card = $('[data-setup-card]'); if (card) card.classList.toggle('is-live', live);
+    var pill = $('[data-bot-pill]');
+    if (pill && !isTrial) {
+      pill.textContent = live ? 'البوت شغّال' : !approved ? 'بحاجة موافقتك' : 'اربط واتساب أو صفحاتك';
+      pill.className = 'app-pill ' + (live ? 'is-ok' : 'is-warn');
+    }
+    var kb = $('[data-k-bot]'), kbs = $('[data-k-bot-sub]');
+    if (kb) { kb.textContent = live ? 'شغّال' : !approved ? 'مسودة' : 'جاهز'; kb.className = 'kpi-status ' + (live ? 'is-ok' : 'is-warn'); }
+    if (kbs) kbs.textContent = live ? 'بيرد 24 ساعة' : !approved ? 'بحاجة موافقتك' : 'اربط قناة عشان يرد';
+    var hs = $('[data-hello-sub]');
+    if (hs && !isTrial) hs.textContent = live ? 'هاد اللي عمله موظفك الذكي هالشهر.' : 'كم خطوة وبوتك بيبلّش يرد على زباينك.';
   }
   (function () {
     var ga = $('[data-go-approve]');
@@ -314,6 +329,14 @@
     paint();
   }
 
+  function countLeads(cid) {
+    var since = new Date(Date.now() - 30 * 864e5).toISOString();
+    sb.from('bot_leads').select('id', { count: 'exact', head: true }).eq('client_id', cid).gte('created_at', since).then(function (r) {
+      var el = $('[data-k-leads]'); if (el && r && typeof r.count === 'number') el.textContent = num(r.count);
+    });
+  }
+  (function () { var t = $('[data-top-try]'); if (t) t.addEventListener('click', function () { showSim(); }); })();
+
   function render(u, days) {
     var used = Number(u.conv_used || 0), limit = Number(u.conv_limit || 0);
     var pct = limit > 0 ? Math.min(100, Math.round(used / limit * 100)) : 0;
@@ -328,13 +351,22 @@
     $('[data-name]').textContent = u.name;
     userName = u.name || '';
     $('[data-plan]').textContent = trial ? 'تجربة مجانية' : 'باقة ' + (u.plan_name || u.plan || '');
-    $('[data-used]').textContent = num(used);
-    $('[data-limit]').textContent = limit > 0 ? num(limit) : 'بدون حد';
-    var bar = $('[data-bar]');
-    bar.setAttribute('aria-valuemax', String(limit || 0));
-    bar.setAttribute('aria-valuenow', String(used));
-    bar.classList.toggle('is-warn', pct >= 80);
-    $('[data-bar-fill]').style.width = pct + '%';
+    $$('[data-used]').forEach(function (el) { el.textContent = num(used); });
+    $$('[data-limit]').forEach(function (el) { el.textContent = limit > 0 ? num(limit) : 'بدون حد'; });
+    $$('[data-bar]').forEach(function (bar) {
+      bar.setAttribute('aria-valuemax', String(limit || 0));
+      bar.setAttribute('aria-valuenow', String(used));
+      bar.classList.toggle('is-warn', pct >= 80);
+    });
+    $$('[data-bar-fill]').forEach(function (el) { el.style.width = pct + '%'; });
+    var pn = $('[data-plan-name]'); if (pn) pn.textContent = 'باقة ' + (u.plan_name || u.plan || '');
+    var rs = $('[data-renew-short]'); if (rs) rs.textContent = u.period_end ? 'بتتجدد ' + fmtDate(u.period_end) : '';
+    var kc = $('[data-k-convs]'); if (kc) kc.textContent = num(used);
+    var kcs = $('[data-k-convs-sub]'); if (kcs) kcs.textContent = limit > 0 ? 'من ' + num(limit) : '';
+    var kl = $('[data-k-left]'); if (kl) kl.textContent = limit > 0 ? num(Math.max(0, limit - used)) : '∞';
+    var hs = $('[data-hello-sub]'); if (hs && trial) hs.textContent = '3 خطوات وبتشوف بوتك بيرد على زباينك.';
+    var tp = $('[data-bot-pill]'); if (tp && trial) { tp.textContent = 'تجربة مجانية'; tp.className = 'app-pill is-trial'; }
+    var tt = $('[data-top-try]'); if (tt) tt.hidden = trial;
     $('[data-remaining]').textContent = limit > 0
       ? (used >= limit
           ? 'خلصت محادثات باقتك هالشهر، والبوت وقف يرد على المحادثات الجديدة. رقّي باقتك عشان يرجع يرد.'
@@ -355,9 +387,11 @@
       box.appendChild(col);
     });
     show('app');
-    $('[data-steps]').hidden = !trial; $('[data-steps-note]').hidden = !trial; $('[data-tabs]').hidden = trial;
+    $$('[data-nav-paid]').forEach(function (el) { el.hidden = trial; });
+    $$('[data-nav-trial]').forEach(function (el) { el.hidden = !trial; });
     var want = (location.hash || '').replace('#', '');
     if (want === 'bot' && trial) want = 'biz';
+    if (want === 'setup') want = 'overview';
     goPane((trial ? PANES_TRIAL : PANES_PAID).indexOf(want) >= 0 ? want : '', true);
     setupBot(u);
     setupWizard($('[data-bot-form]'));
@@ -366,7 +400,7 @@
       setupKb(); applyFollowLock(); setupSimAgents();
       if (!trial) { setupReports(); setupAgents(); setupWidget(); }
     });
-    if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); setupThreads(); }
+    if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); setupThreads(); countLeads(u.client_id); }
     if (!trial) { setupWa(); setupMeta(u.client_id); }
   }
 
@@ -390,7 +424,7 @@
       var firstShow = cta.hidden;
       trialSeen = true; sendFollowup();
       cta.hidden = false;
-      $$('[data-steps] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });
+      $$('[data-nav-trial] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });
       // Point to the offer from inside the chat, where the customer is looking.
       if (firstShow) setTimeout(function () {
         var nb = bubble('note', '👇 عجبك؟ بنشغّله على صفحاتك خلال 48 ساعة. شوف عرض المؤسسين');
@@ -1200,8 +1234,8 @@
   function threadTime(d) {
     try {
       var x = new Date(d), now = new Date();
-      if (x.toDateString() === now.toDateString()) return x.toLocaleTimeString('ar-JO', { timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit' });
-      return x.toLocaleDateString('ar-JO', { timeZone: 'Asia/Amman', day: 'numeric', month: 'short' });
+      if (x.toDateString() === now.toDateString()) return x.toLocaleTimeString('ar-JO-u-nu-latn', { timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit' });
+      return x.toLocaleDateString('ar-JO-u-nu-latn', { timeZone: 'Asia/Amman', day: 'numeric', month: 'short' });
     } catch (e) { return ''; }
   }
   var threadsCache = [];
@@ -1256,12 +1290,12 @@
         chat.textContent = '';
         var rows = (r && r.data) || [], lastDay = '';
         rows.forEach(function (m) {
-          var day = ''; try { day = new Date(m.created_at).toLocaleDateString('ar-JO', { timeZone: 'Asia/Amman', weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {}
+          var day = ''; try { day = new Date(m.created_at).toLocaleDateString('ar-JO-u-nu-latn', { timeZone: 'Asia/Amman', weekday: 'long', day: 'numeric', month: 'long' }); } catch (e) {}
           if (day && day !== lastDay) { var dv = document.createElement('div'); dv.className = 'm note time'; dv.textContent = day; chat.appendChild(dv); lastDay = day; }
           var d = document.createElement('div'); d.className = 'm ' + (m.role === 'bot' ? 'bot' : 'customer');
           d.textContent = m.body;
           var tm = document.createElement('small'); tm.className = 'm-time';
-          try { tm.textContent = new Date(m.created_at).toLocaleTimeString('ar-JO', { timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit' }); } catch (e) {}
+          try { tm.textContent = new Date(m.created_at).toLocaleTimeString('ar-JO-u-nu-latn', { timeZone: 'Asia/Amman', hour: '2-digit', minute: '2-digit' }); } catch (e) {}
           d.appendChild(tm);
           chat.appendChild(d);
         });
@@ -1279,7 +1313,7 @@
 
   // ---- Appointments the bot booked ----
   function apptTime(d) {
-    try { return new Date(d).toLocaleString('ar-JO', { timeZone: 'Asia/Amman', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
+    try { return new Date(d).toLocaleString('ar-JO-u-nu-latn', { timeZone: 'Asia/Amman', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }); }
     catch (e) { return String(d); }
   }
   function loadAppts(cid) {
@@ -1863,7 +1897,7 @@
       li.classList.toggle('is-now', i === at && row.status !== 'connected');
     });
     var d = $('[data-mt-date]', track);
-    try { d.textContent = new Date(row.requested_at).toLocaleDateString('ar-JO', { day: 'numeric', month: 'long', timeZone: 'Asia/Amman' }); } catch (e) { d.textContent = ''; }
+    try { d.textContent = new Date(row.requested_at).toLocaleDateString('ar-JO-u-nu-latn', { day: 'numeric', month: 'long', timeZone: 'Asia/Amman' }); } catch (e) { d.textContent = ''; }
     note.hidden = !row.admin_note; note.textContent = row.admin_note || '';
     // Steps stay open while something is still needed from the client.
     steps.hidden = row.status !== 'problem';
