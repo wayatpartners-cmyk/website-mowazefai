@@ -1697,11 +1697,22 @@
       waCall(btn.getAttribute('data-linked') ? 'reset' : 'connect', agent).then(function (j) {
         btn.disabled = false; btn.removeAttribute('data-linked');
         if (waShow(root, j)) return;
-        var n = 0;
+        // WhatsApp QR codes expire in about 40 seconds, so keep a fresh one on screen for 3 minutes.
+        var n = 0, msg = $('[data-wa-msg]', root);
         if (root._waTimer) clearInterval(root._waTimer);
         root._waTimer = setInterval(function () {
-          if (++n > 40) { clearInterval(root._waTimer); root._waTimer = null; return; }
-          waCall('status', agent).then(function (k) { if (k.state === 'open') waShow(root, k); }).catch(function () {});
+          n++;
+          if (n > 45) {
+            clearInterval(root._waTimer); root._waTimer = null;
+            $('[data-wa-qr]', root).hidden = true;
+            msg.textContent = 'انتهى وقت الرمز. اكبس «اعرض رمز الربط» وامسحه أول ما يطلع.';
+            return;
+          }
+          if (n % 6 === 0) {
+            waCall('connect', agent).then(function (k) { if (!waShow(root, k)) msg.textContent = 'الرمز بيتجدد لحاله كل كم ثانية. امسحه من واتساب ← الأجهزة المرتبطة ← ربط جهاز.'; }).catch(function () {});
+          } else {
+            waCall('status', agent).then(function (k) { if (k.state === 'open') waShow(root, k); }).catch(function () {});
+          }
         }, 4000);
       }).catch(function (e) {
         btn.disabled = false;
