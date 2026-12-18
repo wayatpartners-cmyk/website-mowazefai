@@ -228,6 +228,92 @@
     b.addEventListener('click', function () { sb.auth.signOut().then(function () { show('login'); }); });
   });
 
+  // ---- Layout: trial = 3 steps (biz → try → launch); paid = 4 tabs (setup, bot, inbox, account) ----
+  var PANES_TRIAL = ['biz', 'try', 'launch'], PANES_PAID = ['setup', 'bot', 'inbox', 'account'], curPane = '';
+  function goPane(p, noScroll) {
+    var list = isTrial ? PANES_TRIAL : PANES_PAID;
+    if (list.indexOf(p) < 0) p = list[0];
+    curPane = p;
+    $$('[data-pane]').forEach(function (el) { el.classList.toggle('pane-off', el.getAttribute('data-pane').split(' ').indexOf(p) < 0); });
+    $$('[data-go]').forEach(function (b) {
+      var on = b.getAttribute('data-go') === p;
+      if (b.closest('[data-steps],[data-tabs]')) { b.setAttribute('aria-current', on ? 'step' : 'false'); }
+    });
+    if (isTrial) {
+      var at = list.indexOf(p);
+      $$('[data-steps] button').forEach(function (b, i) { b.classList.toggle('is-done', i < at); });
+      if (p === 'launch') { var c = $('[data-trial-cta]'); if (c) c.hidden = false; }
+    }
+    try { history.replaceState(null, '', location.pathname + '#' + p); } catch (e) {}
+    if (!noScroll) { var nav = $(isTrial ? '[data-steps]' : '[data-tabs]'); if (nav && nav.scrollIntoView) nav.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-go]');
+    if (b) { e.preventDefault(); goPane(b.getAttribute('data-go')); }
+  });
+  // Show the simulator: its own step for trial clients, the bot tab for paid ones.
+  function showSim() {
+    if (isTrial) { goPane('try'); return; }
+    goPane('bot', true);
+    showSim();
+  }
+  // Setup checklist for paid clients: connect a channel → approve the bot → live.
+  var setupState = { wa: false, meta: false, bot: 'draft' };
+  function paintSetup() {
+    var list = $('[data-setup]'); if (!list) return;
+    var connected = setupState.wa || setupState.meta, approved = setupState.bot === 'approved' || setupState.bot === 'live';
+    var done = { paid: true, connect: connected, approve: approved, live: connected && approved };
+    var now = !connected ? 'connect' : !approved ? 'approve' : '';
+    $$('li', list).forEach(function (li) {
+      var k = li.getAttribute('data-st');
+      li.classList.toggle('is-done', !!done[k]); li.classList.toggle('is-now', k === now);
+    });
+    var t = $('[data-st-connect]');
+    if (t) t.textContent = setupState.wa ? 'واتساب مربوط ✓' : setupState.meta ? 'ماسنجر وإنستغرام مربوطين ✓' : 'امسح رمز الواتساب تحت، أو ابعتلنا طلب ربط صفحاتك.';
+    var ga = $('[data-go-approve]'); if (ga) ga.hidden = approved;
+  }
+  (function () {
+    var ga = $('[data-go-approve]');
+    if (ga) ga.addEventListener('click', function () {
+      goPane('bot', true);
+      var b = $('[data-bot-approve]'); if (b && b.scrollIntoView) { b.scrollIntoView({ behavior: 'smooth', block: 'center' }); b.classList.add('is-pulse'); }
+    });
+  })();
+  // Business info as one question at a time (all fields stay in the same form, so saving is unchanged).
+  var wzReady = false;
+  function setupWizard(form) {
+    if (wzReady) return; wzReady = true;
+    var pages = $$('[data-wz]', form), at = 0, total = pages.length;
+    var prev = $('[data-wz-prev]', form), next = $('[data-wz-next]', form), skip = $('[data-wz-skip]', form), save = $('[data-wz-save]', form);
+    function paint() {
+      var all = form.classList.contains('wz-all');
+      pages.forEach(function (pg, i) { pg.classList.toggle('is-on', all || i === at); });
+      $('[data-wz-fill]', form).style.width = Math.round((at + 1) / total * 100) + '%';
+      $('[data-wz-count]', form).textContent = all ? 'كل الأسئلة' : 'سؤال ' + (at + 1) + ' من ' + total;
+      prev.hidden = all || at === 0;
+      next.hidden = all || at === total - 1; skip.hidden = all || at === total - 1;
+      save.hidden = !(all || at === total - 1);
+      $('[data-wz-all]', form).textContent = all ? 'سؤال سؤال' : 'اعرض كل الأسئلة';
+    }
+    function go(i, keep) {
+      if (!keep && form.elements.business_name.value.trim()) saveForm(form);
+      at = Math.max(0, Math.min(total - 1, i)); paint();
+      var top = $('[data-wz-top]', form); if (top && top.scrollIntoView) top.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var f = pages[at].querySelector('input:not([type=checkbox]),textarea'); if (f && !form.classList.contains('wz-all')) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 250);
+    }
+    next.addEventListener('click', function () {
+      if (at === 0 && !form.elements.business_name.value.trim()) { form.elements.business_name.focus(); $('[data-bot-saved]').textContent = 'اكتب اسم شغلك أول.'; return; }
+      go(at + 1);
+    });
+    skip.addEventListener('click', function () { go(at + 1, true); });
+    prev.addEventListener('click', function () { go(at - 1, true); });
+    $('[data-wz-all]', form).addEventListener('click', function () { form.classList.toggle('wz-all'); paint(); });
+    save.addEventListener('click', function (e) {
+      if (!form.elements.business_name.value.trim()) { e.preventDefault(); go(0, true); form.elements.business_name.focus(); $('[data-bot-saved]').textContent = 'اكتب اسم شغلك أول.'; }
+    });
+    paint();
+  }
+
   function render(u, days) {
     var used = Number(u.conv_used || 0), limit = Number(u.conv_limit || 0);
     var pct = limit > 0 ? Math.min(100, Math.round(used / limit * 100)) : 0;
@@ -268,7 +354,13 @@
       box.appendChild(col);
     });
     show('app');
+    $('[data-steps]').hidden = !trial; $('[data-steps-note]').hidden = !trial; $('[data-tabs]').hidden = trial;
+    var want = (location.hash || '').replace('#', '');
+    if (want === 'bot' && trial) want = 'biz';
+    goPane((trial ? PANES_TRIAL : PANES_PAID).indexOf(want) >= 0 ? want : '', true);
     setupBot(u);
+    setupWizard($('[data-bot-form]'));
+    paintSetup();
     loadFeatures().then(function () {
       setupKb(); applyFollowLock(); setupSimAgents();
       if (!trial) { setupReports(); setupAgents(); setupWidget(); }
@@ -296,17 +388,19 @@
     if (cta && isTrial && (used >= 3 || n <= 0)) {
       var firstShow = cta.hidden;
       cta.hidden = false;
+      $$('[data-steps] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });
       // Point to the offer from inside the chat, where the customer is looking.
       if (firstShow) setTimeout(function () {
         var nb = bubble('note', '👇 عجبك؟ بنشغّله على صفحاتك خلال 48 ساعة. شوف عرض المؤسسين');
         nb.style.cursor = 'pointer'; nb.style.textDecoration = 'underline';
-        nb.addEventListener('click', function () { cta.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+        nb.addEventListener('click', function () { if (isTrial) goPane('launch'); else cta.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
       }, 1200);
       $('[data-trial-cta-title]').textContent = n <= 0 ? 'خلصت ردودك التجريبية. عجبك البوت؟' : 'شفت كيف بيرد؟ 🎉';
     }
   }
 
   function setBotStatus(st) {
+    setupState.bot = st; paintSetup();
     var b = $('[data-bot-status]'); var s = BOT_STATUS[st] || BOT_STATUS.draft;
     b.textContent = s[0]; b.className = 'dash-badge ' + s[1];
   }
@@ -779,7 +873,7 @@
         saveForm(form).then(function (r) {
           if (r.error) { simMsg('ما زبط نحفظ المثال: ' + r.error.message); return; }
           newSession(); demoKey = ex.key;
-          var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showSim();
           playDemo(ex.key);
         });
       });
@@ -815,7 +909,7 @@
         return saveForm(form).then(function (r) {
           if (r.error) { simMsg('ما زبط نحفظ المسودة: ' + r.error.message); return; }
           newSession(); demoKey = '';
-          var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          showSim();
           autoChat(0, 2, 0);
         });
       }).catch(function (err) {
@@ -887,7 +981,7 @@
         readMsg.textContent = 'تمام ✅ قرأنا ملفاتك وعبّينا معلومات شغلك تحت' + (skipped.length ? ' (ما قدرنا نقرأ: ' + skipped.join('، ') + ')' : '') + '. راجعها، وشوف البوت كيف بيرد.';
         $('[data-bot-saved]').textContent = 'عبّيناها من ملفاتك. راجع المعلومات وعدّل إذا في إشي ناقص.';
         newSession(); demoKey = '';
-        var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showSim();
         autoChat(0, 2, 0);
       }).catch(function (err) {
         var m = err && err.message;
@@ -976,7 +1070,7 @@
         if (r.data && r.data.reason === 'subscribe_first') { location.href = '/pricing'; return; }
         if (r.error || !r.data || !r.data.ok) { simMsg('ما زبطت الموافقة. احفظ معلومات شغلك أول، وجرّب كمان مرة.'); return; }
         setBotStatus('approved');
-        simMsg('تمام! وصلتنا موافقتك، ورح نربط البوت بصفحاتك خلال 24 ساعة ونبعتلك لما يشتغل.');
+        simMsg(setupState.wa ? 'تمام! البوت صار شغّال على واتساب، وبيرد على زباينك من هلأ 🎉' : 'تمام! البوت جاهز. اربط واتساب أو صفحاتك من تبويب «التشغيل» وبيبلّش يرد.');
       });
     });
   }
@@ -1604,7 +1698,7 @@
     });
     tr.addEventListener('click', function () {
       simAgent = slot; setupSimAgents(); newSession();
-      var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      showSim();
     });
     d.appendChild(f);
     // This agent's own WhatsApp number
@@ -1676,9 +1770,11 @@
   function waShow(root, j) {
     var badge = $('[data-wa-status]', root), box = $('[data-wa-qr]', root), msg = $('[data-wa-msg]', root), btn = $('[data-wa-connect]', root);
     if (j.state === 'open') {
+      if (root.id === 'whatsapp') { setupState.wa = true; paintSetup(); }
       badge.textContent = 'مربوط' + (j.number ? ' · ' + j.number : ''); badge.className = 'dash-badge is-wa';
       box.hidden = true; btn.textContent = 'اربط رقم ثاني'; btn.setAttribute('data-linked', '1');
-      msg.textContent = 'واتساب مربوط. البوت بيرد على زباينك أول ما توافق عليه من فوق.';
+      var ok = setupState.bot === 'approved' || setupState.bot === 'live';
+      msg.textContent = ok ? 'واتساب مربوط، والبوت بيرد على زباينك ✓' : 'واتساب مربوط ✓ آخر خطوة: جرّب البوت ووافق عليه من تبويب «البوت» عشان يبلّش يرد.';
       if (root._waTimer) { clearInterval(root._waTimer); root._waTimer = null; }
       return true;
     }
@@ -1749,6 +1845,7 @@
   var metaReady = false;
   var META_LABEL = { requested: 'بانتظارنا', in_progress: 'عم نربط', connected: 'مربوط', problem: 'بدنا منك إشي' };
   function paintMeta(row) {
+    setupState.meta = !!(row && row.status === 'connected'); paintSetup();
     var badge = $('[data-meta-status]'), track = $('[data-meta-track]'), steps = $('[data-meta-steps]'), note = $('[data-meta-admin]');
     var ok = $('[data-meta-ok]');
     if (!row) { badge.textContent = 'مش مربوط'; badge.className = 'dash-badge'; track.hidden = true; steps.hidden = false; note.hidden = true; ok.hidden = true; return; }

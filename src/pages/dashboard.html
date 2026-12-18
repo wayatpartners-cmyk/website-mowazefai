@@ -97,7 +97,31 @@ robots: noindex, nofollow
       <button class="btn btn-ghost" type="button" data-signout>تسجيل خروج</button>
     </div>
 
-    <form class="dash-card dash-phone" data-phone-box hidden>
+    <!-- Trial: 3 simple steps. Paid: 4 tabs. dashboard.js shows one pane at a time (data-pane). -->
+    <nav class="dash-steps" data-steps hidden aria-label="خطوات التجربة">
+      <button type="button" data-go="biz"><i>1</i><span>شغلك</span></button>
+      <button type="button" data-go="try"><i>2</i><span>جرّب بوتك</span></button>
+      <button type="button" data-go="launch"><i>3</i><span>شغّله على صفحاتك</span></button>
+    </nav>
+    <p class="dash-steps-note" data-steps-note hidden>عندك <b data-trial-left>10</b> ردود تجريبية ببلاش</p>
+    <nav class="dash-tabs" data-tabs hidden aria-label="أقسام لوحة التحكم">
+      <button type="button" data-go="setup">🚀 التشغيل</button>
+      <button type="button" data-go="bot">🤖 البوت</button>
+      <button type="button" data-go="inbox">💬 المحادثات والعملاء</button>
+      <button type="button" data-go="account">⚙️ حسابك</button>
+    </nav>
+
+    <div class="dash-card setup-card" data-paid-only data-pane="setup">
+      <h3>شغّل بوتك بـ3 خطوات</h3>
+      <ol class="setup-list" data-setup>
+        <li data-st="paid" class="is-done"><i></i><div><b>اشتراكك فعّال</b><span>دفعت، وحسابك جاهز.</span></div></li>
+        <li data-st="connect"><i></i><div><b>اربط واتساب أو ماسنجر وإنستغرام</b><span data-st-connect>امسح رمز الواتساب تحت، أو ابعتلنا طلب ربط صفحاتك.</span></div></li>
+        <li data-st="approve"><i></i><div><b>جرّب البوت ووافق عليه</b><span>البوت ما بيرد على زباينك الحقيقيين إلا بعد ما توافق.</span></div><button class="btn btn-primary" type="button" data-go-approve>جرّب ووافق</button></li>
+        <li data-st="live"><i></i><div><b>البوت شغّال 🎉</b><span>بيرد على زباينك 24 ساعة، وكل زبون مهتم بيوصلك على واتساب.</span></div></li>
+      </ol>
+    </div>
+
+    <form class="dash-card dash-phone" data-phone-box data-pane="launch account" hidden>
       <div>
         <h3>رقم واتساب للتواصل معك 📱</h3>
         <p class="dash-note">عشان نبعتلك لما بوتك يجهز، ونساعدك إذا علقت بإشي. ما بنعطيه لحدا.</p>
@@ -109,7 +133,7 @@ robots: noindex, nofollow
       <span class="dash-note" data-phone-msg role="status"></span>
     </form>
 
-    <details class="dash-card dash-pass" data-pass-box hidden>
+    <details class="dash-card dash-pass" data-pass-box data-pane="launch account" hidden>
       <summary>كلمة السر</summary>
       <p class="dash-note">دخلت برمز على الإيميل. اعمل كلمة سر جديدة عشان تدخل فيها المرة الجاية.</p>
       <form class="dash-inline" data-pass-form>
@@ -119,20 +143,7 @@ robots: noindex, nofollow
       <p class="dash-note" data-pass-msg role="status"></p>
     </details>
 
-    <div class="dash-card dash-trial" data-trial hidden>
-      <h3>أهلاً فيك 👋 خلّينا نشوف بوتك شغّال</h3>
-      <ol class="trial-steps">
-        <li><b>اختار نوع شغلك</b> تحت، وبنعبّيلك مثال جاهز.</li>
-        <li><b>احكي مع البوت</b> كأنك زبون، أو خلّي زبون افتراضي يحكي معه.</li>
-        <li><b>غيّر المعلومات</b> لمعلومات شغلك الحقيقية، وجرّب كمان مرة.</li>
-      </ol>
-      <div class="dash-actions">
-        <a class="btn btn-primary" href="#bot">يلا نبلّش</a>
-        <span class="dash-note">عندك <b data-trial-left>10</b> ردود تجريبية ببلاش. <a href="/pricing#plans">شوف الباقات</a></span>
-      </div>
-    </div>
-
-    <div class="dash-card" data-paid-only>
+    <div class="dash-card" data-paid-only data-pane="setup">
       <div class="dash-usage-top">
         <h3>المحادثات هالشهر</h3>
         <p class="dash-big"><b data-used>0</b> من <span data-limit>0</span></p>
@@ -142,7 +153,7 @@ robots: noindex, nofollow
       <p class="dash-note">المحادثة هي كل رسائل نفس الشخص خلال 24 ساعة. إذا رجع بعد 24 ساعة، بتنحسب محادثة جديدة.</p>
     </div>
 
-    <div class="dash-grid" data-paid-only>
+    <div class="dash-grid" data-paid-only data-pane="account">
       <div class="dash-card">
         <h3>الاشتراك</h3>
         <dl class="dash-dl">
@@ -161,7 +172,7 @@ robots: noindex, nofollow
       </div>
     </div>
 
-    <div class="dash-card" data-paid-only id="leads">
+    <div class="dash-card" data-paid-only data-pane="inbox" id="leads">
       <div class="dash-usage-top">
         <h3>العملاء المحتملين</h3>
         <span class="dash-note" data-leads-count></span>
@@ -170,7 +181,7 @@ robots: noindex, nofollow
       <ul class="leads" data-leads></ul>
     </div>
 
-    <div class="dash-card" data-paid-only id="conversations">
+    <div class="dash-card" data-paid-only data-pane="inbox" id="conversations">
       <div class="dash-usage-top">
         <h3>المحادثات</h3>
         <span class="dash-note" data-threads-count></span>
@@ -194,7 +205,7 @@ robots: noindex, nofollow
     </div>
 
     <!-- Bot setup: business info → simulated chat → approve -->
-    <div class="dash-card" id="bot">
+    <div class="dash-card" id="bot" data-pane="bot biz">
       <div class="dash-usage-top">
         <h3>البوت تبعك</h3>
         <span class="dash-badge" data-bot-status>مسودة</span>
@@ -220,7 +231,7 @@ robots: noindex, nofollow
       <p class="dash-note">بعدها غيّر المعلومات لمعلومات شغلك الحقيقية، وجرّب كمان مرة.</p>
     </div>
 
-    <div class="dash-card dash-sim" data-sim>
+    <div class="dash-card dash-sim" data-sim data-pane="bot try">
       <div class="dash-usage-top">
         <h3>جرّب البوت</h3>
         <div class="sim-top">
@@ -245,6 +256,13 @@ robots: noindex, nofollow
         <button class="btn btn-primary" type="button" data-bot-approve>موافق، شغّل البوت</button>
       </div>
       <p class="dash-note" data-sim-msg role="status"></p>
+      <div class="try-next" data-trial hidden>
+        <button class="btn btn-primary" type="button" data-go="launch">عجبك؟ شغّله على صفحاتك ←</button>
+        <span class="dash-note">أو غيّر معلومات شغلك من خطوة 1 وجرّب كمان مرة.</span>
+      </div>
+    </div>
+
+    <div class="dash-card launch-card" data-trial data-pane="launch" hidden>
       <div class="dash-pay" data-trial-cta hidden>
         <p class="trial-cta-title" data-trial-cta-title>شفت كيف بيرد؟ 🎉</p>
         <p>هاد نفس البوت اللي رح يرد على زباينك الحقيقيين، 24 ساعة، على واتساب وإنستغرام وماسنجر. بنجهّزه على صفحاتك خلال 48 ساعة، وما بيشتغل إلا بعد ما توافق.</p>
@@ -263,9 +281,16 @@ robots: noindex, nofollow
       </div>
     </div>
 
-    <form class="dash-card dash-form" data-bot-form>
+    <form class="dash-card dash-form" data-bot-form data-pane="bot biz">
       <h3>معلومات شغلك</h3>
-      <p class="dash-note">البوت بيجاوب بس من هاي المعلومات. كل ما كانت أوضح، كان الرد أدق.</p>
+      <p class="dash-note">جاوب على كم سؤال بسيط، وكل جواب بيخلّي البوت أشطر. بتقدر تتخطّى أي سؤال وترجعله بعدين.</p>
+      <div class="wz-top" data-wz-top>
+        <div class="wz-bar"><span data-wz-fill></span></div>
+        <div class="wz-meta"><span data-wz-count></span><button class="wz-all-btn" type="button" data-wz-all>اعرض كل الأسئلة</button></div>
+      </div>
+      <section class="wz-page" data-wz="1">
+        <h4 class="wz-q">👋 خلّينا نتعرّف على شغلك</h4>
+        <p class="dash-note wz-hint">اسم محلك أو صفحتك، وشو نوعه، ووين، وكيف بدك البوت يحكي.</p>
       <div class="dash-fields">
         <label>اسم الشغل<input class="field" name="business_name" required maxlength="120"></label>
         <label>نوع الشغل<input class="field" name="business_type" placeholder="عيادة أسنان، متجر ملابس، مطعم…" maxlength="120"></label>
@@ -276,17 +301,41 @@ robots: noindex, nofollow
           </select>
         </label>
       </div>
+      </section>
+      <section class="wz-page" data-wz="2">
+        <h4 class="wz-q">🛍️ شو بتبيع أو بتقدّم؟</h4>
+        <p class="dash-note wz-hint">اكتب كل منتج أو خدمة بسطر. مش لازم يكون مرتب.</p>
       <label>عن الشغل<textarea class="field" name="about" rows="2" placeholder="سطرين عن شغلك وشو بيميّزك" maxlength="1500"></textarea></label>
       <label>الخدمات أو المنتجات<textarea class="field" name="services" rows="4" placeholder="كل خدمة أو منتج بسطر" maxlength="4000"></textarea></label>
+      </section>
+      <section class="wz-page" data-wz="3">
+        <h4 class="wz-q">💰 قديش أسعارك؟</h4>
+        <p class="dash-note wz-hint">أكثر سؤال بيسألوه الزباين. اكتب الأسعار زي ما بتحكيها للزبون.</p>
       <label>الأسعار<textarea class="field" name="prices" rows="4" placeholder="مثلاً: تنظيف أسنان 25 دينار" maxlength="4000"></textarea></label>
+      </section>
+      <section class="wz-page" data-wz="4">
+        <h4 class="wz-q">🕘 إيمتى فاتحين ووين؟</h4>
+        <p class="dash-note wz-hint">ساعات الدوام والعنوان. إذا عندك رابط خريطة حطه.</p>
       <div class="dash-fields">
         <label>ساعات الدوام<textarea class="field" name="hours" rows="2" placeholder="السبت للخميس 10 الصبح لـ 8 المسا" maxlength="600"></textarea></label>
         <label>الموقع والعنوان<textarea class="field" name="location" rows="2" placeholder="المنطقة، الشارع، رابط الخريطة" maxlength="600"></textarea></label>
       </div>
+      </section>
+      <section class="wz-page" data-wz="5">
+        <h4 class="wz-q">🛒 كيف الزبون بيطلب أو بيحجز؟</h4>
+        <p class="dash-note wz-hint">وإذا البوت ما عرف الجواب، لمين يحوّل الزبون؟</p>
       <label>كيف الزبون بيحجز أو بيطلب؟<textarea class="field" name="booking" rows="2" placeholder="رابط حجز، أو الخطوات" maxlength="1500"></textarea></label>
+      <label>لمين يحوّل البوت لما ما يعرف الجواب؟<input class="field" name="handoff_contact" placeholder="الاسم ورقم الواتساب" maxlength="200"></label>
+      </section>
+      <section class="wz-page" data-wz="6">
+        <h4 class="wz-q">❓ أسئلة بتتكرر عليك</h4>
+        <p class="dash-note wz-hint">حط الأسئلة اللي بتنسأل كل يوم وجوابها، وأي قاعدة بدك البوت يلتزم فيها.</p>
       <label>أسئلة متكررة وأجوبتها<textarea class="field" name="faq" rows="5" placeholder="س: في توصيل؟ ج: آه، لكل عمّان بدينارين" maxlength="6000"></textarea></label>
       <label>قواعد خاصة للبوت<textarea class="field" name="rules" rows="3" placeholder="مثلاً: لا تعطي خصومات، وحوّل أي سؤال طبي للدكتور" maxlength="2000"></textarea></label>
-      <label>لمين يحوّل البوت لما ما يعرف الجواب؟<input class="field" name="handoff_contact" placeholder="الاسم ورقم الواتساب" maxlength="200"></label>
+      </section>
+      <section class="wz-page" data-wz="7">
+        <h4 class="wz-q">✨ إضافات (اختياري)</h4>
+        <p class="dash-note wz-hint">حجز المواعيد التلقائي والمتابعات. إذا ما بتحتاجها، تخطّاها.</p>
       <fieldset class="dash-book">
         <legend>حجز المواعيد التلقائي</legend>
         <label class="dash-check"><input type="checkbox" name="booking_enabled"> البوت بيحجز مواعيد بجدولك لحاله</label>
@@ -321,13 +370,19 @@ robots: noindex, nofollow
           </div>
         </div>
       </fieldset>
+      </section>
+      <div class="wz-nav" data-wz-nav>
+        <button class="btn btn-ghost" type="button" data-wz-prev>→ السابق</button>
+        <button class="btn btn-ghost wz-skip" type="button" data-wz-skip>تخطّى</button>
+        <button class="btn btn-primary" type="button" data-wz-next>التالي ←</button>
+      </div>
       <div class="dash-actions">
-        <button class="btn btn-primary" type="submit">احفظ المعلومات</button>
+        <button class="btn btn-primary" type="submit" data-wz-save>احفظ وجرّب البوت</button>
         <span class="dash-note" data-bot-saved role="status"></span>
       </div>
     </form>
 
-    <div class="dash-card" id="catalog">
+    <div class="dash-card" id="catalog" data-pane="bot">
       <div class="dash-usage-top">
         <h3>صور منتجاتك 📸</h3>
         <span class="dash-note" data-cat-count></span>
@@ -350,7 +405,7 @@ robots: noindex, nofollow
       </form>
     </div>
 
-    <div class="dash-card" id="kb">
+    <div class="dash-card" id="kb" data-pane="bot">
       <div class="dash-usage-top">
         <h3>قاعدة المعرفة</h3>
         <span class="dash-note" data-kb-usage></span>
@@ -373,7 +428,7 @@ robots: noindex, nofollow
       <ul class="leads" data-kb-list></ul>
     </div>
 
-    <div class="dash-card" data-paid-only id="reports">
+    <div class="dash-card" data-paid-only data-pane="inbox" id="reports">
       <div class="dash-usage-top">
         <h3>التقارير</h3>
         <div class="seg" data-rep-range hidden role="group" aria-label="الفترة">
@@ -396,14 +451,14 @@ robots: noindex, nofollow
       </div>
     </div>
 
-    <div class="dash-card" data-paid-only id="agents">
+    <div class="dash-card" data-paid-only data-pane="bot" id="agents">
       <h3>الوكلاء والأرقام</h3>
       <p class="dash-note" data-agents-lock hidden>وكيل AI ثاني برقم واتساب ثاني (لفرع ثاني أو قسم ثاني) متوفر بالباقات المخصصة. <a href="wa:مرحبا، بدي وكيل ثاني لفرع ثاني" target="_blank" rel="noopener">احكي معنا</a></p>
       <p class="dash-note" data-agents-note hidden>الوكيل الأول هو البوت اللي فوق. كل وكيل زيادة إله رقم واتساب لحاله، وبياخد كل معلومة بتخليها فاضية من الوكيل الأول. عبّي بس اللي بيختلف (مثلاً العنوان والدوام لفرع ثاني).</p>
       <div data-agents></div>
     </div>
 
-    <div class="dash-card" data-paid-only id="appointments">
+    <div class="dash-card" data-paid-only data-pane="inbox" id="appointments">
       <div class="dash-usage-top">
         <h3>المواعيد الجاية</h3>
         <span class="dash-note" data-appts-count></span>
@@ -412,7 +467,7 @@ robots: noindex, nofollow
       <ul class="leads" data-appts></ul>
     </div>
 
-    <div class="dash-card" data-paid-only id="team">
+    <div class="dash-card" data-paid-only data-pane="account" id="team">
       <h3>فريقك</h3>
       <p class="dash-note">ضيف موظفينك وبيوصلهم إيميل يعملوا فيه كلمة سر. بيشوفوا محادثات واتساب وبيردوا عليها من تطبيق Chatwoot أو من <a href="https://chat.mowazefai.com/app/login" target="_blank" rel="noopener">chat.mowazefai.com</a>. لما موظف يرد على زبون، البوت بيسكت عن هالزبون ساعة.</p>
       <ul class="leads" data-team></ul>
@@ -424,7 +479,7 @@ robots: noindex, nofollow
       <p class="dash-note" data-team-msg role="status"></p>
     </div>
 
-    <div class="dash-card" data-paid-only id="integrations">
+    <div class="dash-card" data-paid-only data-pane="account" id="integrations">
       <h3>التكاملات</h3>
       <div class="int-block">
         <h4>Google Sheets</h4>
@@ -457,7 +512,7 @@ robots: noindex, nofollow
       </form>
     </div>
 
-    <div class="dash-card" data-paid-only id="whatsapp">
+    <div class="dash-card" data-paid-only data-pane="setup" id="whatsapp">
       <div class="dash-usage-top">
         <h3>اربط واتساب</h3>
         <span class="dash-badge" data-wa-status>مش مربوط</span>
@@ -470,7 +525,7 @@ robots: noindex, nofollow
       <p class="dash-note" data-wa-msg role="status"></p>
     </div>
 
-    <div class="dash-card" data-paid-only id="web-widget">
+    <div class="dash-card" data-paid-only data-pane="setup" id="web-widget">
       <h3>البوت على موقعك</h3>
       <p class="dash-note">نفس البوت بيرد على زوار موقعك الإلكتروني: بيجاوب، بيسجّل العملاء المحتملين، وبيحجز مواعيد. انسخ السطر تحت وحطه بموقعك مرة وحدة.</p>
       <form class="dash-form" data-widget-form>
@@ -500,7 +555,7 @@ robots: noindex, nofollow
       </details>
     </div>
 
-    <div class="dash-card" data-paid-only id="meta">
+    <div class="dash-card" data-paid-only data-pane="setup" id="meta">
       <div class="dash-usage-top">
         <h3>اربط فيسبوك ماسنجر وإنستغرام</h3>
         <span class="dash-badge" data-meta-status>مش مربوط</span>
@@ -599,6 +654,54 @@ robots: noindex, nofollow
 </main>
 
 <style>
+/* ---- Layout: steps (trial) and tabs (paid) ---- */
+body:has([data-view="app"]:not([hidden])) .page-hero { display: none; }
+body:has([data-view="app"]:not([hidden])) .dash { padding-top: 28px; }
+.pane-off { display: none !important; }
+.dash-steps { position: sticky; top: calc(var(--header-h, 72px) + 6px); z-index: 20; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 8px; margin: 0 0 8px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px -22px rgba(20,20,22,.4); }
+.dash-steps button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 8px; border: 0; border-radius: 12px; background: transparent; font: inherit; font-weight: 600; color: rgba(20,20,22,.55); cursor: pointer; }
+.dash-steps button i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ink-3); font-style: normal; font-size: .85rem; }
+.dash-steps button[aria-current="step"] { background: #fff1f2; color: var(--accent); }
+.dash-steps button[aria-current="step"] i { background: var(--accent); color: #fff; }
+.dash-steps button.is-done i { background: #16a34a; color: #fff; }
+.dash-steps button.is-ready:not([aria-current="step"]) { animation: mzPulse 1.6s ease-in-out infinite; color: var(--accent); }
+@keyframes mzPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(224,24,47,.0); } 50% { box-shadow: 0 0 0 4px rgba(224,24,47,.18); } }
+.dash-steps-note { text-align: center; margin: 0 0 18px; color: rgba(20,20,22,.6); font-size: .9rem; }
+@media (max-width: 560px) { .dash-steps button { flex-direction: column; gap: 4px; font-size: .78rem; padding: 10px 4px; } }
+.dash-tabs { position: sticky; top: calc(var(--header-h, 72px) + 6px); z-index: 20; display: flex; gap: 6px; overflow-x: auto; padding: 6px; margin: 0 0 20px; background: rgba(255,255,255,.92); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 16px; scrollbar-width: none; }
+.dash-tabs button { flex: 1 0 auto; padding: 11px 14px; border: 0; border-radius: 11px; background: transparent; font: inherit; font-weight: 600; color: rgba(20,20,22,.6); cursor: pointer; white-space: nowrap; }
+.dash-tabs button[aria-current="step"] { background: var(--ink); color: #fff; }
+/* setup checklist */
+.setup-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.setup-list li { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 14px; }
+.setup-list li > div { flex: 1; display: grid; gap: 2px; }
+.setup-list li span { color: rgba(20,20,22,.6); font-size: .9rem; }
+.setup-list li > i { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--line-strong); display: grid; place-items: center; font-style: normal; }
+.setup-list li.is-done > i { background: #16a34a; border-color: #16a34a; }
+.setup-list li.is-done > i::after { content: "✓"; color: #fff; font-weight: 700; }
+.setup-list li.is-now { border-color: var(--accent); background: #fff7f8; }
+.setup-list li.is-now > i { border-color: var(--accent); }
+.setup-list li:not(.is-now) > .btn { display: none; }
+.btn.is-pulse { animation: mzPulse 1.4s ease-in-out 4; }
+/* trial step 2 → 3 */
+.try-next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+.launch-card .dash-pay { margin: 0; }
+/* business info, one question at a time */
+.wz-top { margin: 14px 0 6px; }
+.wz-bar { height: 6px; border-radius: 6px; background: var(--ink-3); overflow: hidden; }
+.wz-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 6px; transition: width .35s var(--ease, ease); }
+.wz-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: .85rem; color: rgba(20,20,22,.6); }
+.wz-all-btn { border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
+.wz-page { display: none; padding: 6px 0 4px; }
+.wz-page.is-on { display: grid; gap: 12px; animation: wzIn .3s ease; }
+.dash-form.wz-all .wz-page { padding-top: 16px; border-top: 1px solid var(--line); }
+@keyframes wzIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.wz-q { margin: 6px 0 0; font-size: 1.2rem; }
+.wz-hint { margin: 0; }
+.wz-nav { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
+.wz-nav [data-wz-next] { margin-inline-start: auto; }
+.wz-skip { color: rgba(20,20,22,.55); }
+
 .dash { padding-bottom: 72px; max-width: 880px; }
 /* ---------- Sign in / create account ---------- */
 .is-auth .page-hero { display: none; }
