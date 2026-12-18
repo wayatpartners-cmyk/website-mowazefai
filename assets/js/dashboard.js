@@ -233,6 +233,7 @@
     var pct = limit > 0 ? Math.min(100, Math.round(used / limit * 100)) : 0;
     var trial = u.status === 'trial';
     try { if (u.client_key) localStorage.setItem('mz_client_key', u.client_key); } catch (e) {}
+    try { localStorage.setItem('mz_has_account', '1'); } catch (e) {}
     isTrial = trial;
     $$('[data-trial]').forEach(function (el) { el.hidden = !trial; });
     $$('[data-paid-only]').forEach(function (el) { el.hidden = trial; });
@@ -1920,6 +1921,11 @@
   var tokenHash = qs.get('token_hash');
   var linkError = qs.get('error_description') || hs.get('error_description') || qs.get('error') || hs.get('error');
   function cleanUrl() { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  // New visitors («جرّبه ببلاش») land on «إنشاء حساب»; people who logged in on this device before see «تسجيل الدخول».
+  var hasAccount = false;
+  try { hasAccount = !!localStorage.getItem('mz_has_account') || !!localStorage.getItem('mz_client_key'); } catch (e) {}
+  if (!hasAccount && !qs.get('start') && !tokenHash) setMode('signup');
+  if (qs.get('login')) { setMode('signin'); cleanUrl(); }
   if (qs.get('start')) {
     setMode('signup');
     try { var obe = JSON.parse(localStorage.getItem('mz_onboard') || 'null'); if (obe && obe.email) loginForm.elements.email.value = obe.email; } catch (e) {}
