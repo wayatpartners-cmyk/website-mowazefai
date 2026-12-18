@@ -138,8 +138,8 @@ $(cat "src/partials/footer.$lang.html")"
 
   # {{i:name}} / {{if:name}} -> sprite icons (if = flipped in RTL)
   page=$(printf '%s\n' "$page" | sed \
-    -e 's|{{i:\([a-z-]*\)}}|<svg aria-hidden="true"><use href="/assets/img/icons.svg?v=${VERSION}#\1"/></svg>|g' \
-    -e 's|{{if:\([a-z-]*\)}}|<svg class="flip" aria-hidden="true"><use href="/assets/img/icons.svg?v=${VERSION}#\1"/></svg>|g')
+    -e 's|{{i:\([a-z-]*\)}}|<svg aria-hidden="true"><use href="/assets/img/icons.svg?v='"$VERSION"'#\1"/></svg>|g' \
+    -e 's|{{if:\([a-z-]*\)}}|<svg class="flip" aria-hidden="true"><use href="/assets/img/icons.svg?v='"$VERSION"'#\1"/></svg>|g')
 
   if [[ "$page" == *"{{"* ]]; then
     echo "ERROR: unreplaced token in $src:" >&2
