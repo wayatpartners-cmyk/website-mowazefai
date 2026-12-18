@@ -294,7 +294,14 @@
     $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); });
     var used = 10 - n, cta = $('[data-trial-cta]');
     if (cta && isTrial && (used >= 3 || n <= 0)) {
+      var firstShow = cta.hidden;
       cta.hidden = false;
+      // Point to the offer from inside the chat, where the customer is looking.
+      if (firstShow) setTimeout(function () {
+        var nb = bubble('note', '👇 عجبك؟ بنشغّله على صفحاتك خلال 48 ساعة. شوف عرض المؤسسين');
+        nb.style.cursor = 'pointer'; nb.style.textDecoration = 'underline';
+        nb.addEventListener('click', function () { cta.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      }, 1200);
       $('[data-trial-cta-title]').textContent = n <= 0 ? 'خلصت ردودك التجريبية. عجبك البوت؟' : 'شفت كيف بيرد؟ 🎉';
     }
   }
