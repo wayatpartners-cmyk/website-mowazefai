@@ -381,6 +381,19 @@ html[lang="en"] .page-hero h1 { line-height: 1.05; letter-spacing: -.035em; }
 .prose p + p { margin-block-start: 14px; }
 .prose ul { list-style: disc; padding-inline-start: 22px; margin-block: 12px; }
 .prose a { text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
+/* blog posts */
+.prose h3 { font-size: 1.2rem; margin-block: 28px 10px; }
+.prose ol { list-style: decimal; padding-inline-start: 22px; margin-block: 12px; }
+.prose li + li { margin-block-start: 6px; }
+.prose strong { color: var(--text); font-weight: 600; }
+.prose .table-wrap { overflow-x: auto; margin-block: 20px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 10px 12px; text-align: start; vertical-align: top; }
+.prose th { background: var(--white); color: var(--text); font-weight: 500; }
+.prose td { color: var(--muted); }
+.prose .chat-sample { margin-block: 20px; padding: 18px 20px; border-inline-start: 3px solid var(--brass); background: var(--white); border-radius: var(--radius); }
+.prose .chat-sample p + p { margin-block-start: 10px; }
+.blog-cta { margin-block-start: 40px; }
 .notfound { text-align: center; }
 .notfound .big { font-size: clamp(6rem, 22vw, 14rem); font-weight: 300; line-height: 1; letter-spacing: -.05em; color: var(--brass); }
 
