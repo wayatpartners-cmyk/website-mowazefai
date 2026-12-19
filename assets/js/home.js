@@ -139,7 +139,7 @@
     var sb;
     getClient().then(function (c) {
       sb = c;
-      return sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + '/dashboard' } });
+      return sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + '/dashboard', data: { phone: phone } } });
     }).then(function (r) {
       var m = (r.error && r.error.message) || '';
       var exists = /already|registered/i.test(m) || (!r.error && r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length);
