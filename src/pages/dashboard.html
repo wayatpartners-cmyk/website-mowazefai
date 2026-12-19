@@ -40,6 +40,10 @@ robots: noindex, nofollow
         <form data-login novalidate>
           <label class="auth-label" for="auth-email">البريد الإلكتروني</label>
           <input class="field auth-input ltr" id="auth-email" type="email" name="email" required autocomplete="email" placeholder="name@example.com">
+          <div data-signup-only hidden>
+            <label class="auth-label" for="auth-phone">رقم واتساب</label>
+            <input class="field auth-input ltr" id="auth-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="0791234567">
+          </div>
           <label class="auth-label auth-label-pass" for="auth-pass">كلمة السر</label>
           <div class="auth-pass">
             <input class="field auth-input ltr" id="auth-pass" type="password" name="password" required autocomplete="current-password">
