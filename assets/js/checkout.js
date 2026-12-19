@@ -56,6 +56,7 @@
     $('[data-co-done]').hidden = false;
     $('[data-co-title]').textContent = 'تم الاشتراك';
     try { if (window.fbq) window.fbq('track', 'Purchase', { value: plan.price, currency: 'JOD' }); } catch (e) {}
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'purchase', { value: plan.price, currency: 'JOD', transaction_id: 'co_' + Date.now(), items: [{ item_id: key, item_name: plan.name, price: plan.price }] }); } catch (e) {}
   }
 
   function fallback() {

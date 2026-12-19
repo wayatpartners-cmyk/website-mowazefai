@@ -157,6 +157,7 @@
         if (r.error) {
           loginMsg(/password/i.test(m) ? 'كلمة السر ضعيفة. اختار كلمة أطول فيها أحرف وأرقام.' : (rateMsg(m) || 'ما زبط نعمل الحساب: ' + m), true); return;
         }
+        ga('sign_up', { method: 'email' });
         if (r.data && r.data.session) return;   // no confirmation needed: signed in already
         codeStep(email, 'signup', 'بعتنالك رمز على إيميلك عشان نتأكد إنه إلك. هاد بس أول مرة، بعدها بتدخل بكلمة السر.');
       });
@@ -404,6 +405,9 @@
     if (!trial) { setupWa(); setupMeta(u.client_id); }
   }
 
+  // GA4 funnel events (site.js loads gtag when GA_ID is set; silent otherwise).
+  function ga(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
+
   // ---- Bot setup: business info (bot_configs) → simulated chat → approve ----
   var SIM_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-sim';
   var BOT_FIELDS = ['business_name', 'business_type', 'city', 'tone', 'about', 'services', 'prices', 'hours', 'location', 'booking', 'faq', 'rules', 'handoff_contact'];
@@ -420,8 +424,10 @@
     if (typeof n !== 'number') return;
     $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); });
     var used = 10 - n, cta = $('[data-trial-cta]');
+    if (isTrial && used >= 1 && !setLeft.first) { setLeft.first = true; ga('trial_first_reply'); }
     if (cta && isTrial && (used >= 3 || n <= 0)) {
       var firstShow = cta.hidden;
+      if (firstShow) ga('trial_engaged', { replies_used: used });
       trialSeen = true; sendFollowup();
       cta.hidden = false;
       $$('[data-nav-trial] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });

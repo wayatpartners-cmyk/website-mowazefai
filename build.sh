@@ -33,7 +33,7 @@ CHECKOUT_SCALE="/checkout?plan=scale"
 META_PIXEL_ID="1147993700942138"   # Meta Pixel ID (digits only). Empty = Pixel not loaded at all.
 META_DOMAIN_VERIFY=""   # Meta Business Manager > Brand safety > Domains > "Meta-tag" code (only the content value). Empty = no tag.
 FOUNDER_SPOTS_LEFT="10"   # عرض المؤسسين: كم مقعد ضايل من 10. لما يصير 0 العرض بيختفي من كل الموقع.
-GA_ID=""           # Google Analytics 4 Measurement ID (G-XXXXXXX). Empty = GA not loaded.
+GA_ID="G-PM88MYMQ9P"         # Google Analytics 4 Measurement ID (G-XXXXXXX). Empty = GA not loaded.
 VERSION="$(date +%Y%m%d%H%M)"
 # Inlined into every page so the stylesheet never blocks first paint (comments and indentation stripped).
 CSS="$(node -e 'process.stdout.write(require("fs").readFileSync("assets/css/site.css","utf8").replace(/\/\*[\s\S]*?\*\//g,"").replace(/^[ \t]+/gm,"").replace(/\n{2,}/g,"\n"))')"
