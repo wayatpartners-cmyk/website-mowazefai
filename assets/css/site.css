@@ -865,3 +865,13 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 .home-plans .cmp-wrap,.home-plans .conv-compare{display:none}
 .home-plans-more{display:none}
 .home-plans .home-plans-more{display:block;text-align:center;margin:22px 0 0}
+/* free tools */
+.gen-form { display: grid; gap: 14px; margin-block-end: 32px; }
+.gen-row { display: grid; gap: 6px; }
+.gen-row label { font-weight: 500; color: var(--text); }
+.gen-row input, .gen-row select { padding: 12px 14px; border: 1px solid var(--line-strong, var(--line)); border-radius: 12px; font: inherit; background: var(--white); color: var(--text); }
+.gen-form .btn { justify-self: start; }
+.gen-out { margin-block-end: 40px; }
+.gen-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); margin-block: 12px; }
+.gen-card h3 { margin-block: 0 6px; font-size: 1rem; }
+.gen-card p { margin-block-end: 10px; color: var(--text); }
