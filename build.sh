@@ -70,7 +70,8 @@ while IFS= read -r -d '' src; do
   nav=$(meta nav "$src")
   robots=$(meta robots "$src"); robots=${robots:-index, follow}
   # alt: none -> Arabic-only page (e.g. blog posts): language switch goes to /en, no "en" hreflang
-  no_alt=0; if [[ "$alt" == "none" ]]; then no_alt=1; alt="/en"; fi
+  # (English-only pages: the switch goes to /, and only the "en" hreflang is kept.)
+  no_alt=0; if [[ "$alt" == "none" ]]; then no_alt=1; if [[ "$path" == /en* ]]; then alt="/"; else alt="/en"; fi; fi
 
   if [[ "$path" == /en* || "$path" == "/404-en" ]]; then
     lang=en; dir=ltr; fonts="$FONTS_EN"; ogl=en_US; ogl_alt=ar_JO; skip="Skip to content"
@@ -129,7 +130,11 @@ $(cat "src/partials/footer.$lang.html")"
   sub page '{{PHONE_TEL}}' "$PHONE_TEL"
   sub page '{{VERSION}}' "$VERSION"
   sub page '{{CSS}}' "$CSS"
-  if (( no_alt )); then sub page "<link rel=\"alternate\" hreflang=\"en\" href=\"$SITE$en_path\">" ""; fi
+  if (( no_alt )) && [[ $lang == ar ]]; then sub page "<link rel=\"alternate\" hreflang=\"en\" href=\"$SITE$en_path\">" ""; fi
+  if (( no_alt )) && [[ $lang == en ]]; then
+    sub page "<link rel=\"alternate\" hreflang=\"ar\" href=\"$SITE$ar_path\">" ""
+    sub page "<link rel=\"alternate\" hreflang=\"x-default\" href=\"$SITE$ar_path\">" ""
+  fi
   [[ -n "$nav" ]] && sub page "data-nav=\"$nav\"" "data-nav=\"$nav\" aria-current=\"page\""
 
   # href="wa:Message text" -> WhatsApp link with the message pre-filled
