@@ -9,7 +9,7 @@
 #   title: ...
 #   description: ...
 #   path: /services/chatbot        (URL of this page)
-#   alt: /en/services/chatbot      (same page in the other language)
+#   alt: /en/services/chatbot      (same page in the other language; "none" = no translation)
 #   robots: noindex                (optional; also keeps it out of the sitemap)
 #   -->
 set -euo pipefail
@@ -69,6 +69,8 @@ while IFS= read -r -d '' src; do
   alt=$(meta alt "$src")
   nav=$(meta nav "$src")
   robots=$(meta robots "$src"); robots=${robots:-index, follow}
+  # alt: none -> Arabic-only page (e.g. blog posts): language switch goes to /en, no "en" hreflang
+  no_alt=0; if [[ "$alt" == "none" ]]; then no_alt=1; alt="/en"; fi
 
   if [[ "$path" == /en* || "$path" == "/404-en" ]]; then
     lang=en; dir=ltr; fonts="$FONTS_EN"; ogl=en_US; ogl_alt=ar_JO; skip="Skip to content"
@@ -127,6 +129,7 @@ $(cat "src/partials/footer.$lang.html")"
   sub page '{{PHONE_TEL}}' "$PHONE_TEL"
   sub page '{{VERSION}}' "$VERSION"
   sub page '{{CSS}}' "$CSS"
+  if (( no_alt )); then sub page "<link rel=\"alternate\" hreflang=\"en\" href=\"$SITE$en_path\">" ""; fi
   [[ -n "$nav" ]] && sub page "data-nav=\"$nav\"" "data-nav=\"$nav\" aria-current=\"page\""
 
   # href="wa:Message text" -> WhatsApp link with the message pre-filled
@@ -158,7 +161,14 @@ $(cat "src/partials/footer.$lang.html")"
   count=$((count + 1))
 
   if [[ "$robots" != *noindex* ]]; then
-    SITEMAP_ENTRIES+="  <url>
+    if (( no_alt )); then
+      SITEMAP_ENTRIES+="  <url>
+    <loc>$SITE$path</loc>
+    <lastmod>$(date +%Y-%m-%d)</lastmod>
+  </url>
+"
+    else
+      SITEMAP_ENTRIES+="  <url>
     <loc>$SITE$path</loc>
     <xhtml:link rel=\"alternate\" hreflang=\"ar\" href=\"$SITE$ar_path\"/>
     <xhtml:link rel=\"alternate\" hreflang=\"en\" href=\"$SITE$en_path\"/>
@@ -166,6 +176,7 @@ $(cat "src/partials/footer.$lang.html")"
     <lastmod>$(date +%Y-%m-%d)</lastmod>
   </url>
 "
+    fi
   fi
 done < <(find src/pages -name '*.html' -print0 | sort -z)
 
