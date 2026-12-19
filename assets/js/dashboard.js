@@ -50,6 +50,7 @@
     $('[data-pass-hint]').hidden = mode !== 'signup';
     $('[data-auth-submit]').textContent = mode === 'signup' ? 'إنشاء الحساب' : 'تسجيل الدخول';
     $('[data-signin-only]').hidden = mode !== 'signin';
+    $$('[data-signup-only]').forEach(function (el) { el.hidden = mode !== 'signup'; });
     authStep('email'); loginMsg('');
   }
   $$('[data-auth-tab]').forEach(function (b) {
@@ -144,9 +145,18 @@
       loginMsg(authMode === 'signup' ? 'كلمة السر لازم تكون 8 أحرف أو أكثر.' : 'اكتب كلمة السر.', true);
       loginForm.elements.password.focus(); return;
     }
+    var phone = '';
+    if (authMode === 'signup' && loginForm.elements.phone) {
+      phone = String(loginForm.elements.phone.value || '').replace(/[^\d+]/g, '');
+      if (phone.replace(/\D/g, '').length < 9) { loginMsg('اكتب رقم واتساب صحيح، مثلاً 0791234567. عليه بنبعتلك رابط التجربة.', true); loginForm.elements.phone.focus(); return; }
+      // Kept for checkPhone() too, so the number is saved even if the account already exists.
+      try { var ob0 = JSON.parse(localStorage.getItem('mz_onboard') || 'null') || {}; ob0.phone = phone; ob0.email = ob0.email || email; ob0.ts = ob0.ts || Date.now(); localStorage.setItem('mz_onboard', JSON.stringify(ob0)); } catch (e) {}
+    }
     var btn = $('[data-auth-submit]'); btn.disabled = true; loginMsg('');
     if (authMode === 'signup') {
-      sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
+      // The phone also rides in the user's metadata: the database saves it on the client row at sign-up,
+      // even when the email is confirmed on another device.
+      sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + '/dashboard', data: { phone: phone } } }).then(function (r) {
         btn.disabled = false;
         var m = (r.error && r.error.message) || '';
         var exists = /already|registered/i.test(m) || (!r.error && r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length);
@@ -157,6 +167,7 @@
         if (r.error) {
           loginMsg(/password/i.test(m) ? 'كلمة السر ضعيفة. اختار كلمة أطول فيها أحرف وأرقام.' : (rateMsg(m) || 'ما زبط نعمل الحساب: ' + m), true); return;
         }
+        ga('sign_up', { method: 'email' });
         if (r.data && r.data.session) return;   // no confirmation needed: signed in already
         codeStep(email, 'signup', 'بعتنالك رمز على إيميلك عشان نتأكد إنه إلك. هاد بس أول مرة، بعدها بتدخل بكلمة السر.');
       });
@@ -404,6 +415,9 @@
     if (!trial) { setupWa(); setupMeta(u.client_id); }
   }
 
+  // GA4 funnel events (site.js loads gtag when GA_ID is set; silent otherwise).
+  function ga(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params || {}); } catch (e) {} }
+
   // ---- Bot setup: business info (bot_configs) → simulated chat → approve ----
   var SIM_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-sim';
   var BOT_FIELDS = ['business_name', 'business_type', 'city', 'tone', 'about', 'services', 'prices', 'hours', 'location', 'booking', 'faq', 'rules', 'handoff_contact'];
@@ -420,8 +434,10 @@
     if (typeof n !== 'number') return;
     $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); });
     var used = 10 - n, cta = $('[data-trial-cta]');
+    if (isTrial && used >= 1 && !setLeft.first) { setLeft.first = true; ga('trial_first_reply'); }
     if (cta && isTrial && (used >= 3 || n <= 0)) {
       var firstShow = cta.hidden;
+      if (firstShow) ga('trial_engaged', { replies_used: used });
       trialSeen = true; sendFollowup();
       cta.hidden = false;
       $$('[data-nav-trial] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });
