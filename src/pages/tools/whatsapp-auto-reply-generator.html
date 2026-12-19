@@ -1,0 +1,90 @@
+<!--
+title: مولّد رسائل الرد التلقائي لواتساب مجاناً: ترحيب وغياب وردود جاهزة لمتجرك | موظف AI
+description: أداة مجانية بالعربي: اكتب اسم شغلك ودوامك، وخذ رسالة ترحيب ورسالة غياب و6 ردود جاهزة لواتساب بزنس، باللهجة الأردنية أو الخليجية. انسخها والصقها.
+path: /tools/whatsapp-auto-reply-generator
+alt: none
+-->
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <ol class="breadcrumbs"><li><a href="/">الرئيسية</a></li><li><a href="/blog">المدونة</a></li><li aria-current="page">مولّد رسائل الرد التلقائي</li></ol>
+    <h1>مولّد رسائل الرد التلقائي لواتساب</h1>
+    <p class="lead">اكتب اسم شغلك ودوامك. بتاخد رسالة ترحيب، ورسالة غياب، و6 ردود جاهزة. انسخها وحطها بواتساب بزنس. مجاناً وبدون تسجيل.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <form class="gen-form prose" id="gen-form" onsubmit="return false">
+      <div class="gen-row"><label for="g-name">اسم شغلك</label><input id="g-name" type="text" placeholder="مثلاً: متجر لمسة" maxlength="60"></div>
+      <div class="gen-row"><label for="g-type">نوع الشغل</label>
+        <select id="g-type">
+          <option value="store">متجر (ملابس، إكسسوارات، هدايا…)</option>
+          <option value="food">حلويات وأكل</option>
+          <option value="clinic">عيادة</option>
+          <option value="salon">صالون أو مركز تجميل</option>
+          <option value="realestate">مكتب عقارات</option>
+          <option value="other">غيره</option>
+        </select></div>
+      <div class="gen-row"><label for="g-from">الدوام من</label><input id="g-from" type="text" value="10 الصبح" maxlength="20"></div>
+      <div class="gen-row"><label for="g-to">لـ</label><input id="g-to" type="text" value="10 بالليل" maxlength="20"></div>
+      <div class="gen-row"><label for="g-dialect">اللهجة</label>
+        <select id="g-dialect"><option value="jo">أردني</option><option value="gulf">خليجي</option></select></div>
+      <button class="btn btn-primary" type="button" id="g-go">طلّعلي الرسائل</button>
+    </form>
+
+    <div class="prose gen-out" id="gen-out" hidden>
+      <h2>رسائلك جاهزة</h2>
+      <p>اكبس «انسخ» جنب أي رسالة. بواتساب بزنس: الإعدادات ← أدوات الأعمال ← رسالة الترحيب أو رسالة الغياب أو الردود السريعة.</p>
+      <div id="gen-list"></div>
+    </div>
+
+    <article class="prose blog-post">
+      <h2>ليش الرسائل الجاهزة مهمة؟</h2>
+      <p>الزبون اللي ما بيلاقي رد، بيروح لغيرك. الرسالة الجاهزة بتقوله إنك موجود، وبتقوله شو يبعت. هيك بتوفّر وقت عليك وعليه.</p>
+      <h2>وين بتوقف؟</h2>
+      <p>الرسالة الجاهزة ثابتة. ما بتجاوب على سؤال السعر، وما بتاخد الطلب. إنت لازم تكون موجود عشان تكمّل. إذا بدك حدا يكمّل المحادثة عنك 24 ساعة، هون بيفرق البوت الذكي.</p>
+      <p>اقرأ كمان: <a href="/blog/whatsapp-ready-replies-for-stores">12 رد جاهز لواتساب متجرك</a> و<a href="/blog/whatsapp-business-auto-reply">الرد التلقائي على واتساب بزنس</a></p>
+    </article>
+    <div class="btn-row blog-cta">
+      <a class="btn btn-primary" href="/dashboard" data-start="tool-reply-generator">خلّي موظف AI يكمّل المحادثة عنك، جرّبه مجاناً</a>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var T={
+    jo:{hi:'أهلاً فيك بـ{n}!',ask:{store:'ابعتلنا صورة القطعة أو اسمها، وبنرد عليك بالسعر والمقاسات.',food:'شو حابب تطلب؟ ابعتلنا الصنف والكمية ووقت الاستلام.',clinic:'بدك تحجز موعد؟ ابعتلنا الخدمة واليوم اللي بناسبك.',salon:'بدك تحجزي موعد؟ ابعتيلنا الخدمة والوقت اللي بناسبك.',realestate:'شو بتدوّر عليه؟ ابعتلنا المنطقة وعدد الغرف والميزانية.',other:'كيف بنقدر نساعدك؟ ابعتلنا سؤالك.'},
+      away:'هلا! دوامنا من {f} لـ{t}. استلمنا رسالتك، وبنرد عليك أول ما نفتح.',
+      r:[['سؤال السعر','سعر [المنتج] [السعر]. بتحب أثبتلك واحد؟'],['التوصيل','منوصل لكل المحافظات. عمّان [السعر]، وباقي المحافظات [السعر]، خلال [المدة].'],['طرق الدفع','بتقدر تدفع [عند الاستلام / كليك / تحويل].'],['تأكيد الطلب','تمام! ابعتلنا الاسم ورقم التلفون والعنوان، ومنثبتلك الطلب.'],['الموقع والدوام','موقعنا [العنوان]، ودوامنا من {f} لـ{t}.'],['زبون زعلان','حقك علينا. ابعتلنا رقم الطلب، وبيتواصل معك [الاسم] خلال ساعة.']]},
+    gulf:{hi:'حياك الله في {n}!',ask:{store:'أرسل لنا صورة المنتج أو اسمه، ونرد عليك بالسعر والمقاسات.',food:'وش حاب تطلب؟ أرسل لنا الصنف والكمية ووقت الاستلام.',clinic:'تبي تحجز موعد؟ أرسل لنا الخدمة واليوم المناسب لك.',salon:'تبين تحجزين موعد؟ أرسلي لنا الخدمة والوقت المناسب.',realestate:'وش تدور؟ أرسل لنا المنطقة وعدد الغرف والميزانية.',other:'كيف نقدر نخدمك؟ أرسل لنا سؤالك.'},
+      away:'هلا والله! دوامنا من {f} إلى {t}. وصلتنا رسالتك، ونرد عليك أول ما نفتح.',
+      r:[['سؤال السعر','سعر [المنتج] [السعر]. تبي أثبت لك واحد؟'],['التوصيل','نوصل لكل المناطق خلال [المدة] أيام عمل، والتوصيل [السعر].'],['طرق الدفع','تقدر تدفع [عند الاستلام / مدى / Apple Pay].'],['تأكيد الطلب','تمام! أرسل لنا الاسم ورقم الجوال والعنوان، ونثبت لك الطلب.'],['الموقع والدوام','موقعنا [العنوان]، ودوامنا من {f} إلى {t}.'],['عميل زعلان','حقك علينا. أرسل لنا رقم الطلب، ويتواصل معك [الاسم] خلال ساعة.']]}
+  };
+  function fill(s,v){return s.replace(/\{n\}/g,v.n).replace(/\{f\}/g,v.f).replace(/\{t\}/g,v.t)}
+  function card(title,text){
+    var d=document.createElement('div');d.className='gen-card';
+    var h=document.createElement('h3');h.textContent=title;
+    var p=document.createElement('p');p.textContent=text;
+    var b=document.createElement('button');b.type='button';b.className='btn btn-ghost btn-sm';b.textContent='انسخ';
+    b.addEventListener('click',function(){
+      var done=function(){b.textContent='انسخت ✓'};
+      if(navigator.clipboard){navigator.clipboard.writeText(text).then(done,done)}else{var t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}
+    });
+    d.appendChild(h);d.appendChild(p);d.appendChild(b);return d;
+  }
+  $('g-go').addEventListener('click',function(){
+    var L=T[$('g-dialect').value],type=$('g-type').value;
+    var v={n:($('g-name').value.trim()||'[اسم شغلك]'),f:($('g-from').value.trim()||'[الساعة]'),t:($('g-to').value.trim()||'[الساعة]')};
+    var list=$('gen-list');list.textContent='';
+    list.appendChild(card('رسالة الترحيب',fill(L.hi,v)+' '+L.ask[type]));
+    list.appendChild(card('رسالة الغياب',fill(L.away,v)));
+    L.r.forEach(function(x){list.appendChild(card(x[0],fill(x[1],v)))});
+    $('gen-out').hidden=false;$('gen-out').scrollIntoView({behavior:'smooth',block:'start'});
+    if(window.gtag){try{gtag('event','tool_generate',{tool:'wa_reply_generator',biz:type})}catch(e){}}
+  });
+})();
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"مولّد رسائل الرد التلقائي لواتساب","url":"https://www.mowazefai.com/tools/whatsapp-auto-reply-generator","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"موظف AI","url":"https://www.mowazefai.com"}}</script>
+</main>
