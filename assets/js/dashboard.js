@@ -2026,14 +2026,25 @@
   }
 
   // ---- Trial follow-up: once the client has seen the bot work and we have their number,
-  // n8n sends them one WhatsApp follow-up. Once per person; failures stay silent. ----
+  // n8n sends them one WhatsApp follow-up, if they consented. Once per person; failures stay silent. ----
   var FOLLOWUP_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/trial-followup';
   var trialSeen = false, userName = '', userPhone = '';
   function sendFollowup() {
-    if (!trialSeen || !isTrial || !userPhone) return;
+    if (!trialSeen || !isTrial || !userPhone || sendFollowup.done) return;
+    sendFollowup.done = true;
+    // Only for people who ticked the consent box and have not unsubscribed. Any doubt = no message.
+    sb.auth.getSession().then(function (r) {
+      var u = r.data && r.data.session && r.data.session.user;
+      if (!u || (u.user_metadata || {}).marketing_consent !== true) return;
+      return sb.from('clients').select('unsubscribed_at').eq('owner_user_id', u.id).limit(1).then(function (c) {
+        var row = !c.error && (c.data || [])[0];
+        if (row && !row.unsubscribed_at) postFollowup();
+      });
+    }).catch(function () {});
+  }
+  function postFollowup() {
     var key = 'mz_followup_sent:' + (userEmail || userPhone);
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, String(Date.now())); } catch (e) {}
-    if (sendFollowup.done) return; sendFollowup.done = true;
     try {
       fetch(FOLLOWUP_URL, {
         method: 'POST',
