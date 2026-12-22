@@ -152,11 +152,13 @@
       // Kept for checkPhone() too, so the number is saved even if the account already exists.
       try { var ob0 = JSON.parse(localStorage.getItem('mz_onboard') || 'null') || {}; ob0.phone = phone; ob0.email = ob0.email || email; ob0.ts = ob0.ts || Date.now(); localStorage.setItem('mz_onboard', JSON.stringify(ob0)); } catch (e) {}
     }
+    // Consent to follow-up email/WhatsApp: only when the person ticks the box (never pre-ticked).
+    var consent = !!(authMode === 'signup' && loginForm.elements.consent && loginForm.elements.consent.checked);
     var btn = $('[data-auth-submit]'); btn.disabled = true; loginMsg('');
     if (authMode === 'signup') {
       // The phone also rides in the user's metadata: the database saves it on the client row at sign-up,
       // even when the email is confirmed on another device.
-      sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + '/dashboard', data: { phone: phone } } }).then(function (r) {
+      sb.auth.signUp({ email: email, password: pass, options: { emailRedirectTo: location.origin + '/dashboard', data: { phone: phone, marketing_consent: consent } } }).then(function (r) {
         btn.disabled = false;
         var m = (r.error && r.error.message) || '';
         var exists = /already|registered/i.test(m) || (!r.error && r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length);
@@ -2080,8 +2082,25 @@
     try { src = JSON.parse(localStorage.getItem('mz_src') || 'null'); } catch (e) {}
     if (src && src.s) sb.rpc('set_my_source', { p_source: src.s, p_campaign: src.c || null }).then(function () {}, function () {});
   }
+  // Saves the sign-up consent box on the client row once (it rides in the user's metadata,
+  // so it works even when the email is confirmed on another device).
+  var consentSent = false;
+  function sendConsent() {
+    if (consentSent) return; consentSent = true;
+    sb.auth.getSession().then(function (r) {
+      var u = r.data && r.data.session && r.data.session.user; if (!u) return;
+      var c = (u.user_metadata || {}).marketing_consent;
+      if (typeof c !== 'boolean') return;
+      var key = 'mz_consent_sent';
+      try { if (localStorage.getItem(key) === u.id) return; } catch (e) {}
+      sb.rpc('set_my_consent', { p_consent: c }).then(function (s) {
+        if (!s.error) { try { localStorage.setItem(key, u.id); } catch (e) {} }
+      }, function () {});
+    }, function () {});
+  }
   function load() {
     sendSource();
+    sendConsent();
     checkPhone();
     sb.from('client_usage').select('*').limit(1).then(function (r) {
       if (r.error) { fail('صار خطأ بتحميل البيانات: ' + r.error.message); return; }

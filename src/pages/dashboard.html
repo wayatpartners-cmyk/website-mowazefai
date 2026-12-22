@@ -43,6 +43,7 @@ robots: noindex, nofollow
           <div data-signup-only hidden>
             <label class="auth-label" for="auth-phone">رقم واتساب</label>
             <input class="field auth-input ltr" id="auth-phone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="0791234567">
+            <label class="dash-check auth-consent"><input type="checkbox" name="consent"> بوافق يوصلني إيميل وواتساب من موظف AI عن حسابي والعروض، وبقدر أوقفهم بأي وقت.</label>
           </div>
           <label class="auth-label auth-label-pass" for="auth-pass">كلمة السر</label>
           <div class="auth-pass">
@@ -984,6 +985,8 @@ body:has([data-view="app"]:not([hidden])) .dash { padding-top: 28px; }
 .dash-book { border: 1px solid rgba(0,0,0,.1); border-radius: 14px; padding: 12px 14px 14px; margin: 16px 0 0; }
 .dash-book legend { font-weight: 700; padding: 0 6px; }
 .dash-check { display: flex !important; align-items: center; gap: 8px; font-weight: 600; }
+.auth-consent { margin-top: 10px; font-weight: 500 !important; font-size: .9em; align-items: flex-start !important; }
+.auth-consent input { margin-top: 3px; flex: none; }
 .wh { display: grid; gap: 6px; margin: 8px 0; }
 .wh-row { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 8px; align-items: center; }
 .wh-row label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; }
