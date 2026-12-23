@@ -36,6 +36,8 @@
     ['فلسطينية ودودة', 'أهلين فيك! كيف بقدر أساعدك؟ 😊'], ['شامية ودودة', 'أهلين! شلون فيني ساعدك؟ 😊'], ['خليجية ودودة', 'هلا وغلا! شلون أقدر أساعدك؟ 😊'],
     ['مصرية ودودة', 'أهلاً بيك! أقدر أساعدك إزاي؟ 😊'], ['فصحى بسيطة', 'أهلاً بك، كيف يمكنني مساعدتك؟'], ['English (friendly)', 'Hi there! How can I help? 😊']];
 
+  var GOALS = [['سعر', '💬 يجاوب عن الأسعار والأسئلة'], ['طلب', '🛒 ياخد الطلبات'], ['حجز', '📅 يحجز المواعيد'], ['مهتم', '🔔 يبعتلي كل زبون مهتم'], ['بيع', '🛍️ يقنع المتردد ويبيع']];
+  var PARTS = ['', 'شغلك', 'معلوماتك', 'البوت تبعك'];
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function hourText(h) {
     h = Number(h); var n = h % 12 || 12;
@@ -52,16 +54,20 @@
     var list = function () { return a.services || []; };
     var shop = function () { return (a.type === 'store' || a.type === 'restaurant') && o.products && !!o.products(); };
     var home = document.querySelector('[data-products-home]'), pcard = document.getElementById('products');
-    function unhost() { if (home && pcard && pcard.parentNode !== home) home.appendChild(pcard); }
+    var trainHome = document.querySelector('[data-train-home]'), train = document.getElementById('train');
+    function unhost() { if (home && pcard && pcard.parentNode !== home) home.appendChild(pcard); if (trainHome && train && train.parentNode !== trainHome) trainHome.appendChild(train); }
     var priced = function () { return list().filter(function (s) { return a.prices && String(a.prices[s] || '').trim(); }); };
 
     // when: is this question relevant? talk: the sample chat shown once it is answered.
     var STEPS = [
-      { id: 'type', kind: 'one', q: 'شو نوع شغلك؟', hint: 'كبسة وحدة، والأسئلة الجاية بتيجي على قد شغلك.',
+      { id: 'type', part: 1, kind: 'one', q: 'شو نوع شغلك؟', hint: 'كبسة وحدة، والأسئلة الجاية بتيجي على قد شغلك.',
         opts: function () { return Object.keys(TYPES).map(function (k) { return [k, TYPES[k].label]; }); } },
-      { id: 'sub', kind: 'one', free: 'أو اكتبه: مثلاً محل ورد', q: function () { return a.type === 'other' ? 'احكيلنا بكلمتين، شو شغلك؟' : 'حلو! أي نوع بالزبط؟'; }, opts: function () { return T().sub; } },
-      { id: 'name', kind: 'text', q: 'شو اسم شغلك؟', hint: 'زي ما الزباين بيعرفوه.', ph: 'مثلاً: متجر لمسة', must: 'اكتب اسم شغلك عشان البوت يعرّف عن حاله فيه.',
+      { id: 'sub', part: 1, kind: 'one', free: 'أو اكتبه: مثلاً محل ورد', q: function () { return a.type === 'other' ? 'احكيلنا بكلمتين، شو شغلك؟' : 'حلو! أي نوع بالزبط؟'; }, opts: function () { return T().sub; } },
+      { id: 'name', part: 1, kind: 'text', q: 'شو اسم شغلك؟', hint: 'زي ما الزباين بيعرفوه.', ph: 'مثلاً: متجر لمسة', must: 'اكتب اسم شغلك عشان البوت يعرّف عن حاله فيه.',
         talk: function () { return ['مرحبا', 'أهلاً وسهلاً، معك ' + a.name + ' 🌷 كيف بقدر أساعدك؟']; } },
+      { id: 'goal', kind: 'many', part: 1, q: 'شو أهم إشي بدك البوت يعمله؟', hint: 'اختار اللي بيلزمك، وعليه بيركّز.', opts: function () { return GOALS.filter(function (g) { return g[0] !== 'حجز' || T().books || a.type === 'restaurant' || a.type === 'other'; }).map(function (g) { return g[1]; }); } },
+      // The client's own link, photos or files: the bot reads them and most questions after this are not needed.
+      { id: 'source', kind: 'source', part: 2, when: function () { return !!train; }, q: 'من وين يتعلّم البوت عن شغلك؟', hint: 'أسرع إشي رابط أو صورة: بيقرأها ويعبّي المعلومات لحاله.' },
       // Shops: the products themselves, one by one, instead of a vague "what do you sell".
       { id: 'products', kind: 'products', when: function () { return shop(); }, q: 'ضيف منتجاتك 🛍️', hint: 'ارفع صورها والبوت بيوصف كل قطعة لحاله، وإنت بس حط السعر. بتقدر تبلّش بـ 3 وتكمّل بعدين.' },
       { id: 'services', kind: 'many', when: function () { return !shop(); }, free: 'ضيف إشي من عندك', q: function () { return T().items; }, hint: 'اختار اللي عندك، وضيف اللي ناقص.', opts: function () { return T().goods[a.sub] || []; },
@@ -90,11 +96,13 @@
         talk: function () { return ['إذا ما ناسبني بقدر أبدّل؟', a.returns + '.']; } },
       { id: 'insurance', kind: 'one', free: 'اكتب أسماء شركات التأمين', when: function () { return a.type === 'clinic'; }, q: 'بتقبلوا تأمين؟', opts: function () { return ['لا، كاش بس', 'آه، بنحكي عن التفاصيل عند الحجز']; },
         talk: function () { return ['بتقبلوا تأمين؟', a.insurance + '.']; } },
-      { id: 'haggle', kind: 'one', q: 'إذا الزبون فاوضك عالسعر؟', hint: 'البوت بيلتزم باللي بتختاره.', opts: function () { return [['firm', '🙂 السعر ثابت'], ['me', '🙋 يحوّله عليّ']]; },
+      { id: 'botname', kind: 'one', part: 3, free: 'أو اكتب اسم من عندك', q: 'شو بدك نسمّي البوت تبعك؟ 🤖', hint: 'هيك بيعرّف عن حاله للزباين.', opts: function () { return ['سارة', 'ليان', 'ليث', 'آدم', ['none', 'بدون اسم']]; },
+        talk: function () { return ['مرحبا', 'أهلاً وسهلاً! ' + (a.botname === 'none' ? 'معك ' + (a.name || 'فريقنا') : 'معك ' + a.botname + (a.name ? ' من ' + a.name : '')) + ' 🌷 كيف بقدر أساعدك؟']; } },
+      { id: 'tone', kind: 'one', part: 3, q: 'كيف بدك إياه يحكي؟', opts: function () { return TONES.map(function (t) { return t[0]; }); },
+        talk: function () { var t = TONES.filter(function (x) { return x[0] === a.tone; })[0]; return t ? ['مرحبا', t[1]] : null; } },
+      { id: 'haggle', kind: 'one', part: 3, q: 'إذا الزبون فاوضه عالسعر؟', hint: 'البوت بيلتزم باللي بتختاره.', opts: function () { return [['firm', '🙂 السعر ثابت'], ['me', '🙋 يحوّله عليّ']]; },
         talk: function () { return ['في مجال بالسعر؟', a.haggle === 'firm' ? 'أسعارنا ثابتة وواضحة للكل 🙏' : 'خليني أوصّلك مع المسؤول وبيرد عليك.']; } },
-      { id: 'handoff', kind: 'text', q: 'لمين نحوّل الزبون إذا البوت ما عرف الجواب؟', ph: 'الاسم ورقم الواتساب' },
-      { id: 'tone', kind: 'one', q: 'آخر سؤال! كيف بدك البوت يحكي؟', opts: function () { return TONES.map(function (t) { return t[0]; }); },
-        talk: function () { var t = TONES.filter(function (x) { return x[0] === a.tone; })[0]; return t ? ['مرحبا', t[1]] : null; } }
+      { id: 'handoff', kind: 'text', part: 3, q: 'آخر سؤال! لمين يحوّل الزبون إذا ما عرف الجواب؟', ph: 'الاسم ورقم الواتساب' }
     ];
     function live() { return STEPS.filter(function (s) { return !s.when || s.when(); }); }
     function answered(s) {
@@ -133,7 +141,10 @@
       if (a.type === 'clinic' && a.insurance) { f.push('س: بتقبلوا تأمين؟ ج: ' + a.insurance + '.'); touched = true; }
       if (touched) set('faq', f.join('\n'));
       var RULES = ['السعر ثابت:', 'إذا الزبون فاوض عالسعر:'];
-      if (a.haggle) set('rules', keep('rules', RULES).concat(a.haggle === 'firm' ? 'السعر ثابت: لا تعطي أي خصم غير مكتوب.' : 'إذا الزبون فاوض عالسعر: لا توعد بخصم، وحوّله للمسؤول.').join('\n'));
+      if (a.haggle) set('rules', form.elements.rules.value.split('\n').filter(function (l) { return l.trim() && !RULES.some(function (p) { return l.indexOf(p) === 0; }); }).concat(a.haggle === 'firm' ? 'السعر ثابت: لا تعطي أي خصم غير مكتوب.' : 'إذا الزبون فاوض عالسعر: لا توعد بخصم، وحوّله للمسؤول.').join('\n'));
+      var line = function (p, v) { set('rules', form.elements.rules.value.split('\n').filter(function (l) { return l.trim() && l.indexOf(p) !== 0; }).concat(v ? [p + ' ' + v] : []).join('\n')); };
+      if (a.botname) line('اسمك:', a.botname === 'none' ? '' : a.botname + '. عرّف عن حالك فيه بأول رسالة بس.');
+      if (a.goal && a.goal.length) line('مهمتك الأساسية:', a.goal.map(function (g) { return g.replace(/^\S+\s/, ''); }).join('، ') + '.');
       if (a.handoff) set('handoff_contact', a.handoff);
       if (T().books && a.autobook) {
         var wh = null;
@@ -157,14 +168,15 @@
     }
 
     // ---- Screen ----
-    var top = el('div', 'qz-top'), bar = el('div', 'qz-bar'), fill = el('span'), pct = el('b', 'qz-pct');
-    bar.appendChild(fill); top.appendChild(bar); top.appendChild(pct);
+    var top = el('div', 'qz-top'), stages = el('ol', 'qz-stages');
+    var bar = el('div', 'qz-bar'), fill = el('span'), pct = el('b', 'qz-pct');
+    bar.appendChild(fill); top.appendChild(stages); top.appendChild(bar); top.appendChild(pct);
     var card = el('div', 'qz-card'), chat = el('div', 'qz-chat'), nav = el('div', 'qz-nav');
     var back = el('button', 'btn btn-ghost', 'السابق'), skip = el('button', 'btn btn-ghost qz-skip', 'تخطّى'), next = el('button', 'btn btn-primary', 'التالي');
-    var tryNow = el('button', 'qz-link', 'بكفّي هيك، جرّب البوت هلأ'), all = el('button', 'qz-link', 'اعرض كل الخانات');
-    [back, skip, next, tryNow, all].forEach(function (b) { b.type = 'button'; });
+    var tryNow = el('button', 'qz-link', 'بكفّي هيك، جرّب البوت هلأ'), all = el('button', 'qz-link', 'اعرض كل الخانات'), demo = el('button', 'qz-link', '▶ شوف مثال أول');
+    [back, skip, next, tryNow, all, demo].forEach(function (b) { b.type = 'button'; });
     nav.appendChild(back); nav.appendChild(skip); nav.appendChild(next);
-    var foot = el('div', 'qz-foot'); foot.appendChild(tryNow); foot.appendChild(all);
+    var foot = el('div', 'qz-foot'); foot.appendChild(tryNow); foot.appendChild(demo); foot.appendChild(all);
     [top, card, nav, status, chat, foot].forEach(function (n) { root.appendChild(n); });
     chat.setAttribute('aria-live', 'polite');
 
@@ -179,8 +191,11 @@
     }
     function paintBar() {
       var ls = live(), n = ls.filter(answered).length, p = Math.round(n / ls.length * 100);
+      var part = ls[at].part || 2; stages.textContent = '';
+      [1, 2, 3].forEach(function (x) { var l = el('li', x < part ? 'is-done' : x === part ? 'is-now' : '', PARTS[x]); if (x === part) l.setAttribute('aria-current', 'step'); stages.appendChild(l); });
       fill.style.width = p + '%'; pct.textContent = 'بوتك جاهز ' + p + '%';
-      tryNow.hidden = !(val('business_name') && (list().length || val('services') || (shop() && o.products().count()))) || at === ls.length - 1;
+      demo.hidden = (ls[at].part || 2) !== 1; all.hidden = !demo.hidden;
+      tryNow.hidden = (ls[at].part || 2) === 1 || !(val('business_name') && (list().length || val('services') || (shop() && o.products().count()))) || at === ls.length - 1;
     }
     function chip(text, on, fn) {
       var b = el('button', 'qz-chip', text); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -233,6 +248,12 @@
           if (!names.length) first = ai;
           s.commit = push;
         }
+      } else if (s.kind === 'source') {
+        [['have', '🔗 عندي رابط أو صور أو PDF'], ['self', '✍️ بجاوب بنفسي']].forEach(function (x) {
+          box.appendChild(chip(x[1], a.source === x[0], function () { a.source = x[0]; if (x[0] === 'self') go(1); else { remember(); paint(false); } }));
+        });
+        card.appendChild(box);
+        if (a.source === 'have') { var th = el('div', 'tr-host'); th.appendChild(train); card.appendChild(th); }
       } else if (s.kind === 'products') {
         var host = el('div', 'pr-host'); host.appendChild(pcard); card.appendChild(host); s.commit = function () { if (o.products().count()) o.products().save(); };
       } else if (s.kind === 'text') {
@@ -304,6 +325,7 @@
     skip.addEventListener('click', function () { var s = live()[at]; s.commit = null; if (at < live().length - 1) at += 1; remember(); paint(true); });
     back.addEventListener('click', function () { go(-1); });
     tryNow.addEventListener('click', finish);
+    demo.addEventListener('click', function () { o.example({ services: /عقار/.test(a.sub) ? 'realestate' : /سياحة/.test(a.sub) ? 'travel' : /تدريب/.test(a.sub) ? 'training' : 'store', other: 'store' }[a.type] || a.type || 'store'); });
     all.addEventListener('click', function () { var s = live()[at]; if (s.commit) s.commit(); persist(); api.close(); o.showAll(); });
     root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !(pcard && pcard.contains(e.target))) { e.preventDefault(); go(1); } });
 

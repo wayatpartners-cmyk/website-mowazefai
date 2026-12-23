@@ -357,6 +357,8 @@
     setupProducts(form);
     quick = window.mzQuick({
       products: function () { return products; },
+      // Watch a ready-made example; the client's own answers are not touched.
+      example: function (key) { newSession(); showSim(); demoKey = key; playDemo(key); },
       form: form, root: $('[data-quick]'), clientId: botClientId,
       clean: function () { clearExample(form); },
       save: function () { demoKey = ''; return saveForm(form); },
@@ -366,7 +368,7 @@
     });
     // Trial clients: the questions come first, the ready-made examples after them.
     var ex = document.getElementById('bot');
-    if (isTrial && ex && ex.parentNode === form.parentNode) { ex.parentNode.insertBefore(form, ex); ex.parentNode.insertBefore($('#train'), form); }
+    if (isTrial && ex && ex.parentNode === form.parentNode) { ex.parentNode.insertBefore(form, ex); ex.parentNode.insertBefore($('[data-train-home]'), form); }
     $('[data-quick-open]').addEventListener('click', function () { showQuick(true); });
   }
   // Review: what the bot learned, what is missing, how it should reply (train-review.js).
@@ -407,8 +409,8 @@
       return out;
     });
   }
-  function showFields() { document.documentElement.classList.remove('mz-quick'); if (quick) quick.close(); $('[data-fields]').hidden = false; }
-  function showQuick(focus) { if (!quick) { showFields(); return; } document.documentElement.classList.add('mz-quick'); $('[data-fields]').hidden = true; quick.open(pickedExample || demoKey, focus); }
+  function showFields() { document.documentElement.classList.remove('mz-quick'); $('[data-form-title]').textContent = 'معلومات شغلك'; if (quick) quick.close(); $('[data-fields]').hidden = false; }
+  function showQuick(focus) { if (!quick) { showFields(); return; } document.documentElement.classList.add('mz-quick'); $('[data-form-title]').textContent = 'خلّينا نجهّز بوتك 🤖'; $('[data-fields]').hidden = true; quick.open(pickedExample || demoKey, focus); }
   // After the saved info loads: real info → all fields; empty or still an example → questions.
   function pickSetupView(form) { if (hasRealInfo(form)) showFields(); else showQuick(false); }
 
@@ -1123,7 +1125,7 @@
         $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         if (custom) custom.hidden = true;
         // Reply choices and learned style stay when more files are read.
-        var kept = form.elements.rules.value.split('\n').filter(function (l) { return /^(طول الرد|الإيموجي|البيع|إذا ما عرفت الجواب|أسلوب صاحب الشغل|مثال من ردودي|السعر ثابت|إذا الزبون فاوض عالسعر):/.test(l); });
+        var kept = form.elements.rules.value.split('\n').filter(function (l) { return /^(اسمك|مهمتك الأساسية|طول الرد|الإيموجي|البيع|إذا ما عرفت الجواب|أسلوب صاحب الشغل|مثال من ردودي|السعر ثابت|إذا الزبون فاوض عالسعر):/.test(l); });
         clearExample(form);
         if (d.rules && kept.length) d.rules = String(d.rules).split('\n').filter(function (l) { return kept.indexOf(l) < 0; }).concat(kept).join('\n');
         fillForm(form, d); showFields();
@@ -1188,10 +1190,8 @@
     if (ob && Date.now() - Number(ob.ts || 0) < 6 * 3600e3) {
       takeOnboardFiles().then(function (files) {
         if (files && files.length) { var rb = $('[data-read-drop]'); if (rb && rb.scrollIntoView) rb.scrollIntoView({ behavior: 'smooth', block: 'center' }); readFiles(files); return; }
-        var map = { store: 'store', clinic: 'clinic', restaurant: 'restaurant', salon: 'salon' };
-        if (ob.type === 'other') { var ob2 = $$('button', types).filter(function (x) { return /شغل ثاني/.test(x.textContent); })[0]; if (ob2) ob2.click(); return; }
-        var ex = map[ob.type] && EXAMPLES.filter(function (x) { return x.key === map[ob.type]; })[0];
-        if (ex) { var btn = $$('button', types).filter(function (x) { return x.textContent === ex.label; })[0]; if (btn) setTimeout(function () { btn.click(); }, 600); }
+        // The business type picked on the homepage: the questions start from there.
+        if (/^(store|clinic|restaurant|salon|other)$/.test(ob.type || '')) { pickedExample = ob.type; if (quick && quick.isOpen()) quick.open(pickedExample); }
       });
     }
     sb.from('bot_configs').select('*').eq('client_id', u.client_id).maybeSingle().then(function (r) {
