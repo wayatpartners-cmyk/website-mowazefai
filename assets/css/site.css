@@ -817,6 +817,12 @@ html.offer-ended .o-off { display: inline; }
 .train-card .path2 { margin: 0 0 18px; }
 @media (min-width: 700px) { .path2 { grid-template-columns: 1fr 1fr; } }
 
+/* ---- Fears and answers ---- */
+.fears-wrap { margin: 40px auto 0; max-width: 1040px; }
+.fears { list-style: none; margin: 16px 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+.fears li { display: grid; gap: 4px; align-content: start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.fears span { color: var(--muted); font-size: .93rem; line-height: 1.6; }
+
 /* ---- Loss calculator ---- */
 .calc { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 960px) { .calc { grid-template-columns: 1.1fr .9fr; gap: 56px; } }
