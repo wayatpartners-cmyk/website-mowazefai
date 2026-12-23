@@ -104,6 +104,7 @@
   function codeStep(email, type, note) {
     loginEmail = email; verifyType = type;
     $('[data-auth-email]').textContent = email;
+    var gm = $('[data-gmail]'); if (gm) gm.hidden = !/@(gmail|googlemail)\.com$/i.test(email);
     $('[data-code-title]').textContent = type === 'signup' ? 'أكّد إيميلك.' : 'اكتب رمز التحقق.';
     boxes.forEach(function (b) { b.value = ''; });
     authStep('code'); loginMsg(note || ''); cooldown();
@@ -111,7 +112,10 @@
   }
   function rateMsg(m) { return /rate|seconds|security/i.test(m) ? 'استنى دقيقة قبل ما تطلب رمز جديد، واستعمل آخر إيميل وصلك.' : ''; }
   // A code to sign in without the password (forgot it, or an account made before passwords).
-  function sendCode(email) {
+  // pass: what the person typed for an account that already exists. Saved only after the code proves the email is theirs.
+  var pendingPass = '';
+  function sendCode(email, note, pass) {
+    pendingPass = pass || '';
     return sb.auth.signInWithOtp({ email: email, options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/dashboard' } }).then(function (r) {
       if (r.error) {
         var m = r.error.message || '';
@@ -121,7 +125,7 @@
         } else loginMsg(rateMsg(m) || 'ما زبط نبعت الرمز: ' + m, true);
         return false;
       }
-      codeStep(email, 'email', 'بعتنالك رمز دخول. بعد ما تدخل، بتقدر تعمل كلمة سر جديدة من لوحتك.');
+      codeStep(email, 'email', note || 'بعتنالك رمز دخول. بعد ما تدخل، بتقدر تعمل كلمة سر جديدة من لوحتك.');
       try { sessionStorage.setItem('mz_set_pass', '1'); } catch (e) {}
       return true;
     });
@@ -163,8 +167,14 @@
         var m = (r.error && r.error.message) || '';
         var exists = /already|registered/i.test(m) || (!r.error && r.data && r.data.user && Array.isArray(r.data.user.identities) && !r.data.user.identities.length);
         if (exists) {
-          setMode('signin'); loginForm.elements.email.value = email;
-          loginMsg('هالإيميل إله حساب. ادخل بكلمة السر، أو اكبس «نسيت كلمة السر؟».', true); return;
+          // Never a dead end: same password → straight in; otherwise a code by email lets them in.
+          btn.disabled = true; loginMsg('هالإيميل إله حساب عنا، عم ندخّلك…');
+          sb.auth.signInWithPassword({ email: email, password: pass }).then(function (s) {
+            if (!s.error) { btn.disabled = false; return; }
+            return sendCode(email, 'هالإيميل إله حساب من قبل 👌 بعتنالك رمز، اكتبه وبتدخل فوراً. وكلمة السر اللي كتبتها هلأ بتصير كلمة سرك.', pass)
+              .then(function () { btn.disabled = false; });
+          }, function () { btn.disabled = false; loginMsg('ما قدرنا نوصل. تأكد من الإنترنت وجرّب كمان مرة.', true); });
+          return;
         }
         if (r.error) {
           loginMsg(/password/i.test(m) ? 'كلمة السر ضعيفة. اختار كلمة أطول فيها أحرف وأرقام.' : (rateMsg(m) || 'ما زبط نعمل الحساب: ' + m), true); return;
@@ -191,7 +201,7 @@
   });
   $('[data-resend]').addEventListener('click', function () {
     if (!loginEmail) return;
-    (verifyType === 'signup' ? resendSignup(loginEmail) : sendCode(loginEmail)).then(function (ok) {
+    (verifyType === 'signup' ? resendSignup(loginEmail) : sendCode(loginEmail, '', pendingPass)).then(function (ok) {
       if (ok) { cooldown(); loginMsg('بعتنالك رمز جديد. استعمل هاد بس.'); }
     });
   });
@@ -206,6 +216,15 @@
       if (r.error) {
         loginMsg('الرمز غلط أو انتهى. تأكد إنه من آخر إيميل وصلك، أو اطلب رمز جديد.', true);
         boxes.forEach(function (b) { b.value = ''; }); boxes[0].focus();
+        return;
+      }
+      if (pendingPass && verifyType === 'email') {
+        var np = pendingPass; pendingPass = '';
+        sb.auth.updateUser({ password: np }).then(function (u) {
+          if (u.error) return;   // the password box on the dashboard stays open for them
+          try { sessionStorage.removeItem('mz_set_pass'); } catch (x) {}
+          $('[data-pass-box]').hidden = true;
+        });
       }
     });
   });
@@ -2208,6 +2227,10 @@
     var verifyEmail = '';
     try { verifyEmail = sessionStorage.getItem('mz_verify') || ''; sessionStorage.removeItem('mz_verify'); } catch (e) {}
     if (verifyEmail) { loginForm.elements.email.value = verifyEmail; codeStep(verifyEmail, 'signup', 'حسابك انعمل. بعتنالك رمز على إيميلك، اكتبه هون وبتكمّل. هاد بس أول مرة.'); }
+    // Homepage sign-up with an email that already has an account: the code gets them in.
+    var codeEmail = '';
+    try { codeEmail = sessionStorage.getItem('mz_code') || ''; sessionStorage.removeItem('mz_code'); } catch (e) {}
+    if (codeEmail && !verifyEmail) { setMode('signin'); loginForm.elements.email.value = codeEmail; sendCode(codeEmail, 'هالإيميل إله حساب من قبل 👌 بعتنالك رمز، اكتبه وبتدخل فوراً.'); }
     cleanUrl();
   }
   function linkFailed() {

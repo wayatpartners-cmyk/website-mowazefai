@@ -148,7 +148,10 @@
         return sb.auth.signInWithPassword({ email: email, password: pass }).then(function (s) {
           if (!s.error) { go('/dashboard'); return; }
           if (/not confirmed/i.test(s.error.message || '')) { try { sessionStorage.setItem('mz_verify', email); } catch (x) {} go('/dashboard?start=1'); return; }
-          fail('هالإيميل إله حساب، بس كلمة السر مش مزبوطة. ادخل من «عندك حساب؟ ادخل» أو اطلب رمز دخول.');
+          // Forgotten password, or an old account without one: the dashboard sends a sign-in code.
+          msg.textContent = 'هالإيميل إله حساب، عم نبعتلك رمز دخول…';
+          try { sessionStorage.setItem('mz_code', email); } catch (x) {}
+          go('/dashboard?start=1');
         });
       }
       if (r.error) {

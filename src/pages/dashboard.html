@@ -60,6 +60,7 @@ robots: noindex, nofollow
       <div data-auth-step="code" hidden>
         <h2 class="auth-title" data-code-title>اكتب رمز التحقق.</h2>
         <p class="auth-sub">بعتنا رمز على <b class="ltr-inline" data-auth-email></b>. إذا ما لقيته، شيّك على الـSpam.</p>
+        <a class="btn btn-ghost auth-gmail" data-gmail href="https://mail.google.com/mail/u/0/#search/in%3Aanywhere+mowazefai" target="_blank" rel="noopener" hidden>📬 افتح Gmail وجيب الرمز</a>
         <form data-code novalidate>
           <div class="otp" data-otp dir="ltr" role="group" aria-label="رمز التحقق"></div>
           <button class="btn btn-primary auth-btn" type="submit">ادخل</button>
@@ -918,6 +919,8 @@ body:has([data-view="app"]:not([hidden])) .dash { padding-top: 28px; }
 .otp { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; }
 .otp input { width: 100%; aspect-ratio: 1 / 1.15; text-align: center; font-size: 1.4rem; font-weight: 700; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; font-family: inherit; padding: 0; }
 .otp input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(255,45,63,.15); }
+.auth-gmail { width: 100%; justify-content: center; margin-bottom: 14px; }
+.auth-gmail[hidden] { display: none; }
 .auth-links { margin-top: 14px; display: flex; gap: 8px; justify-content: center; color: var(--faint); }
 .auth-links button { border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; cursor: pointer; padding: 0; }
 .auth-links button[disabled] { color: var(--faint); text-decoration: none; cursor: default; }
