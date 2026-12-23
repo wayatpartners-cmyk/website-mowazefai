@@ -12,13 +12,11 @@
     launch:  { id: 'plan_s2cHMyvekxJPG', url: 'https://whop.com/aya-academy/mowazef-ai-launch/', key: 'launch', name: 'أساسي',  price: 69,  usd: 97,  per: 'دينار / شهرياً', convs: 600 },
     core:    { id: 'plan_n9EGAWmiGUgcB', url: 'https://whop.com/aya-academy/mowazef-ai-core/',   key: 'core',   name: 'نمو',    price: 119, usd: 168, per: 'دينار / شهرياً', convs: 1350 },
     pro:     { id: 'plan_P7RAa5dLb8ZMk', url: 'https://whop.com/aya-academy/mowazef-ai-pro/',    key: 'pro',    name: 'احترافي', price: 199, usd: 281, per: 'دينار / شهرياً', convs: 2900 },
-    // عرض المؤسسين: نمو بـ 99 دينار، 3 شهور مقدماً. منتج Whop اسمه لازم يحتوي "(core)".
-    founder: { id: 'plan_Gt1y8iqilLZHi', url: 'https://whop.com/aya-academy/mowazef-ai-core/', key: 'core', name: 'نمو · سعر المؤسسين', price: 297, usd: 419, per: 'دينار / 3 شهور (99 بالشهر)', convs: 1350 }
+    // عرض المؤسسين: نمو بـ 99 دينار بالشهر، بعد تجربة 7 أيام ببلاش (الرابط بتبعته آية للزبون). منتج Whop اسمه لازم يحتوي "(core)".
+    founder: { id: 'plan_vuj2qfeSjYsfo', url: 'https://whop.com/checkout/plan_vuj2qfeSjYsfo', key: 'core', name: 'نمو · سعر المؤسسين', price: 99, usd: 140, per: 'دينار / شهرياً', convs: 1350 }
   };
   var $ = function (s) { return document.querySelector(s); };
   var q = new URLSearchParams(location.search);
-  // عرض المؤسسين صار 7 أيام ببلاش عن طريق واتساب. الروابط القديمة ما بتقبض 297 دينار.
-  if (q.get('plan') === 'founder' && !q.get('status')) { location.replace('/pricing#plans'); return; }
   var key = PLANS[q.get('plan')] ? q.get('plan') : 'core';
   var plan = PLANS[key];
   // Set by the dashboard: ties this payment to the account the customer tried the bot on.
@@ -35,7 +33,7 @@
   $('[data-co-price]').textContent = String(plan.price);
   var per = $('[data-co-per]'); if (per) per.textContent = plan.per;
   $('[data-co-convs]').textContent = plan.convs.toLocaleString('en-US') + ' محادثة بالشهر' + (key === 'founder' ? ' · السعر مثبّت طول ما إنت مشترك' : '');
-  var usdNote = document.createElement('p'); usdNote.className = 'co-usd'; usdNote.textContent = 'الدفع بيتم بالدولار: $' + plan.usd + ' (يعادل ' + plan.price + ' دينار)' + (key === 'founder' ? ' كل 3 شهور' : ' بالشهر') + '.'; usdNote.style.cssText = 'font-size:.85rem;color:rgba(0,0,0,.6);margin:6px 0 0'; $('[data-co-convs]').after(usdNote);
+  var usdNote = document.createElement('p'); usdNote.className = 'co-usd'; usdNote.textContent = 'الدفع بيتم بالدولار: $' + plan.usd + ' (يعادل ' + plan.price + ' دينار)' + ' بالشهر' + '.'; usdNote.style.cssText = 'font-size:.85rem;color:rgba(0,0,0,.6);margin:6px 0 0'; $('[data-co-convs]').after(usdNote);
   if (plan.url) $('[data-co-fallback-link]').href = plan.url; else { $('[data-co-fallback-link]').remove(); var w0 = $('[data-co-wa]'); if (w0) { w0.className = 'btn btn-primary btn-block'; w0.style.marginTop = '0'; } }
   var wa = $('[data-co-wa]');
   if (wa) wa.href = wa.href.replace(/text=[^&]*/, 'text=' + encodeURIComponent('مرحبا، بدي أشترك بباقة ' + plan.name + ' (' + plan.price + ' ' + plan.per + ')'));

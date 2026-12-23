@@ -2,7 +2,7 @@
 // الموقع بيقرأه وبيحدّث العدّاد لحاله، ولما يصير 0 العرض بيختفي.
 // إذا Whop ما رد، بيرجع null والموقع بيضل على الرقم المكتوب بـ build.sh.
 // Vercel env: WHOP_API_KEY (نفس المفتاح اللي بيستخدمه whop-webhook).
-const FOUNDER_PLAN = 'plan_Gt1y8iqilLZHi';
+const FOUNDER_PLAN = 'plan_vuj2qfeSjYsfo';
 const TOTAL = 10;
 
 export async function GET() {
