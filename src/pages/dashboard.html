@@ -296,25 +296,34 @@ robots: noindex, nofollow
     <div class="dash-card launch-card" data-trial data-pane="launch" hidden>
       <div class="dash-pay" data-trial-cta hidden>
         <p class="trial-cta-title" data-trial-cta-title>شفت كيف بيرد؟ 🎉</p>
-        <p>شغّله على رقم الواتساب تبعك اليوم. أول دفعة <b>69 دينار</b>، بدون رسوم تأسيس وبدون عقد.</p>
-        <div class="dash-actions">
-          <a class="btn btn-primary" href="/checkout?plan=launch" data-buy="launch">ابدأ بـ 69 دينار</a>
-          <a class="btn btn-ghost" href="wa:مرحبا، جربت البوت وعندي سؤال قبل ما أشترك" target="_blank" rel="noopener">عندي سؤال، احكي معنا</a>
+        <div class="lc-chat" data-lc-chat aria-live="polite">
+          <p class="b">جاهز أبلّش شغل<span data-lc-biz></span>! 💪 في إشي مخوّفك؟ اسألني 👇</p>
         </div>
-        <ul class="fears">
-          <li><b>«خايف أدفع كثير»</b><span>أول دفعة 69 دينار بس، يعني حوالي 2.3 دينار باليوم. ما في رسوم تأسيس.</span></li>
-          <li><b>«خايف يخبّص مع زبايني»</b><span>ما بيرد على حدا قبل ما تجرّبه وتوافق عليه بنفسك.</span></li>
-          <li><b>«خايف أخسر رقمي»</b><span>بيشتغل على نفس رقمك. وأول ما ترد إنت على زبون، البوت بيسكت عنه.</span></li>
-          <li><b>«خايف أعلق فيه»</b><span>بدون عقد، وبتلغي بأي وقت قبل التجديد.</span></li>
-          <li><b>«ما بفهم بالتقنية»</b><span>بتحط رابط أو صورة، وبتمسح رمز من واتساب. هاد كل إشي.</span></li>
-        </ul>
-        <div class="trial-offer" data-founder>
-          <b>عندك ضغط رسائل أكثر؟ عرض المؤسسين<span class="fl-count"> · ضايل <span data-fl>{{FOUNDER_LEFT}}</span> من 10</span><span class="fl-fresh"> · أول 10 عملاء بس</span></b>
-          <span>باقة نمو بـ <b>99 دينار</b> بالشهر بدل 119، مثبّتة طول ما إنت مشترك، وبيحجز المواعيد كمان. بتدفع 3 شهور مقدماً: 297 دينار. <a href="/checkout?plan=founder">احجز مكانك</a></span>
+        <div class="lc-chips" data-lc-chips>
+          <button type="button" class="qz-chip" data-fear="غالي عليّ؟" data-answer="69 دينار بالشهر، يعني حوالي 2.3 دينار باليوم. بدون رسوم تأسيس.">💸 غالي عليّ؟</button>
+          <button type="button" class="qz-chip" data-fear="بلكي خبّصت مع زبايني؟" data-answer="ما برد على ولا زبون قبل ما تجرّبني وتوافق عليّ بنفسك 🤝">😬 بلكي خبّصت؟</button>
+          <button type="button" class="qz-chip" data-fear="بضيع رقمي؟" data-answer="لا، بشتغل على نفس رقمك. وأول ما ترد إنت على زبون، بسكت أنا.">📱 ورقمي؟</button>
+          <button type="button" class="qz-chip" data-fear="وإذا ما عجبتني؟" data-answer="بدون عقد. بتلغي بأي وقت قبل التجديد 👋">🔒 بعلق فيك؟</button>
+          <button type="button" class="qz-chip" data-fear="صعب التركيب؟" data-answer="بتمسح رمز من واتساب، وببلّش. هاد كل إشي ⚡">🤓 صعب التركيب؟</button>
         </div>
-        <p class="dash-note"><a href="/pricing#plans">قارن كل الباقات</a></p>
+        <a class="btn btn-primary lc-buy" href="/checkout?plan=launch">يلا نبلّش · 69 دينار</a>
+        <p class="lc-more"><a href="wa:مرحبا، جربت البوت وعندي سؤال قبل ما أشترك" target="_blank" rel="noopener">احكي مع آية</a> · <a href="/pricing#plans">كل الباقات</a><span data-founder> · <a href="/checkout?plan=founder">عرض المؤسسين: نمو بـ 99 بدل 119</a> (3 شهور مقدماً: 297 دينار)</span></p>
         <p class="dash-note">ادفع بنفس الإيميل اللي داخل فيه (<span data-email></span>)، وبيتحوّل حسابك لحاله.</p>
-        <style>.launch-card .trial-offer a, .launch-card .dash-note a { color: var(--accent); font-weight: 600; text-decoration: underline; } .trial-offer { display: grid; gap: 4px; margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: #fff1f2; border: 1px solid rgba(224,24,47,.25); } .trial-offer > b { color: var(--accent); }</style>
+        <style>
+.lc-chat { display: flex; flex-direction: column; gap: 8px; height: 210px; overflow-y: auto; padding: 14px; border-radius: 14px; background: #efeae2; scroll-behavior: smooth; }
+.lc-chat p { margin: 0; max-width: 84%; padding: 9px 13px; border-radius: 14px; line-height: 1.55; animation: lcPop .3s var(--ease); }
+.lc-chat .c { background: #d9fdd3; align-self: flex-start; }
+.lc-chat .b { background: #fff; align-self: flex-end; }
+.lc-chat .is-typing { color: var(--faint); letter-spacing: 2px; }
+@keyframes lcPop { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
+.lc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.lc-chips .qz-chip { min-height: 44px; padding: 8px 14px; border-radius: 999px; font-size: .92rem; }
+.lc-chips .qz-chip.is-used { opacity: .45; }
+.lc-buy { width: 100%; justify-content: center; font-size: 1.1rem; }
+.launch-card .lc-more { margin: 12px 0 0; text-align: center; font-size: .9rem; color: var(--muted); line-height: 1.8; }
+.lc-more a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+@media (prefers-reduced-motion: reduce) { .lc-chat p { animation: none; } }
+.trial-offer { display: grid; gap: 4px; margin: 12px 0; padding: 12px 14px; border-radius: 14px; background: #fff1f2; border: 1px solid rgba(224,24,47,.25); } .trial-offer > b { color: var(--accent); }</style>
       </div>
     </div>
 

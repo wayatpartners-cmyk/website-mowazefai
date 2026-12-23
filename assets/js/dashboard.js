@@ -245,7 +245,7 @@
   // ---- Layout: trial = 3 steps (biz → try → launch); paid = 4 tabs (setup, bot, inbox, account) ----
   var PANES_TRIAL = ['biz', 'try', 'launch'], PANES_PAID = ['overview', 'bot', 'connect', 'inbox', 'leads', 'account'], curPane = '';
   var PANE_TITLES = { overview: 'نظرة عامة', bot: 'البوت', connect: 'الربط', inbox: 'المحادثات', leads: 'العملاء المحتملين', account: 'الحساب والباقة',
-    biz: '1 · شغلك', 'try': '2 · جرّب بوتك', launch: '3 · شغّله على صفحاتك' };
+    biz: '1 · شغلك', 'try': '2 · جرّب بوتك', launch: '3 · شغّله' };
   function goPane(p, noScroll) {
     var list = isTrial ? PANES_TRIAL : PANES_PAID;
     if (list.indexOf(p) < 0) p = list[0];
@@ -258,7 +258,7 @@
     if (isTrial) {
       var at = list.indexOf(p);
       $$('[data-nav-trial] button').forEach(function (b) { b.classList.toggle('is-done', list.indexOf(b.getAttribute('data-go')) < at); });
-      if (p === 'launch') { var c = $('[data-trial-cta]'); if (c) c.hidden = false; }
+      if (p === 'launch') { var c = $('[data-trial-cta]'); if (c) c.hidden = false; paintLaunch(); }
     }
     try { history.replaceState(null, '', location.pathname + '#' + p); } catch (e) {}
     if (!noScroll) { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); } }
@@ -267,6 +267,26 @@
     var b = e.target.closest && e.target.closest('[data-go]');
     if (b) { e.preventDefault(); goPane(b.getAttribute('data-go')); }
   });
+  // Launch step: the bot itself answers what worries the client. Prepared answers, no tokens.
+  function paintLaunch() {
+    var f = $('[data-bot-form]'), n = f ? f.elements.business_name.value.trim() : '', b = $('[data-lc-biz]');
+    if (b) b.textContent = n && exampleFields(f).indexOf('business_name') < 0 ? ' عند ' + n : '';
+  }
+  (function () {
+    var chat = $('[data-lc-chat]'), box = $('[data-lc-chips]'), busy = false, asked = 0; if (!chat) return;
+    function add(cls, text) { var p = document.createElement('p'); p.className = cls; p.textContent = text; chat.appendChild(p); chat.scrollTop = chat.scrollHeight; return p; }
+    $$('[data-fear]', box).forEach(function (c) {
+      c.addEventListener('click', function () {
+        if (busy) return; busy = true;
+        add('c', c.getAttribute('data-fear')); ga('launch_fear', { fear: c.getAttribute('data-fear') });
+        var t = add('b is-typing', '•••');
+        setTimeout(function () {
+          t.remove(); add('b', c.getAttribute('data-answer')); c.classList.add('is-used'); busy = false;
+          if (++asked === 2) setTimeout(function () { add('b', 'ارتحت؟ يلا نبلّش 🚀'); }, 900);
+        }, 750);
+      });
+    });
+  })();
   // Show the simulator: its own step for trial clients, the bot tab for paid ones.
   function showSim() {
     if (isTrial) { goPane('try'); return; }
