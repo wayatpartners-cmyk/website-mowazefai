@@ -519,6 +519,15 @@ html.js .cta-band[data-reveal].is-in { clip-path: inset(0 0 0 0 round 28px); }
 .demo-grid { display: grid; gap: 48px; align-items: center; }
 @media (min-width: 1000px) { .demo-grid { grid-template-columns: 1fr minmax(0, 440px); gap: 80px; } }
 .demo-copy .btn-row { margin-block-start: 28px; }
+.demo-phone { scroll-margin-top: calc(var(--header-h) + 12px); }
+@media (max-width: 999px) {
+.demo-grid { gap: 18px; }
+.demo-copy { display: contents; }
+.demo-copy > * { margin-block: 0; }
+.demo-phone { order: 1; }
+.demo-copy > .btn-row { order: 2; justify-content: center; }
+.demo-copy > .rdemo-rail { order: 3; }
+}
 .demo-types { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 28px; }
 .demo-type { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); font-size: .95rem; transition: background-color .2s, color .2s, border-color .2s; }
 .demo-type:hover { color: var(--text); border-color: var(--accent); }
@@ -753,6 +762,12 @@ html.offer-ended .o-off { display: inline; }
 .hu-ok { align-self: center; font-size: .85rem; font-weight: 600; color: #0f5e33; background: #e7f8ee; border-radius: 999px; padding: 5px 12px; }
 .how-cta { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
 .how-cta span { color: var(--faint); font-size: .9rem; }
+.path2 { list-style: none; margin: 18px auto 0; padding: 0; display: grid; gap: 10px; max-width: 720px; text-align: start; }
+.path2 li { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.path2 li:first-child { border-color: var(--accent); }
+.path2 span { color: var(--muted); font-size: .92rem; }
+.train-card .path2 { margin: 0 0 18px; }
+@media (min-width: 700px) { .path2 { grid-template-columns: 1fr 1fr; } }
 .calc { display: grid; gap: 32px; align-items: center; }
 @media (min-width: 960px) { .calc { grid-template-columns: 1.1fr .9fr; gap: 56px; } }
 .calc-inputs { margin-top: 28px; display: grid; gap: 22px; }
@@ -820,7 +835,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 .gen-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); margin-block: 12px; }
 .gen-card h3 { margin-block: 0 6px; font-size: 1rem; }
 .gen-card p { margin-block-end: 10px; color: var(--text); }</style>
-<script src="/assets/js/site.js?v=202612220108" defer></script>
+<script src="/assets/js/site.js?v=202612240040" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="290 291 499 499"><path pathLength="1" d="M297 782V540A242 242 0 1 1 539 782Z"/><path pathLength="1" d="M539 387C539 467 612 540 692 540C612 540 539 613 539 693C539 613 466 540 386 540C466 540 539 467 539 387Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
@@ -828,7 +843,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 <a class="topbar" href="/pricing#plans" data-founder><b>عرض المؤسسين</b> أول 10 عملاء: باقة نمو بـ 99 دينار مثبّتة + التأسيس ببلاش<span class="fl-count"> · ضايل <span data-fl>10</span></span> <span>احجز مكانك</span></a>
 <header class="site-header">
   <div class="container nav">
-    <a class="logo" href="/" aria-label="موظف AI — شات بوت ووكيل صوتي ذكي"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612220108#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
+    <a class="logo" href="/" aria-label="موظف AI — شات بوت بالذكاء الاصطناعي"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240040#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
     <nav class="nav-links" aria-label="القائمة الرئيسية">
       <a href="/#demo" data-nav="demo">شوفه شغّال</a>
       <a href="/#how" data-nav="how">كيف بيشتغل</a>
@@ -863,7 +878,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
     <h1>بوت حجز مواعيد للعيادات في الأردن على واتساب وإنستغرام</h1>
     <p class="lead">موظفة الاستقبال بالعيادة بتتعامل مع المرضى الموجودين، والتلفون، والرسائل بنفس الوقت. شات بوت العيادات من موظف AI بيستلم رسائل واتساب وإنستغرام: بيجاوب عن الخدمات والدوام، بيحجز الموعد بالوقت المتاح، وبيذكّر المريض قبل الموعد، بدون ما يضيع حجز لأنه ما حدا رد.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://wa.me/96265236672?text=مرحبا،%20بدي%20أعرف%20أكثر%20عن%20شات%20بوت%20حجز%20المواعيد%20للعيادة" data-wa="lp-clinic-hero" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612220108#whatsapp"/></svg> احكي معنا على واتساب</a>
+      <a class="btn btn-primary" href="https://wa.me/96265236672?text=مرحبا،%20بدي%20أعرف%20أكثر%20عن%20شات%20بوت%20حجز%20المواعيد%20للعيادة" data-wa="lp-clinic-hero" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240040#whatsapp"/></svg> احكي معنا على واتساب</a>
       <a class="btn btn-ghost" href="/dashboard" data-start="lp-clinic-hero">جرّب البوت مجاناً</a>
     </div>
   </div>
@@ -934,7 +949,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
   <div class="container split">
     <div class="section-head">
       <h2 class="h2">كم بيكلّف بوت حجز المواعيد للعيادة؟</h2>
-      <p class="lead">حجز المواعيد بالجدول موجود بباقة <strong>نمو</strong>: <span data-founder>99 دينار بالشهر بسعر المؤسسين لأول 10 عملاء (بدل 119)، والتأسيس ببلاش،</span><span class="founder-off">119 دينار بالشهر،</span> وفيها 1,350 محادثة بالشهر، وبنجهّز البوت على صفحات عيادتك خلال 48 ساعة.</p>
+      <p class="lead">حجز المواعيد بالجدول موجود بباقة <strong>نمو</strong>: <span data-founder>99 دينار بالشهر بسعر المؤسسين لأول 10 عملاء (بدل 119)، والتأسيس ببلاش،</span><span class="founder-off">119 دينار بالشهر،</span> وفيها 1,350 محادثة بالشهر، وبتشغّله على واتساب العيادة بمسح رمز QR.</p>
       <div class="btn-row">
         <a class="btn btn-primary" href="/checkout?plan=founder" data-start="lp-clinic-price" data-founder>احجز مكانك بسعر المؤسسين</a>
         <a class="btn btn-primary founder-off" href="/checkout?plan=core" data-start="lp-clinic-price">اشترك بباقة نمو</a>
@@ -958,7 +973,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
       <details><summary>شو بصير إذا المريض بدو يحكي مع موظفة الاستقبال؟</summary><div class="answer"><p>بأي لحظة بيقدر يطلب موظف، والبوت بيحوّل المحادثة للفريق مع ملخص عن طلب المريض.</p></div></details>
       <details><summary>بحتاج أغيّر نظام العيادة الحالي؟</summary><div class="answer"><p>غالباً لا. بنحاول نربط البوت بالنظام الموجود، وإذا ما كان ممكن نقترح حل بسيط بدون ما نوقف شغل العيادة.</p></div></details>
       <details><summary>كم سعر بوت حجز المواعيد للعيادة؟</summary><div class="answer"><p>حجز المواعيد موجود بباقة نمو بـ 119 دينار بالشهر، وفيها 1,350 محادثة بالشهر. وبتقدر تجرّب البوت ببلاش قبل ما تشترك.</p></div></details>
-      <details><summary>كم بياخد وقت لحد ما يشتغل البوت بالعيادة؟</summary><div class="answer"><p>بباقة نمو بنجهّزه على صفحات عيادتك خلال 48 ساعة، وما بيشتغل على صفحاتك إلا بعد ما تجرّبه وتوافق على ردوده.</p></div></details>
+      <details><summary>كم بياخد وقت لحد ما يشتغل البوت بالعيادة؟</summary><div class="answer"><p>واتساب خلال دقايق بمسح رمز QR، وفيسبوك وإنستغرام خلال 48 ساعة. وما بيرد على مرضاك إلا بعد ما تجرّبه وتوافق على ردوده.</p></div></details>
     </div>
   </div>
 </section>
@@ -968,7 +983,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
     <h2>خلّي حجوزات عيادتك ما توقف بعد الدوام</h2>
     <p>احكيلنا عن عيادتك وطريقة الحجز الحالية، وبنقترح عليك سيناريو البوت المناسب.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://wa.me/96265236672?text=مرحبا،%20بدي%20شات%20بوت%20حجز%20مواعيد%20لعيادتي" data-wa="lp-clinic-cta" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612220108#whatsapp"/></svg> احكي معنا على واتساب</a>
+      <a class="btn btn-primary" href="https://wa.me/96265236672?text=مرحبا،%20بدي%20شات%20بوت%20حجز%20مواعيد%20لعيادتي" data-wa="lp-clinic-cta" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240040#whatsapp"/></svg> احكي معنا على واتساب</a>
       <a class="btn btn-ghost" href="/dashboard" data-start="lp-clinic-cta">جرّب البوت مجاناً</a>
     </div>
   </div>
@@ -979,7 +994,6 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
     <div class="section-head"><h2 class="h2">حلول مرتبطة</h2></div>
     <div class="related">
       <a href="/blog/clinic-whatsapp-booking-bot"><strong>دليل حجز المواعيد على واتساب</strong><span>كيف بيحجز البوت، شو ما لازم يعمل، وكم بيكلّف.</span></a>
-      <a href="/ai-voice-agent"><strong>وكيل صوتي للعيادات</strong><span>بيرد على مكالمات المرضى وبيحجز بالصوت.</span></a>
       <a href="/whatsapp-chatbot-jordan"><strong>شات بوت واتساب للشركات</strong><span>رد آلي ذكي مربوط بالـ CRM.</span></a>
       <a href="/services/automation"><strong>أتمتة سير العمل</strong><span>تذكيرات وتقارير ومتابعات تلقائية.</span></a>
     </div>
@@ -1007,7 +1021,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
     { "@type": "Question", "name": "شو بصير إذا المريض بدو يحكي مع موظفة الاستقبال؟", "acceptedAnswer": { "@type": "Answer", "text": "بأي لحظة بيقدر يطلب موظف، والبوت بيحوّل المحادثة للفريق مع ملخص عن طلب المريض." } },
     { "@type": "Question", "name": "بحتاج أغيّر نظام العيادة الحالي؟", "acceptedAnswer": { "@type": "Answer", "text": "غالباً لا. بنحاول نربط البوت بالنظام الموجود، وإذا ما كان ممكن نقترح حل بسيط بدون ما نوقف شغل العيادة." } },
     { "@type": "Question", "name": "كم سعر بوت حجز المواعيد للعيادة؟", "acceptedAnswer": { "@type": "Answer", "text": "حجز المواعيد موجود بباقة نمو بـ 119 دينار بالشهر، وفيها 1,350 محادثة بالشهر. وبتقدر تجرّب البوت ببلاش قبل ما تشترك." } },
-    { "@type": "Question", "name": "كم بياخد وقت لحد ما يشتغل البوت بالعيادة؟", "acceptedAnswer": { "@type": "Answer", "text": "بباقة نمو بنجهّزه على صفحات عيادتك خلال 48 ساعة، وما بيشتغل على صفحاتك إلا بعد ما تجرّبه وتوافق على ردوده." } }
+    { "@type": "Question", "name": "كم بياخد وقت لحد ما يشتغل البوت بالعيادة؟", "acceptedAnswer": { "@type": "Answer", "text": "واتساب خلال دقايق بمسح رمز QR، وفيسبوك وإنستغرام خلال 48 ساعة. وما بيرد على مرضاك إلا بعد ما تجرّبه وتوافق على ردوده." } }
   ]
 },{
   "@context": "https://schema.org",
@@ -1022,10 +1036,10 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="logo" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612220108#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
-        <p>بنبني شات بوت ووكيل صوتي ذكاء اصطناعي مخصص لكل شركة، مربوط بالـ CRM وأنظمتك، مع أتمتة سير العمل. من عمّان للأردن والخليج.</p>
+        <a class="logo" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240040#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
+        <p>بنبني شات بوت ذكاء اصطناعي مخصص لكل شركة، مربوط بالـ CRM وأنظمتك، مع أتمتة سير العمل. من عمّان للأردن والخليج.</p>
         <div class="social">
-          <a href="https://www.linkedin.com/in/aya-al-zboun/" target="_blank" rel="noopener" aria-label="لينكدإن آية الزبون"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612220108#linkedin"/></svg></a>
+          <a href="https://www.linkedin.com/in/aya-al-zboun/" target="_blank" rel="noopener" aria-label="لينكدإن آية الزبون"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240040#linkedin"/></svg></a>
         </div>
         <!-- لإضافة إنستغرام أو فيسبوك: انسخي سطر <a> فوق وحطي الرابط الحقيقي. لا تتركي <a> بدون href. -->
       </div>
@@ -1033,7 +1047,6 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
         <p class="footer-h">الخدمات</p>
         <ul>
           <li><a href="/services/chatbot">شات بوت مخصص</a></li>
-          <li><a href="/#usecases">وكيل صوتي للمكالمات</a></li>
           <li><a href="/#integrations">تكاملات CRM</a></li>
           <li><a href="/services/automation">أتمتة سير العمل</a></li>
         </ul>
@@ -1071,14 +1084,14 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
     <div class="footer-mark" aria-hidden="true">MOWAZEFAI</div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> موظف AI. جميع الحقوق محفوظة.</span>
-      <span><a href="/whatsapp-chatbot-jordan">شات بوت واتساب للشركات في الأردن</a> · <a href="/instagram-store-bot">رد تلقائي على إنستغرام للمتاجر</a> · <a href="/clinic-chatbot">شات بوت للعيادات وحجز المواعيد</a> · <a href="/real-estate-chatbot">بوت لمكاتب العقارات</a> · <a href="/tools/whatsapp-auto-reply-generator">مولّد رسائل الرد التلقائي</a> · <a href="/ai-voice-agent">وكيل صوتي ذكي للرد على المكالمات</a></span>
+      <span><a href="/whatsapp-chatbot-jordan">شات بوت واتساب للشركات في الأردن</a> · <a href="/instagram-store-bot">رد تلقائي على إنستغرام للمتاجر</a> · <a href="/clinic-chatbot">شات بوت للعيادات وحجز المواعيد</a> · <a href="/real-estate-chatbot">بوت لمكاتب العقارات</a> · <a href="/tools/whatsapp-auto-reply-generator">مولّد رسائل الرد التلقائي</a></span>
       <a href="/terms">الشروط والاسترجاع</a>
       <a href="/privacy">سياسة الخصوصية</a>
     </div>
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="floating" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612220108#whatsapp"/></svg><span>راسلنا على واتساب</span></a>
+<a class="wa-float" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="floating" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240040#whatsapp"/></svg><span>راسلنا على واتساب</span></a>
 
 <script type="application/ld+json">
 {
@@ -1090,13 +1103,13 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
   "url": "https://www.mowazefai.com/",
   "logo": "https://www.mowazefai.com/assets/img/logo-512.png",
   "image": "https://www.mowazefai.com/assets/img/og-ar.jpg",
-  "description": "شات بوت ووكيل صوتي بالذكاء الاصطناعي مخصص لكل شركة، مع تكاملات CRM وأتمتة سير العمل، من عمّان، الأردن.",
+  "description": "شات بوت بالذكاء الاصطناعي مخصص لكل شركة، مع تكاملات CRM وأتمتة سير العمل، من عمّان، الأردن.",
   "email": "info@mowazefai.com",
   "telephone": "+96265236672",
   "address": { "@type": "PostalAddress", "addressLocality": "Amman", "addressRegion": "Amman Governorate", "addressCountry": "JO" },
   "areaServed": [{ "@type": "Country", "name": "Jordan" }, { "@type": "City", "name": "Amman" }, { "@type": "Country", "name": "United Arab Emirates" }, { "@type": "Country", "name": "Saudi Arabia" }],
   "priceRange": "$$",
-  "knowsAbout": ["شات بوت ذكاء اصطناعي", "وكيل صوتي", "تكامل CRM", "شات بوت واتساب", "أتمتة الأعمال", "AI chatbot", "AI voice agent", "CRM integration"],
+  "knowsAbout": ["شات بوت ذكاء اصطناعي", "تكامل CRM", "شات بوت واتساب", "أتمتة الأعمال", "AI chatbot", "CRM integration"],
   "founder": { "@type": "Person", "name": "آية الزبون", "alternateName": "Aya Al-Zboun" },
   "knowsLanguage": ["ar", "en"],
   "sameAs": ["https://www.instagram.com/mowazef.ai/", "https://www.linkedin.com/in/aya-al-zboun/"]

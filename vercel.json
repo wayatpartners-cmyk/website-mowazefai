@@ -5,6 +5,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/ai-voice-agent", "destination": "/", "permanent": false },
+    { "source": "/en/ai-voice-agent", "destination": "/en", "permanent": false },
+    { "source": "/blog/arabic-ai-voice-agent", "destination": "/blog", "permanent": false },
     { "source": "/index", "destination": "/", "permanent": true },
     { "source": "/services/business-websites", "destination": "/services/chatbot", "permanent": true },
     { "source": "/en/services/business-websites", "destination": "/en/services/chatbot", "permanent": true },

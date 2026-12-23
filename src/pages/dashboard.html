@@ -119,7 +119,7 @@ robots: noindex, nofollow
       </div>
       <div class="app-plan app-plan--trial" data-trial hidden>
         <b>تجربة مجانية</b>
-        <span>ضايلك <b data-trial-left>10</b> ردود ببلاش</span>
+        <span>ضايلك <b data-trial-left>20</b> رد ببلاش</span>
         <button class="btn btn-primary" type="button" data-go="launch">شغّله على صفحاتك</button>
       </div>
       <a class="app-link" href="wa:مرحبا، عندي سؤال عن لوحة العميل" target="_blank" rel="noopener">{{i:help}}<span>مساعدة على واتساب</span></a>
@@ -248,7 +248,7 @@ robots: noindex, nofollow
         <h3>البوت تبعك</h3>
         <span class="dash-badge" data-bot-status>مسودة</span>
       </div>
-      <p><b>شو نوع شغلك؟</b> اختار، وبنعبّيلك مثال جاهز وبتشوف فوراً كيف البوت بيرد على زبون.</p>
+      <p><b>شوف مثال جاهز.</b> اختار شغل قريب من شغلك وتفرّج كيف البوت بيرد على زبون.</p>
       <div class="biz-types" data-biz-types role="group" aria-label="نوع الشغل"></div>
       <form class="biz-custom" data-biz-custom hidden>
         <label class="auth-label" for="biz-desc">شو شغلك؟ اكتبه بكلمتين، وبنكتبلك مسودة كاملة عنه.</label>
@@ -258,15 +258,7 @@ robots: noindex, nofollow
         </div>
         <p class="dash-note" data-biz-custom-msg role="status"></p>
       </form>
-      <div class="biz-read" data-read-drop>
-        <div class="biz-read-txt">
-          <b>⚡ أو أسرع: ارفع معلومات شغلك</b>
-          <span>صورة المنيو أو قائمة الأسعار، كتالوج، بروشور، صور منتجاتك، أو ملف PDF أو Word أو Excel. البوت بيقرأهم وبيعبّي كل المعلومات تحت لحاله.</span>
-        </div>
-        <label class="btn btn-primary biz-read-btn">📎 ارفع صور أو ملفات<input type="file" data-read-file multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md" hidden></label>
-        <p class="dash-note biz-read-msg" data-read-msg role="status"></p>
-      </div>
-      <p class="dash-note">بعدها غيّر المعلومات لمعلومات شغلك الحقيقية، وجرّب كمان مرة.</p>
+      <p class="dash-note">المثال للفرجة بس. البوت تبعك بيجاوب من معلومات شغلك إنت.</p>
     </div>
 
     <div class="dash-card dash-sim" data-sim data-pane="bot try">
@@ -279,6 +271,7 @@ robots: noindex, nofollow
         </div>
       </div>
       <p class="dash-note">هاي محاكاة بنفس البوت اللي رح يرد على زباينك، وما بتنخصم من باقتك.</p>
+      <p class="dash-note" data-trial hidden>ضايلك <b data-trial-left>20</b> رد ببلاش. بعد الاشتراك نفس البوت بيرد على رقم الواتساب تبعك وعلى إنستغرام وفيسبوك.</p>
       <div class="sim-chat" data-sim-chat aria-live="polite"></div>
       <p class="demo-cap" data-demo-cap aria-live="polite"></p>
       <div class="demo-rail">
@@ -296,14 +289,14 @@ robots: noindex, nofollow
       <p class="dash-note" data-sim-msg role="status"></p>
       <div class="try-next" data-trial hidden>
         <button class="btn btn-primary" type="button" data-go="launch">عجبك؟ شغّله على صفحاتك ←</button>
-        <span class="dash-note">أو غيّر معلومات شغلك من خطوة 1 وجرّب كمان مرة.</span>
+        <button class="btn btn-ghost" type="button" data-go="biz">جرّبه على معلومات شغلي</button>
       </div>
     </div>
 
     <div class="dash-card launch-card" data-trial data-pane="launch" hidden>
       <div class="dash-pay" data-trial-cta hidden>
         <p class="trial-cta-title" data-trial-cta-title>شفت كيف بيرد؟ 🎉</p>
-        <p>هاد نفس البوت اللي رح يرد على زباينك الحقيقيين، 24 ساعة، على واتساب وإنستغرام وماسنجر. بنجهّزه على صفحاتك خلال 48 ساعة، وما بيشتغل إلا بعد ما توافق.</p>
+        <p>هاد نفس البوت اللي رح يرد على زباينك الحقيقيين، 24 ساعة، على واتساب وإنستغرام وماسنجر. بعد الاشتراك بتمسح رمز QR وبيشتغل على واتساب تبعك خلال دقايق، وفيسبوك وإنستغرام خلال 48 ساعة. وما بيرد إلا بعد ما توافق.</p>
         <div class="trial-offer" data-founder>
           <b>عرض المؤسسين<span class="fl-count"> · ضايل <span data-fl>{{FOUNDER_LEFT}}</span> من 10</span><span class="fl-fresh"> · أول 10 عملاء بس</span></b>
           <span>باقة نمو بـ <b>99 دينار</b> بالشهر بدل 119، مثبّتة طول ما إنت مشترك. بتدفع 3 شهور مقدماً (297 دينار) والتأسيس ببلاش.</span>
@@ -319,13 +312,24 @@ robots: noindex, nofollow
       </div>
     </div>
 
+    <div class="dash-card train-card" id="train" data-pane="bot biz" data-read-drop>
+      <div data-trial hidden><ol class="path2"><li><b>هلأ، ببلاش</b><span>تجربة سريعة من معلومات شغلك: 20 رد جوّا الموقع، بدون بطاقة.</span></li><li><b>بعد الاشتراك</b><span>نفس البوت بيشتغل على رقم الواتساب تبعك، وعلى إنستغرام وفيسبوك.</span></li></ol></div>
+      <h3>خلّي البوت يتدرّب لحاله ⚡</h3>
+      <p class="dash-note">حط رابط موقعك أو متجرك، أو ارفع صورة المنيو والأسعار. البوت بيقرأها وبيتعلّم شغلك خلال أقل من دقيقة، وبتجرّبه فوراً.</p>
+      <form class="dash-inline" data-link-form novalidate>
+        <input class="field" name="url" dir="ltr" inputmode="url" autocomplete="url" maxlength="300" placeholder="www.mystore.com" aria-label="رابط موقعك أو متجرك">
+        <button class="btn btn-primary" type="submit">درّبه من الرابط</button>
+      </form>
+      <label class="btn btn-ghost biz-read-btn">📎 ارفع صور أو ملفات<input type="file" data-read-file multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md" hidden></label>
+      <p class="dash-note biz-read-msg" data-read-msg role="status"></p>
+      <p class="dash-note train-or">ما عندك رابط ولا ملف؟ جاوب على كم سؤال سريع تحت 👇</p>
+    </div>
+
     <form class="dash-card dash-form" data-bot-form data-pane="bot biz">
       <h3>معلومات شغلك</h3>
-      <p class="dash-note">جاوب على كم سؤال بسيط، وكل جواب بيخلّي البوت أشطر. بتقدر تتخطّى أي سؤال وترجعله بعدين.</p>
-      <div class="wz-top" data-wz-top>
-        <div class="wz-bar"><span data-wz-fill></span></div>
-        <div class="wz-meta"><span data-wz-count></span><button class="wz-all-btn" type="button" data-wz-all>اعرض كل الأسئلة</button></div>
-      </div>
+      <div class="qz" data-quick hidden></div>
+      <div data-fields hidden>
+      <p class="dash-note">كل المعلومات اللي البوت بيجاوب منها. <button class="qz-link" type="button" data-quick-open>بفضّل سؤال سؤال</button></p>
       <section class="wz-page" data-wz="1">
         <h4 class="wz-q">👋 خلّينا نتعرّف على شغلك</h4>
         <p class="dash-note wz-hint">اسم محلك أو صفحتك، وشو نوعه، ووين، وكيف بدك البوت يحكي.</p>
@@ -409,14 +413,10 @@ robots: noindex, nofollow
         </div>
       </fieldset>
       </section>
-      <div class="wz-nav" data-wz-nav>
-        <button class="btn btn-ghost" type="button" data-wz-prev>→ السابق</button>
-        <button class="btn btn-ghost wz-skip" type="button" data-wz-skip>تخطّى</button>
-        <button class="btn btn-primary" type="button" data-wz-next>التالي ←</button>
-      </div>
       <div class="dash-actions">
-        <button class="btn btn-primary" type="submit" data-wz-save>احفظ وجرّب البوت</button>
+        <button class="btn btn-primary" type="submit" data-wz-save>احفظ المعلومات</button>
         <span class="dash-note" data-bot-saved role="status"></span>
+      </div>
       </div>
     </form>
 
@@ -825,21 +825,48 @@ body:has([data-view="app"]:not([hidden])) .dash { padding-top: 28px; }
 /* trial step 2 → 3 */
 .try-next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
 .launch-card .dash-pay { margin: 0; }
-/* business info, one question at a time */
-.wz-top { margin: 14px 0 6px; }
-.wz-bar { height: 6px; border-radius: 6px; background: var(--ink-3); overflow: hidden; }
-.wz-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 6px; transition: width .35s var(--ease, ease); }
-.wz-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: .85rem; color: rgba(20,20,22,.6); }
-.wz-all-btn { border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; }
-.wz-page { display: none; padding: 6px 0 4px; }
-.wz-page.is-on { display: grid; gap: 12px; animation: wzIn .3s ease; }
-.dash-form.wz-all .wz-page { padding-top: 16px; border-top: 1px solid var(--line); }
-@keyframes wzIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.train-card { border-color: var(--accent) !important; }
+.train-card .biz-read-btn { margin-top: 10px; }
+.train-card.is-over { background: #fff5f6; }
+.train-card .biz-read-msg:empty { display: none; }
+.train-card.is-busy .btn { opacity: .5; pointer-events: none; }
+/* business info: all fields */
+.wz-page { display: grid; gap: 12px; padding: 16px 0 4px; border-top: 1px solid var(--line); margin-top: 14px; }
 .wz-q { margin: 6px 0 0; font-size: 1.2rem; }
 .wz-hint { margin: 0; }
-.wz-nav { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
-.wz-nav [data-wz-next] { margin-inline-start: auto; }
-.wz-skip { color: rgba(20,20,22,.55); }
+/* business info: quick questions (quick-setup.js) */
+.qz-link { border: 0; background: none; padding: 8px 0; font: inherit; font-size: .9rem; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.qz-top { display: flex; align-items: center; gap: 12px; margin: 8px 0 18px; }
+.qz-bar { flex: 1; height: 8px; border-radius: 8px; background: var(--ink-3); overflow: hidden; }
+.qz-bar span { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 8px; transition: width .4s var(--ease); }
+.qz-pct { font-size: .85rem; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qz-card { min-height: 190px; display: grid; gap: 14px; align-content: start; }
+.qz-card.is-in { animation: qzIn .28s var(--ease); }
+@keyframes qzIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+.qz-q { margin: 0; font-size: clamp(1.25rem, 4.6vw, 1.5rem); line-height: 1.4; outline: none; }
+.qz-card .dash-note { margin: -8px 0 0; }
+.qz-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+.qz-chip { min-height: 48px; padding: 10px 18px; border: 1.5px solid var(--line-strong); border-radius: 14px; background: #fff; font: inherit; color: var(--text); cursor: pointer; transition: border-color .15s, background-color .15s, color .15s; }
+.qz-chip:hover { border-color: var(--accent); }
+.qz-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.qz-chip:focus-visible, .qz-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.qz-cur .qz-chip { min-height: 40px; padding: 6px 14px; font-size: .9rem; }
+.qz-add { display: flex; gap: 8px; }
+.qz-add .field { flex: 1; min-width: 0; }
+.dash-form .qz-price { display: grid; grid-template-columns: 1fr minmax(110px, 40%); align-items: center; gap: 12px; margin: 0; }
+.qz-hours { display: flex; align-items: center; gap: 10px; }
+.qz-nav { display: flex; gap: 8px; margin-top: 18px; }
+.qz-nav .btn-primary { margin-inline-start: auto; }
+.qz-nav [hidden], .qz-foot [hidden], .qz-chat[hidden] { display: none; }
+.qz-status { min-height: 1.5em; margin: 8px 0 0; font-size: .85rem; color: var(--muted); }
+.qz-chat { display: grid; gap: 6px; margin-top: 6px; padding: 12px; border-radius: 14px; background: #efeae2; }
+.qz-chat small { color: #5b564e; text-align: center; }
+.qz-chat p { margin: 0; max-width: 82%; padding: 8px 12px; border-radius: 12px; line-height: 1.55; overflow-wrap: anywhere; }
+.qz-chat .c { background: #d9fdd3; justify-self: start; }
+.qz-chat .b { background: #fff; justify-self: end; }
+.qz-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; margin-top: 10px; }
+@media (max-width: 480px) { .qz-nav .btn { padding-inline: 16px; } }
+@media (prefers-reduced-motion: reduce) { .qz-card.is-in { animation: none; } .qz-bar span { transition: none; } }
 
 .dash { padding-bottom: 72px; max-width: 880px; }
 /* ---------- Sign in / create account ---------- */
@@ -1136,4 +1163,5 @@ body:has([data-view="app"]:not([hidden])) .dash { padding-top: 28px; }
 .dash-phone h3 { margin: 0 0 4px; }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
+<script src="/assets/js/quick-setup.js?v={{VERSION}}" defer></script>
 <script src="/assets/js/dashboard.js?v={{VERSION}}" defer></script>

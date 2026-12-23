@@ -281,6 +281,11 @@
     next();
   }
 
+  // Bring the conversation on screen if the visitor picked a business while it was out of view.
+  function showPhone() {
+    var r = chat.getBoundingClientRect();
+    if (r.top < 60 || r.bottom > window.innerHeight) chat.parentNode.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
   function setSound(on) {
     sound = !!on;
     if (!sound) stopAudio();
@@ -288,7 +293,7 @@
   }
   TYPES.forEach(function (t, i) {
     var b = el('button', 'demo-type', t[1]); b.type = 'button'; b.setAttribute('role', 'tab');
-    b.addEventListener('click', function () { auto = false; setSound(true); play(i); });
+    b.addEventListener('click', function () { auto = false; setSound(true); play(i); showPhone(); });
     tabs.appendChild(b);
   });
   if (soundBtn) soundBtn.addEventListener('click', function () { setSound(!sound); });

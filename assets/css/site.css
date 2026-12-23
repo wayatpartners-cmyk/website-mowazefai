@@ -539,6 +539,16 @@ html[dir="rtl"] .crm-row { transform: translateX(14px); }
 .demo-grid { display: grid; gap: 48px; align-items: center; }
 @media (min-width: 1000px) { .demo-grid { grid-template-columns: 1fr minmax(0, 440px); gap: 80px; } }
 .demo-copy .btn-row { margin-block-start: 28px; }
+.demo-phone { scroll-margin-top: calc(var(--header-h) + 12px); }
+/* Phones and tablets: title, business type, the conversation, then what the bot did. */
+@media (max-width: 999px) {
+  .demo-grid { gap: 18px; }
+  .demo-copy { display: contents; }
+  .demo-copy > * { margin-block: 0; }
+  .demo-phone { order: 1; }
+  .demo-copy > .btn-row { order: 2; justify-content: center; }
+  .demo-copy > .rdemo-rail { order: 3; }
+}
 .demo-types { display: flex; flex-wrap: wrap; gap: 10px; margin-block-start: 28px; }
 .demo-type { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--muted); font-size: .95rem; transition: background-color .2s, color .2s, border-color .2s; }
 .demo-type:hover { color: var(--text); border-color: var(--accent); }
@@ -798,6 +808,14 @@ html.offer-ended .o-off { display: inline; }
 .hu-ok { align-self: center; font-size: .85rem; font-weight: 600; color: #0f5e33; background: #e7f8ee; border-radius: 999px; padding: 5px 12px; }
 .how-cta { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; }
 .how-cta span { color: var(--faint); font-size: .9rem; }
+
+/* ---- Now free → after subscribing ---- */
+.path2 { list-style: none; margin: 18px auto 0; padding: 0; display: grid; gap: 10px; max-width: 720px; text-align: start; }
+.path2 li { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+.path2 li:first-child { border-color: var(--accent); }
+.path2 span { color: var(--muted); font-size: .92rem; }
+.train-card .path2 { margin: 0 0 18px; }
+@media (min-width: 700px) { .path2 { grid-template-columns: 1fr 1fr; } }
 
 /* ---- Loss calculator ---- */
 .calc { display: grid; gap: 32px; align-items: center; }

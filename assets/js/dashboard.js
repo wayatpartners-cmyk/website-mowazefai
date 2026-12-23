@@ -44,7 +44,7 @@
     $$('[data-auth-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-auth-tab') === mode ? 'true' : 'false'); });
     $('[data-auth-title]').textContent = mode === 'signup' ? 'أنشئ حسابك.' : 'أهلاً فيك من جديد.';
     $('[data-auth-sub]').textContent = mode === 'signup'
-      ? 'جرّب بوت بيحكي عن شغلك إنت بأقل من دقيقة: 10 ردود ببلاش، بدون بطاقة.'
+      ? 'جرّب بوت بيحكي عن شغلك إنت بأقل من دقيقة: 20 رد ببلاش، بدون بطاقة.'
       : 'ادخل بإيميلك وكلمة السر.';
     loginForm.elements.password.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
     $('[data-pass-hint]').hidden = mode !== 'signup';
@@ -271,7 +271,7 @@
   function showSim() {
     if (isTrial) { goPane('try'); return; }
     goPane('bot', true);
-    showSim();
+    var sim = $('[data-sim]'); if (sim && sim.scrollIntoView) sim.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   // Setup checklist for paid clients: connect a channel → approve the bot → live.
   var setupState = { wa: false, meta: false, bot: 'draft' };
@@ -307,39 +307,47 @@
       var b = $('[data-bot-approve]'); if (b && b.scrollIntoView) { b.scrollIntoView({ behavior: 'smooth', block: 'center' }); b.classList.add('is-pulse'); }
     });
   })();
-  // Business info as one question at a time (all fields stay in the same form, so saving is unchanged).
-  var wzReady = false;
+  // Business info: quick questions (quick-setup.js) for new clients, all fields in one view for editing.
+  // Both write to the same form, so saving is unchanged.
+  var quick = null;
   function setupWizard(form) {
-    if (wzReady) return; wzReady = true;
-    var pages = $$('[data-wz]', form), at = 0, total = pages.length;
-    var prev = $('[data-wz-prev]', form), next = $('[data-wz-next]', form), skip = $('[data-wz-skip]', form), save = $('[data-wz-save]', form);
-    function paint() {
-      var all = form.classList.contains('wz-all');
-      pages.forEach(function (pg, i) { pg.classList.toggle('is-on', all || i === at); });
-      $('[data-wz-fill]', form).style.width = Math.round((at + 1) / total * 100) + '%';
-      $('[data-wz-count]', form).textContent = all ? 'كل الأسئلة' : 'سؤال ' + (at + 1) + ' من ' + total;
-      prev.hidden = all || at === 0;
-      next.hidden = all || at === total - 1; skip.hidden = all || at === total - 1;
-      save.hidden = !(all || at === total - 1);
-      $('[data-wz-all]', form).textContent = all ? 'سؤال سؤال' : 'اعرض كل الأسئلة';
-    }
-    function go(i, keep) {
-      if (!keep && form.elements.business_name.value.trim()) saveForm(form);
-      at = Math.max(0, Math.min(total - 1, i)); paint();
-      var top = $('[data-wz-top]', form); if (top && top.scrollIntoView) top.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      var f = pages[at].querySelector('input:not([type=checkbox]),textarea'); if (f && !form.classList.contains('wz-all')) setTimeout(function () { try { f.focus({ preventScroll: true }); } catch (e) {} }, 250);
-    }
-    next.addEventListener('click', function () {
-      if (at === 0 && !form.elements.business_name.value.trim()) { form.elements.business_name.focus(); $('[data-bot-saved]').textContent = 'اكتب اسم شغلك أول.'; return; }
-      go(at + 1);
+    if (quick || !window.mzQuick) return;
+    quick = window.mzQuick({
+      form: form, root: $('[data-quick]'), clientId: botClientId,
+      clean: function () { clearExample(form); },
+      save: function () { demoKey = ''; return saveForm(form); },
+      setBooking: function (on, wh) { setBooking(form, { booking_enabled: on, work_hours: wh || (on && !$$('[data-wh-on]:checked').length ? DEFAULT_WH : null) }); },
+      showAll: function () { showFields(); },
+      finish: function () { ga('quick_setup_done'); newSession(); showSim(); autoChat(0, isTrial ? 1 : 2, 0); }
     });
-    skip.addEventListener('click', function () { go(at + 1, true); });
-    prev.addEventListener('click', function () { go(at - 1, true); });
-    $('[data-wz-all]', form).addEventListener('click', function () { form.classList.toggle('wz-all'); paint(); });
-    save.addEventListener('click', function (e) {
-      if (!form.elements.business_name.value.trim()) { e.preventDefault(); go(0, true); form.elements.business_name.focus(); $('[data-bot-saved]').textContent = 'اكتب اسم شغلك أول.'; }
+    // Trial clients: the questions come first, the ready-made examples after them.
+    var ex = document.getElementById('bot');
+    if (isTrial && ex && ex.parentNode === form.parentNode) { ex.parentNode.insertBefore(form, ex); ex.parentNode.insertBefore($('#train'), form); }
+    $('[data-quick-open]').addEventListener('click', function () { showQuick(true); });
+  }
+  function showFields() { if (quick) quick.close(); $('[data-fields]').hidden = false; }
+  function showQuick(focus) { if (!quick) { showFields(); return; } $('[data-fields]').hidden = true; quick.open(pickedExample || demoKey, focus); }
+  // After the saved info loads: real info → all fields; empty or still an example → questions.
+  function pickSetupView(form) { if (hasRealInfo(form)) showFields(); else showQuick(false); }
+
+  // The ready-made examples hold made-up prices and addresses. These keep them out of a real bot.
+  var pickedExample = '', EX_LABELS = { business_name: 'اسم الشغل', about: 'عن الشغل', services: 'الخدمات', prices: 'الأسعار', hours: 'الدوام', location: 'العنوان', booking: 'طريقة الطلب', faq: 'الأسئلة المتكررة' };
+  function exampleFields(form) {
+    return Object.keys(EX_LABELS).filter(function (k) {
+      var v = form.elements[k].value.trim();
+      return v && EXAMPLES.some(function (x) { return x.v[k] === v; });
     });
-    paint();
+  }
+  function hasRealInfo(form) {
+    var ex = exampleFields(form);
+    return ['services', 'prices', 'hours', 'location', 'faq', 'about'].some(function (k) { return form.elements[k].value.trim() && ex.indexOf(k) < 0; });
+  }
+  function clearExample(form) {
+    var ex = exampleFields(form); if (!ex.length) return;
+    var src = EXAMPLES.filter(function (x) { return ex.some(function (k) { return x.v[k] === form.elements[k].value.trim(); }); })[0];
+    ex.forEach(function (k) { form.elements[k].value = ''; });
+    ['business_type', 'city', 'rules', 'handoff_contact'].forEach(function (k) { if (src.v[k] && form.elements[k].value.trim() === src.v[k]) form.elements[k].value = ''; });
+    if (src.v.booking_enabled) setBooking(form, { booking_enabled: false });
   }
 
   function countLeads(cid) {
@@ -427,7 +435,7 @@
   var botReady = false, simSession = '', transcript = [], simBusy = false, isTrial = false, userEmail = '', botClientId = null;
   var LIMIT_MSG = {
     demo_limit: 'الزبون الافتراضي خلّص لليوم. جرّب إنت: اكتب أي سؤال تحت كأنك زبون.',
-    trial_limit: 'خلصت ردودك التجريبية العشرة. اشترك من «اختار باقتك» عشان تكمّل وتشغّل البوت على صفحاتك.',
+    trial_limit: 'خلصت ردودك التجريبية العشرين. اشترك من «اختار باقتك» عشان تكمّل وتشغّل البوت على صفحاتك.',
     daily_limit: 'وصلت حد التجربة لليوم. بتقدر تكمّل بكرا.',
     inactive: 'اشتراكك موقوف. جدّده من صفحة الباقات عشان ترجع تجرّب.'
   };
@@ -435,7 +443,7 @@
   function setLeft(n) {
     if (typeof n !== 'number') return;
     $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); });
-    var used = 10 - n, cta = $('[data-trial-cta]');
+    var used = 20 - n, cta = $('[data-trial-cta]');
     if (isTrial && used >= 1 && !setLeft.first) { setLeft.first = true; ga('trial_first_reply'); }
     if (cta && isTrial && (used >= 3 || n <= 0)) {
       var firstShow = cta.hidden;
@@ -445,7 +453,7 @@
       $$('[data-nav-trial] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });
       // Point to the offer from inside the chat, where the customer is looking.
       if (firstShow) setTimeout(function () {
-        var nb = bubble('note', '👇 عجبك؟ بنشغّله على صفحاتك خلال 48 ساعة. شوف عرض المؤسسين');
+        var nb = bubble('note', '👇 عجبك؟ بتشغّله على واتساب تبعك خلال دقايق. شوف عرض المؤسسين');
         nb.style.cursor = 'pointer'; nb.style.textDecoration = 'underline';
         nb.addEventListener('click', function () { if (isTrial) goPane('launch'); else cta.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
       }, 1200);
@@ -922,8 +930,11 @@
         if (simBusy && !demoActive) return;
         $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         if (custom) custom.hidden = true;
+        pickedExample = ex.key;
+        // Never write an example over the client's own info: just play the demo.
+        if (hasRealInfo(form)) { newSession(); demoKey = ex.key; showSim(); playDemo(ex.key); return; }
+        showQuick(false);
         fillForm(form, ex.v);
-        $('[data-bot-saved]').textContent = 'عبّينالك مثال. غيّر المعلومات لمعلومات شغلك واحفظ.';
         saveForm(form).then(function (r) {
           if (r.error) { simMsg('ما زبط نحفظ المثال: ' + r.error.message); return; }
           newSession(); demoKey = ex.key;
@@ -957,8 +968,8 @@
       }).then(function (d) {
         btn.disabled = false;
         if (d.booking_enabled) d.work_hours = DEFAULT_WH;
-        fillForm(form, d);
-        cmsg.textContent = 'كتبنالك مسودة عن شغلك تحت. الأسعار والدوام والعنوان تقديرية: غيّرها لمعلوماتك الحقيقية واحفظ.';
+        clearExample(form); fillForm(form, d); showFields();
+        cmsg.textContent = 'كتبنالك مسودة عن شغلك. الأسعار والدوام والعنوان تقديرية: غيّرها لمعلوماتك الحقيقية واحفظ.';
         $('[data-bot-saved]').textContent = 'هاي مسودة. غيّر الأسعار والدوام والعنوان لمعلومات شغلك واحفظ.';
         return saveForm(form).then(function (r) {
           if (r.error) { simMsg('ما زبط نحفظ المسودة: ' + r.error.message); return; }
@@ -968,8 +979,8 @@
         });
       }).catch(function (err) {
         btn.disabled = false;
-        cmsg.textContent = err.message === 'slow down' ? 'كتبت مسودات كثير هالساعة. جرّب كمان شوي، أو عبّي المعلومات تحت بإيدك.'
-          : 'ما زبط نكتب المسودة هلأ. جرّب كمان مرة، أو عبّي المعلومات تحت بإيدك.';
+        cmsg.textContent = err.message === 'slow down' ? 'كتبت مسودات كثير هالساعة. جرّب كمان شوي، أو جاوب على الأسئلة السريعة.'
+          : 'ما زبط نكتب المسودة هلأ. جرّب كمان مرة، أو جاوب على الأسئلة السريعة.';
       });
     });
     // Uploaded files or photos about the business (menu, price list, catalog): Claude reads them (n8n),
@@ -986,12 +997,15 @@
         }).catch(function () { reject(new Error('img')); });
       });
     }
-    function readFiles(list) {
+    // page: text already read from the client's website ({ name, text }), see api/read-link.mjs.
+    function readFiles(list, page) {
       var files = Array.prototype.slice.call(list || []).slice(0, 8);
-      if (!files.length || simBusy && !demoActive) return Promise.resolve();
+      if (!files.length && !page || simBusy && !demoActive) return Promise.resolve();
       if (demoActive) newSession();
       var imgs = [], texts = [], docs = [], i = 0, skipped = [];
-      readMsg.textContent = 'عم نقرأ ملفاتك… بتاخد حوالي 20 ثانية.';
+      if (page) { texts.push('# ' + page.name + '\n' + page.text); docs.push({ name: page.name, size: new Blob([page.text]).size, text: page.text }); }
+      readDrop.classList.add('is-busy');
+      readMsg.textContent = page ? 'قرأنا موقعك ✓ البوت عم يتدرّب عليه… بتاخد حوالي 20 ثانية.' : 'عم نقرأ ملفاتك… بتاخد حوالي 20 ثانية.';
       function next() {
         if (i >= files.length) return Promise.resolve();
         var f = files[i++];
@@ -1021,7 +1035,7 @@
         if (j.draft.booking_enabled && !form.elements.booking_enabled.checked) { d.booking_enabled = true; d.work_hours = DEFAULT_WH; }
         $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         if (custom) custom.hidden = true;
-        fillForm(form, d);
+        clearExample(form); fillForm(form, d); showFields();
         // The files' own text, and what Claude read in the photos, go to the knowledge base.
         var kb = docs.map(function (x) { return kbAdd(x.name, x.size, x.text).catch(function () {}); });
         if (j.kb_text) kb.push(kbAdd('من الصور: ' + imgs.map(function (x) { return x.name; }).join('، ').slice(0, 100),
@@ -1032,7 +1046,7 @@
         });
       }).then(function (r) {
         if (r && r.error) { readMsg.textContent = 'قرأنا الملفات بس ما زبط نحفظ: ' + r.error.message; return; }
-        readMsg.textContent = 'تمام ✅ قرأنا ملفاتك وعبّينا معلومات شغلك تحت' + (skipped.length ? ' (ما قدرنا نقرأ: ' + skipped.join('، ') + ')' : '') + '. راجعها، وشوف البوت كيف بيرد.';
+        readMsg.textContent = 'تمام ✅ قرأنا ملفاتك وعبّينا معلومات شغلك' + (skipped.length ? ' (ما قدرنا نقرأ: ' + skipped.join('، ') + ')' : '') + '. راجعها، وشوف البوت كيف بيرد.';
         $('[data-bot-saved]').textContent = 'عبّيناها من ملفاتك. راجع المعلومات وعدّل إذا في إشي ناقص.';
         newSession(); demoKey = '';
         showSim();
@@ -1043,8 +1057,27 @@
           : m === 'slow down' ? 'قرأت ملفات كثير هالساعة. جرّب كمان شوي.'
           : m === 'signin' ? 'سجّل دخول من جديد وجرّب.'
           : 'ما زبط نقرأ الملفات هلأ. جرّب كمان مرة.';
-      });
+      }).then(function () { readDrop.classList.remove('is-busy'); });
     }
+    var LINK_ERR = { signin: 'سجّل دخول من جديد وجرّب.', 'bad link': 'الرابط مش زابط. اكتبه هيك: www.mystore.com',
+      social: 'إنستغرام وفيسبوك ما بيسمحوا نقرأ الصفحة من الرابط. ارفع صور المنيو أو الأسعار، أو جاوب على الأسئلة السريعة.',
+      empty: 'فتحنا الموقع بس ما لقينا فيه معلومات مكتوبة. ارفع صورة أو ملف بدالها.', unreachable: 'ما قدرنا نفتح الموقع. تأكد من الرابط، أو ارفع صورة أو ملف.' };
+    var linkForm = $('[data-link-form]');
+    if (linkForm) linkForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var url = linkForm.elements.url.value.trim();
+      if (!url) { readMsg.textContent = LINK_ERR['bad link']; linkForm.elements.url.focus(); return; }
+      if (simBusy && !demoActive || readDrop.classList.contains('is-busy')) return;
+      readDrop.classList.add('is-busy'); readMsg.textContent = 'عم نفتح موقعك ونقرأ صفحاته…';
+      sb.auth.getSession().then(function (r) {
+        var token = r.data && r.data.session && r.data.session.access_token; if (!token) throw new Error('signin');
+        return fetch('/api/read-link', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: token, url: url }) });
+      }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (j) {
+        if (!j.ok) throw new Error(j.error || 'unreachable');
+        ga('trained_from_link');
+        return readFiles([], { name: j.name, text: j.text });
+      }).catch(function (err) { readDrop.classList.remove('is-busy'); readMsg.textContent = LINK_ERR[err && err.message] || LINK_ERR.unreachable; });
+    });
     if (readIn) {
       readIn.addEventListener('change', function () { var fl = readIn.files; readFiles(fl).then(function () { readIn.value = ''; }); });
       ['dragenter', 'dragover'].forEach(function (ev) { readDrop.addEventListener(ev, function (e) { e.preventDefault(); readDrop.classList.add('is-over'); }); });
@@ -1071,6 +1104,7 @@
       setFollow(form, c);
       EXAMPLES.forEach(function (ex) { if (c.business_name === ex.v.business_name && c.services === ex.v.services) demoKey = ex.key; });
       setBotStatus(c.status || 'draft');
+      pickSetupView(form);
     });
     form.elements.booking_enabled.addEventListener('change', function () {
       buildWh();
@@ -1119,6 +1153,8 @@
 
     $('[data-bot-approve]').addEventListener('click', function () {
       if (!transcript.some(function (m) { return m.role === 'bot'; })) { simMsg('جرّب البوت بمحادثة وحدة على الأقل قبل ما توافق.'); return; }
+      var fake = exampleFields(form);
+      if (fake.length) { simMsg('لسا في معلومات من المثال الجاهز، مش من شغلك: ' + fake.map(function (k) { return EX_LABELS[k]; }).join('، ') + '. غيّرها واحفظ قبل ما يبلّش البوت يرد.'); return; }
       if (!window.confirm('متأكد إنك راضي عن ردود البوت؟ بعد الموافقة بنربطه بصفحاتك.')) return;
       sb.rpc('approve_my_bot').then(function (r) {
         if (r.data && r.data.reason === 'subscribe_first') { location.href = '/pricing'; return; }
