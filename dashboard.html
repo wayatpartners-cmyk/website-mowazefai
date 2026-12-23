@@ -869,8 +869,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea
 .m-cta-wa svg { width: 26px; height: 26px; }
 .has-mcta .site-footer { padding-block-end: 90px; }
 }
-@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .m-cta { transition: none; } }</style>
-<script src="/assets/js/site.js?v=202612240208" defer></script>
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .m-cta { transition: none; } }
+.hero-badge { padding-inline: 18px; }
+@media (max-width: 700px) { .is-auth .wa-float { display: none; } }</style>
+<script src="/assets/js/site.js?v=202612240219" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="290 291 499 499"><path pathLength="1" d="M297 782V540A242 242 0 1 1 539 782Z"/><path pathLength="1" d="M539 387C539 467 612 540 692 540C612 540 539 613 539 693C539 613 466 540 386 540C466 540 539 467 539 387Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
@@ -878,7 +880,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea
 <a class="topbar" href="/pricing#plans" data-founder><b>عرض المؤسسين</b> أول 10 عملاء: 7 أيام ببلاش، وبعدها 99 دينار بالشهر<span class="fl-count"> · ضايل <span data-fl>10</span></span> <span>احجز مكانك</span></a>
 <header class="site-header">
   <div class="container nav">
-    <a class="logo" href="/" aria-label="موظف AI — شات بوت بالذكاء الاصطناعي"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
+    <a class="logo" href="/" aria-label="موظف AI — شات بوت بالذكاء الاصطناعي"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
     <nav class="nav-links" aria-label="القائمة الرئيسية">
       <a href="/#demo" data-nav="demo">شوفه شغّال</a>
       <a href="/#how" data-nav="how">كيف بيشتغل</a>
@@ -931,6 +933,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea
       <small>واتساب · إنستغرام · فيسبوك · موقعك</small>
     </div>
     <div class="auth-form">
+      <div data-google-wrap hidden>
+        <button class="auth-google" type="button" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> المتابعة باستخدام Google</button>
+        <div class="auth-or"><span>أو بالإيميل</span></div>
+      </div>
       <div class="auth-tabs" role="tablist" aria-label="الدخول">
         <button type="button" role="tab" data-auth-tab="signin" aria-selected="true">تسجيل الدخول</button>
         <button type="button" role="tab" data-auth-tab="signup" aria-selected="false">إنشاء حساب</button>
@@ -938,11 +944,6 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea
       <div data-auth-step="email">
         <h2 class="auth-title" data-auth-title>أهلاً فيك من جديد.</h2>
         <p class="auth-sub" data-auth-sub>ادخل بإيميلك وكلمة السر.</p>
-        <div data-google-wrap hidden>
-          <button class="auth-google" type="button" data-google><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg> المتابعة باستخدام Google</button>
-          <p class="auth-hint auth-google-hint">بكبسة وحدة، بدون كلمة سر ولا رمز.</p>
-          <div class="auth-or"><span>أو بالإيميل</span></div>
-        </div>
         <form data-login novalidate>
           <label class="auth-label" for="auth-email">البريد الإلكتروني</label>
           <input class="field auth-input ltr" id="auth-email" type="email" name="email" required autocomplete="email" placeholder="name@example.com">
@@ -996,14 +997,14 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea
   <div data-view="app" class="app" hidden>
     <!-- App shell: sidebar (desktop) + top bar + one pane at a time + bottom tabs (mobile). -->
     <aside class="app-side">
-      <a class="app-logo" href="/dashboard"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>موظف <b>AI</b></span></a>
+      <a class="app-logo" href="/dashboard"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#m-mark"/></svg><span>موظف <b>AI</b></span></a>
       <nav class="app-nav" data-nav-paid hidden aria-label="أقسام لوحة التحكم">
-        <button type="button" data-go="overview"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#home"/></svg><span>نظرة عامة</span></button>
-        <button type="button" data-go="bot"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#bot"/></svg><span>البوت</span></button>
-        <button type="button" data-go="connect"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#link"/></svg><span>الربط</span></button>
-        <button type="button" data-go="inbox"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#chat"/></svg><span>المحادثات</span></button>
-        <button type="button" data-go="leads"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#users"/></svg><span>العملاء المحتملين</span></button>
-        <button type="button" data-go="account"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#cog"/></svg><span>الحساب والباقة</span></button>
+        <button type="button" data-go="overview"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#home"/></svg><span>نظرة عامة</span></button>
+        <button type="button" data-go="bot"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#bot"/></svg><span>البوت</span></button>
+        <button type="button" data-go="connect"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#link"/></svg><span>الربط</span></button>
+        <button type="button" data-go="inbox"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#chat"/></svg><span>المحادثات</span></button>
+        <button type="button" data-go="leads"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#users"/></svg><span>العملاء المحتملين</span></button>
+        <button type="button" data-go="account"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#cog"/></svg><span>الحساب والباقة</span></button>
       </nav>
       <nav class="app-nav app-nav--steps" data-nav-trial hidden aria-label="خطوات التجربة">
         <button type="button" data-go="biz"><i>1</i><span>شغلك</span></button>
@@ -1022,17 +1023,17 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea
         <span>ضايلك <b data-trial-left>10</b> ردود ببلاش</span>
         <button class="btn btn-primary" type="button" data-go="launch">شغّله على صفحاتك</button>
       </div>
-      <a class="app-link" href="https://wa.me/96265236672?text=مرحبا،%20عندي%20سؤال%20عن%20لوحة%20العميل" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#help"/></svg><span>مساعدة على واتساب</span></a>
+      <a class="app-link" href="https://wa.me/96265236672?text=مرحبا،%20عندي%20سؤال%20عن%20لوحة%20العميل" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#help"/></svg><span>مساعدة على واتساب</span></a>
     </aside>
 
     <div class="app-main">
       <header class="app-top">
-        <a class="app-logo app-logo--sm" href="/dashboard"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>موظف <b>AI</b></span></a>
+        <a class="app-logo app-logo--sm" href="/dashboard"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#m-mark"/></svg><span>موظف <b>AI</b></span></a>
         <h1 data-pane-title>نظرة عامة</h1>
         <span class="app-sp"></span>
         <span class="app-pill" data-bot-pill></span>
-        <button class="btn btn-ghost app-try" type="button" data-top-try hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#bot"/></svg><span>جرّب البوت</span></button>
-        <button class="app-icon" type="button" data-signout aria-label="تسجيل خروج" title="تسجيل خروج"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#logout"/></svg></button>
+        <button class="btn btn-ghost app-try" type="button" data-top-try hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#bot"/></svg><span>جرّب البوت</span></button>
+        <button class="app-icon" type="button" data-signout aria-label="تسجيل خروج" title="تسجيل خروج"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#logout"/></svg></button>
       </header>
 
       <div class="app-content">
@@ -1043,10 +1044,10 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea
         </div>
 
         <div class="kpis" data-paid-only data-pane="overview" data-kpis>
-          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#chat"/></svg><small>محادثات هالشهر</small><strong data-k-convs>0</strong><em data-k-convs-sub></em></div>
-          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#users"/></svg><small>عملاء محتملين</small><strong data-k-leads>0</strong><em>آخر 30 يوم</em></div>
-          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#gauge"/></svg><small>الباقي من باقتك</small><strong data-k-left>0</strong><em>محادثة</em></div>
-          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#bot"/></svg><small>حالة البوت</small><strong class="kpi-status" data-k-bot>—</strong><em data-k-bot-sub></em></div>
+          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#chat"/></svg><small>محادثات هالشهر</small><strong data-k-convs>0</strong><em data-k-convs-sub></em></div>
+          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#users"/></svg><small>عملاء محتملين</small><strong data-k-leads>0</strong><em>آخر 30 يوم</em></div>
+          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#gauge"/></svg><small>الباقي من باقتك</small><strong data-k-left>0</strong><em>محادثة</em></div>
+          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#bot"/></svg><small>حالة البوت</small><strong class="kpi-status" data-k-bot>—</strong><em data-k-bot-sub></em></div>
         </div>
 
     <div class="dash-card setup-card" data-paid-only data-pane="overview" data-setup-card>
@@ -1588,11 +1589,11 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea
 
     <nav class="app-tabbar" aria-label="التنقل">
       <div data-nav-paid hidden>
-        <button type="button" data-go="overview"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#home"/></svg><span>الرئيسية</span></button>
-        <button type="button" data-go="bot"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#bot"/></svg><span>البوت</span></button>
-        <button type="button" data-go="connect"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#link"/></svg><span>الربط</span></button>
-        <button type="button" data-go="inbox"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#chat"/></svg><span>المحادثات</span></button>
-        <button type="button" data-go="account"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#cog"/></svg><span>الحساب</span></button>
+        <button type="button" data-go="overview"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#home"/></svg><span>الرئيسية</span></button>
+        <button type="button" data-go="bot"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#bot"/></svg><span>البوت</span></button>
+        <button type="button" data-go="connect"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#link"/></svg><span>الربط</span></button>
+        <button type="button" data-go="inbox"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#chat"/></svg><span>المحادثات</span></button>
+        <button type="button" data-go="account"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#cog"/></svg><span>الحساب</span></button>
       </div>
       <div data-nav-trial hidden>
         <button type="button" data-go="biz"><i>1</i><span>شغلك</span></button>
@@ -1863,7 +1864,7 @@ html.mz-review .pr-home, html.mz-review #train, html.mz-review [data-bot-form], 
 .auth-or { display: flex; align-items: center; gap: 12px; color: var(--faint); margin: 22px 0 14px; }
 .auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .auth-google { width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--line-strong); background: #fff; border-radius: 999px; padding: 13px; font: inherit; font-weight: 600; cursor: pointer; }
-.auth-google-hint { text-align: center; }
+[data-google-wrap].is-off { display: none; }
 .auth-google:hover { background: var(--paper-2); }
 .auth-google svg { width: 20px; height: 20px; }
 .auth-fine { color: var(--faint); font-size: .85rem; margin: 22px 0 0; text-align: center; }
@@ -2149,18 +2150,18 @@ html.mz-review .pr-home, html.mz-review #train, html.mz-review [data-bot-form], 
 }
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-<script src="/assets/js/quick-setup.js?v=202612240208" defer></script>
-<script src="/assets/js/products.js?v=202612240208" defer></script>
-<script src="/assets/js/train-review.js?v=202612240208" defer></script>
-<script src="/assets/js/dashboard.js?v=202612240208" defer></script>
+<script src="/assets/js/quick-setup.js?v=202612240219" defer></script>
+<script src="/assets/js/products.js?v=202612240219" defer></script>
+<script src="/assets/js/train-review.js?v=202612240219" defer></script>
+<script src="/assets/js/dashboard.js?v=202612240219" defer></script>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="logo" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
+        <a class="logo" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
         <p>بنبني شات بوت ذكاء اصطناعي مخصص لكل شركة، مربوط بالـ CRM وأنظمتك، مع أتمتة سير العمل. من عمّان للأردن والخليج.</p>
         <div class="social">
-          <a href="https://www.linkedin.com/in/aya-al-zboun/" target="_blank" rel="noopener" aria-label="لينكدإن آية الزبون"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#linkedin"/></svg></a>
+          <a href="https://www.linkedin.com/in/aya-al-zboun/" target="_blank" rel="noopener" aria-label="لينكدإن آية الزبون"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#linkedin"/></svg></a>
         </div>
         <!-- لإضافة إنستغرام أو فيسبوك: انسخي سطر <a> فوق وحطي الرابط الحقيقي. لا تتركي <a> بدون href. -->
       </div>
@@ -2212,8 +2213,8 @@ html.mz-review .pr-home, html.mz-review #train, html.mz-review [data-bot-form], 
   </div>
 </footer>
 
-<div class="m-cta" data-mcta><a class="btn btn-primary" href="/dashboard" data-start="sticky">جرّبه ببلاش على شغلك</a><a class="m-cta-wa" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="sticky" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#whatsapp"/></svg></a></div>
-<a class="wa-float" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="floating" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#whatsapp"/></svg><span>راسلنا على واتساب</span></a>
+<div class="m-cta" data-mcta><a class="btn btn-primary" href="/dashboard" data-start="sticky">جرّبه ببلاش على شغلك</a><a class="m-cta-wa" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="sticky" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#whatsapp"/></svg></a></div>
+<a class="wa-float" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="floating" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240219#whatsapp"/></svg><span>راسلنا على واتساب</span></a>
 
 <script type="application/ld+json">
 {

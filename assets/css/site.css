@@ -935,3 +935,5 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
   .has-mcta .site-footer { padding-block-end: 90px; }
 }
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) { .m-cta { transition: none; } }
+.hero-badge { padding-inline: 18px; }
+@media (max-width: 700px) { .is-auth .wa-float { display: none; } }

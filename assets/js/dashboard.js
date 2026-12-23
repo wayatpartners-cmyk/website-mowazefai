@@ -37,6 +37,7 @@
     var m = $('[data-login-msg]'); m.hidden = !t; m.textContent = t || ''; m.classList.toggle('is-error', !!isErr);
   }
   function authStep(step) {
+    $('[data-google-wrap]').classList.toggle('is-off', step !== 'email');   // not while typing the email code
     $$('[data-auth-step]').forEach(function (el) { el.hidden = el.getAttribute('data-auth-step') !== step; });
   }
   function setMode(mode) {
