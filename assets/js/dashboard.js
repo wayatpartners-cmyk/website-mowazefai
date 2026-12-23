@@ -1125,6 +1125,7 @@
       EXAMPLES.forEach(function (ex) { if (c.business_name === ex.v.business_name && c.services === ex.v.services) demoKey = ex.key; });
       setBotStatus(c.status || 'draft');
       pickSetupView(form);
+      paintLaunch();
     });
     form.elements.booking_enabled.addEventListener('change', function () {
       buildWh();
