@@ -17,6 +17,8 @@
   };
   var $ = function (s) { return document.querySelector(s); };
   var q = new URLSearchParams(location.search);
+  // عرض المؤسسين صار 7 أيام ببلاش عن طريق واتساب. الروابط القديمة ما بتقبض 297 دينار.
+  if (q.get('plan') === 'founder' && !q.get('status')) { location.replace('/pricing#plans'); return; }
   var key = PLANS[q.get('plan')] ? q.get('plan') : 'core';
   var plan = PLANS[key];
   // Set by the dashboard: ties this payment to the account the customer tried the bot on.
