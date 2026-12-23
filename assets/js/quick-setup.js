@@ -50,6 +50,9 @@
     var val = function (k) { return form.elements[k] ? form.elements[k].value.trim() : ''; };
     var money = function (v) { v = String(v || '').trim(); return /[\d٠-٩]$/.test(v) ? v + ' ' + (a.cur || 'دينار') : v; };
     var list = function () { return a.services || []; };
+    var shop = function () { return (a.type === 'store' || a.type === 'restaurant') && o.products && !!o.products(); };
+    var home = document.querySelector('[data-products-home]'), pcard = document.getElementById('products');
+    function unhost() { if (home && pcard && pcard.parentNode !== home) home.appendChild(pcard); }
     var priced = function () { return list().filter(function (s) { return a.prices && String(a.prices[s] || '').trim(); }); };
 
     // when: is this question relevant? talk: the sample chat shown once it is answered.
@@ -59,9 +62,11 @@
       { id: 'sub', kind: 'one', free: 'أو اكتبه: مثلاً محل ورد', q: function () { return a.type === 'other' ? 'احكيلنا بكلمتين، شو شغلك؟' : 'حلو! أي نوع بالزبط؟'; }, opts: function () { return T().sub; } },
       { id: 'name', kind: 'text', q: 'شو اسم شغلك؟', hint: 'زي ما الزباين بيعرفوه.', ph: 'مثلاً: متجر لمسة', must: 'اكتب اسم شغلك عشان البوت يعرّف عن حاله فيه.',
         talk: function () { return ['مرحبا', 'أهلاً وسهلاً، معك ' + a.name + ' 🌷 كيف بقدر أساعدك؟']; } },
-      { id: 'services', kind: 'many', free: 'ضيف إشي من عندك', q: function () { return T().items; }, hint: 'اختار اللي عندك، وضيف اللي ناقص.', opts: function () { return T().goods[a.sub] || []; },
+      // Shops: the products themselves, one by one, instead of a vague "what do you sell".
+      { id: 'products', kind: 'products', when: function () { return shop(); }, q: 'ضيف منتجاتك 🛍️', hint: 'ارفع صورها والبوت بيوصف كل قطعة لحاله، وإنت بس حط السعر. بتقدر تبلّش بـ 3 وتكمّل بعدين.' },
+      { id: 'services', kind: 'many', when: function () { return !shop(); }, free: 'ضيف إشي من عندك', q: function () { return T().items; }, hint: 'اختار اللي عندك، وضيف اللي ناقص.', opts: function () { return T().goods[a.sub] || []; },
         talk: function () { return ['شو عندكم؟', 'عنا ' + list().slice(0, 4).join('، ') + '. شو اللي بيهمك؟']; } },
-      { id: 'prices', kind: 'prices', when: function () { return list().length > 0; }, q: 'قديش أسعارهم؟', hint: 'أكثر سؤال بيسألوه الزباين. اللي سعره بيختلف اكتب «من 20»، واللي مش متأكد منه اتركه فاضي.',
+      { id: 'prices', kind: 'prices', when: function () { return !shop() && list().length > 0; }, q: 'قديش أسعارهم؟', hint: 'أكثر سؤال بيسألوه الزباين. اللي سعره بيختلف اكتب «من 20»، واللي مش متأكد منه اتركه فاضي.',
         talk: function () { var s = priced()[0]; return s ? ['قديش ' + s + '؟', s + ': ' + money(a.prices[s]) + '. بتحب نكمّل؟'] : null; } },
       { id: 'delivery', kind: 'one', when: function () { return a.type === 'store' || a.type === 'restaurant'; }, q: 'بتوصّل طلبات؟',
         opts: function () { return [['all', '🚚 آه، لكل المناطق'], ['city', '🛵 بس داخل مدينتي'], ['no', '🏬 لا، استلام بس']]; },
@@ -94,14 +99,14 @@
     function live() { return STEPS.filter(function (s) { return !s.when || s.when(); }); }
     function answered(s) {
       var v = a[s.id];
-      return s.id === 'prices' ? priced().length > 0 : s.id === 'days' ? !!v : Array.isArray(v) ? v.length > 0 : !!String(v == null ? '' : v).trim();
+      return s.id === 'products' ? o.products().count() > 0 : s.id === 'prices' ? priced().length > 0 : s.id === 'days' ? !!v : Array.isArray(v) ? v.length > 0 : !!String(v == null ? '' : v).trim();
     }
     function hoursLine() { return a.days + '، من ' + hourText(a.from) + ' لـ ' + hourText(a.to) + '.'; }
 
     // Answers → form fields. A field nobody answered here keeps what the client had saved before.
     function compose() {
       var set = function (k, v) { form.elements[k].value = v; };
-      var keep = function (k, prefix) { return (base[k] || '').split('\n').filter(function (l) { return l.trim() && !prefix.some(function (p) { return l.indexOf(p) === 0; }); }); };
+      var keep = function (k, prefix) { return (base[k] || '').split('\n').filter(function (l) { return l.trim() && l.indexOf('▪ ') !== 0 && !prefix.some(function (p) { return l.indexOf(p) === 0; }); }); };
       if (a.name) set('business_name', a.name);
       if (a.sub) set('business_type', T().word && a.sub.indexOf(T().word) < 0 ? T().word + ' ' + a.sub : a.sub);
       if (a.city) set('city', a.city);
@@ -175,7 +180,7 @@
     function paintBar() {
       var ls = live(), n = ls.filter(answered).length, p = Math.round(n / ls.length * 100);
       fill.style.width = p + '%'; pct.textContent = 'بوتك جاهز ' + p + '%';
-      tryNow.hidden = !(val('business_name') && (list().length || val('services'))) || at === ls.length - 1;
+      tryNow.hidden = !(val('business_name') && (list().length || val('services') || (shop() && o.products().count()))) || at === ls.length - 1;
     }
     function chip(text, on, fn) {
       var b = el('button', 'qz-chip', text); b.type = 'button'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -185,7 +190,7 @@
     function paint(focus) {
       var ls = live(); at = Math.max(0, Math.min(ls.length - 1, at));
       var s = ls[at], title = typeof s.q === 'function' ? s.q() : s.q, box = el('div', 'qz-opts'), first = null;
-      card.textContent = '';
+      unhost(); card.textContent = '';
       var h = el('h4', 'qz-q', title); h.tabIndex = -1; card.appendChild(h);
       if (s.hint) card.appendChild(el('p', 'dash-note', s.hint));
       s.commit = null;
@@ -228,6 +233,8 @@
           if (!names.length) first = ai;
           s.commit = push;
         }
+      } else if (s.kind === 'products') {
+        var host = el('div', 'pr-host'); host.appendChild(pcard); card.appendChild(host); s.commit = function () { if (o.products().count()) o.products().save(); };
       } else if (s.kind === 'text') {
         var ti = input(s.ph, a[s.id], s.id === 'name' ? 120 : 200); ti.setAttribute('aria-label', title); card.appendChild(ti); first = ti;
         ti.addEventListener('input', function () { a[s.id] = ti.value.trim(); paintNav(); paintChat(); });
@@ -298,7 +305,7 @@
     back.addEventListener('click', function () { go(-1); });
     tryNow.addEventListener('click', finish);
     all.addEventListener('click', function () { var s = live()[at]; if (s.commit) s.commit(); persist(); api.close(); o.showAll(); });
-    root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); go(1); } });
+    root.addEventListener('keydown', function (e) { if (e.key === 'Enter' && e.target.tagName === 'INPUT' && !(pcard && pcard.contains(e.target))) { e.preventDefault(); go(1); } });
 
     var api = {
       isOpen: function () { return open; },
@@ -316,7 +323,7 @@
         if (m && !a.type) { a.type = m[0]; if (m[1]) a.sub = m[1]; at = m[1] ? 2 : 1; }
         open = true; root.hidden = false; paint(!!focus);
       },
-      close: function () { open = false; root.hidden = true; }
+      close: function () { unhost(); open = false; root.hidden = true; }
     };
     return api;
   };

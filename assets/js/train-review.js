@@ -80,14 +80,17 @@
       w.appendChild(got); w.appendChild(lab); w.appendChild(msg); show();
       return w;
     }
-    // Two short screens: 1 what it learned, 2 how it replies.
+    // Short screens: 1 what it learned, 2 the products, 3 how it replies.
+    var home = document.querySelector('[data-products-home]'), shop = document.getElementById('products');
+    function unhost() { if (home && shop && shop.parentNode !== home) home.appendChild(shop); }
     function draw(step, note) {
-      root.textContent = '';
-      var top = el('div', 'rv-top'); top.appendChild(el('h3', '', step === 1 ? 'هاد اللي تعلّمه البوت 👀' : 'كيف بدك إياه يرد؟ 🎛️')); top.appendChild(el('span', 'dash-note', step + ' من 2')); root.appendChild(top);
-      root.appendChild(el('p', 'dash-note', step === 1 ? (note || 'راجعه بسرعة. البوت بيجاوب زباينك من هالمعلومات.') : 'اختار اللي بيشبهك. كله اختياري، وبتقدر تغيّره بأي وقت.'));
+      unhost(); root.textContent = '';
+      var top = el('div', 'rv-top'); top.appendChild(el('h3', '', step === 1 ? 'هاد اللي تعلّمه البوت 👀' : step === 2 ? 'منتجاتك وأسعارها 🛍️' : 'كيف بدك إياه يرد؟ 🎛️')); top.appendChild(el('span', 'dash-note', step + ' من 3')); root.appendChild(top);
+      root.appendChild(el('p', 'dash-note', step === 1 ? (note || 'راجعه بسرعة. البوت بيجاوب زباينك من هالمعلومات.') : step === 2 ? 'كل قطعة بسعرها ومواصفاتها. هاد اللي بيخلّي جوابه دقيق.' : 'اختار اللي بيشبهك. كله اختياري، وبتقدر تغيّره بأي وقت.'));
       var msg = el('p', 'dash-note rv-msg'), nav = el('div', 'qz-nav'); msg.setAttribute('role', 'status');
       if (step === 1) {
-        var full = FIELDS.filter(function (f) { return get(f[0]); }), miss = FIELDS.filter(function (f) { return !get(f[0]) && OPTIONAL.indexOf(f[0]) < 0; });
+        var many = o.products && o.products.count() > 0, skip = many ? ['prices', 'services'] : [];
+        var full = FIELDS.filter(function (f) { return get(f[0]) && !(many && f[0] === 'prices'); }), miss = FIELDS.filter(function (f) { return !get(f[0]) && OPTIONAL.indexOf(f[0]) < 0 && skip.indexOf(f[0]) < 0; });
         full.forEach(function (f) { root.appendChild(row(f, false)); });
         if (miss.length) {
           root.appendChild(el('h4', 'rv-h', 'ما لقينا هدول. اكبس وضيفهم:')); var box = el('div', 'qz-opts'), at = el('div', 'rv-added');
@@ -97,13 +100,17 @@
         nav.appendChild(btn('btn btn-ghost', 'رجوع', function () { o.save(); api.close(); }));
         nav.appendChild(btn('btn btn-primary', 'كله صح، التالي', function () {
           if (!get('business_name')) { msg.textContent = 'ضايل اسم الشغل بس.'; return; }
-          o.save(); go(2);
+          o.save(); go(o.products ? 2 : 3);
         }));
+      } else if (step === 2) {
+        var host = el('div', 'pr-host'); host.appendChild(shop); root.appendChild(host);
+        nav.appendChild(btn('btn btn-ghost', 'السابق', function () { go(1); }));
+        nav.appendChild(btn('btn btn-primary', 'التالي', function () { o.products.save(); go(3); }));
       } else {
         var t = el('label', 'rv-tone'); t.appendChild(el('span', '', 'اللهجة')); var sel = form.elements.tone.cloneNode(true); sel.removeAttribute('name'); sel.value = form.elements.tone.value;
         sel.addEventListener('change', function () { form.elements.tone.value = sel.value; }); t.appendChild(sel);
         root.appendChild(styleBox()); var g = el('div', 'rv-grid'); g.appendChild(t); CHOICES.forEach(function (c) { g.appendChild(chips(c)); }); root.appendChild(g);
-        nav.appendChild(btn('btn btn-ghost', 'السابق', function () { if (!busy) go(1); }));
+        nav.appendChild(btn('btn btn-ghost', 'السابق', function () { if (!busy) go(o.products ? 2 : 1); }));
         var done = btn('btn btn-primary', 'جرّبه هلأ 🚀', function () {
           if (busy) return;
           var bad = 'ما انحفظت. تأكد من النت وجرّب كمان مرة.';
@@ -117,7 +124,7 @@
     function go(step, note) { draw(step, note); window.scrollTo({ top: 0, behavior: 'smooth' }); }
     var api = {
       open: function (note, step) { root.hidden = false; document.documentElement.classList.add('mz-review'); go(step || 1, note); },
-      close: function () { root.hidden = true; document.documentElement.classList.remove('mz-review'); if (o.onClose) o.onClose(); },
+      close: function () { unhost(); root.hidden = true; document.documentElement.classList.remove('mz-review'); if (o.onClose) o.onClose(); },
       setStyle: setStyle
     };
     return api;

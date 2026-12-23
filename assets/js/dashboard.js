@@ -351,7 +351,9 @@
   var quick = null;
   function setupWizard(form) {
     if (quick || !window.mzQuick) return;
+    setupProducts(form);
     quick = window.mzQuick({
+      products: function () { return products; },
       form: form, root: $('[data-quick]'), clientId: botClientId,
       clean: function () { clearExample(form); },
       save: function () { demoKey = ''; return saveForm(form); },
@@ -369,7 +371,7 @@
   function openReview(note, step) {
     var form = $('[data-bot-form]'), root = $('[data-review]');
     if (!review && window.mzReview) review = window.mzReview({
-      form: form, root: root, readStyle: readStyle,
+      form: form, root: root, readStyle: readStyle, products: products,
       save: function () { demoKey = ''; return saveForm(form); },
       onClose: function () { pickSetupView(form); },
       finish: function () { ga('review_done'); newSession(); showSim(); autoChat(0, isTrial ? 1 : 2, 0); }
@@ -377,7 +379,7 @@
     if (!review) { newSession(); showSim(); return; }
     clearExample(form); goPane(isTrial ? 'biz' : 'bot', true); review.open(note, step);
   }
-  $$('[data-open-review]').forEach(function (b) { b.addEventListener('click', function () { openReview('', 2); }); });
+  $$('[data-open-review]').forEach(function (b) { b.addEventListener('click', function () { openReview('', 3); }); });
   // Chat screenshots → how the owner replies. Same reader as the business files, asked for style only.
   var STYLE_ASK = 'هاي سكرين شوتات من محادثات بين صاحب الشغل وزباينه. صاحب الشغل هو صاحب الموبايل: فقاعاته الخضرا أو الزرقا، والزبون فقاعاته البيضا أو الرمادية. المطلوب أسلوب صاحب الشغل بالرد، مش معلومات الشغل. ' +
     'بخانة rules اكتب سطر يبدأ بـ «أسلوب صاحب الشغل:» فيه وصف قصير لأسلوبه: الترحيب، الكلمات اللي بيكررها، الإيموجي، وطول الرد. وبعده لحد 5 أسطر، كل سطر يبدأ بـ «مثال من ردودي:» وفيه رد حقيقي منه بالحرف. بدون أسماء زباين ولا أرقام تلفونات ولا عناوين.';
@@ -402,8 +404,8 @@
       return out;
     });
   }
-  function showFields() { if (quick) quick.close(); $('[data-fields]').hidden = false; }
-  function showQuick(focus) { if (!quick) { showFields(); return; } $('[data-fields]').hidden = true; quick.open(pickedExample || demoKey, focus); }
+  function showFields() { document.documentElement.classList.remove('mz-quick'); if (quick) quick.close(); $('[data-fields]').hidden = false; }
+  function showQuick(focus) { if (!quick) { showFields(); return; } document.documentElement.classList.add('mz-quick'); $('[data-fields]').hidden = true; quick.open(pickedExample || demoKey, focus); }
   // After the saved info loads: real info → all fields; empty or still an example → questions.
   function pickSetupView(form) { if (hasRealInfo(form)) showFields(); else showQuick(false); }
 
@@ -967,6 +969,7 @@
     if (v.booking_enabled != null) setBooking(form, v);
   }
   function saveForm(form) {
+    if (products) products.sync();
     var row = { client_id: botClientId };
     BOT_FIELDS.forEach(function (k) { if (form.elements[k]) row[k] = form.elements[k].value.trim(); });
     var bk = readBooking(form);
@@ -1107,7 +1110,7 @@
         var token = r.data && r.data.session && r.data.session.access_token;
         if (!token) throw new Error('signin');
         return fetch(READ_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' },
-          body: JSON.stringify({ token: token, text: texts.join('\n\n').slice(0, 15000), images: imgs.map(function (x) { return { type: x.type, data: x.data }; }) }) });
+          body: JSON.stringify({ token: token, text: (PRICE_ASK + texts.join('\n\n')).slice(0, 15000), images: imgs.map(function (x) { return { type: x.type, data: x.data }; }) }) });
       }).then(function (res) {
         return res.json().catch(function () { return {}; }).then(function (j) { if (!res.ok || !j.draft) throw new Error(j.error || ('HTTP ' + res.status)); return j; });
       }).then(function (j) {
@@ -1121,6 +1124,14 @@
         clearExample(form);
         if (d.rules && kept.length) d.rules = String(d.rules).split('\n').filter(function (l) { return kept.indexOf(l) < 0; }).concat(kept).join('\n');
         fillForm(form, d); showFields();
+        if (products) {
+          // Lines that are really products become products; the rest (delivery, offers) stays as text.
+          var pr = products.parse(d.prices || ''), fromSite = (page && page.products) || [];
+          if (fromSite.length || pr.products.length > 1) {
+            if (d.prices) form.elements.prices.value = pr.rest.join('\n');
+            products.merge(fromSite.length ? fromSite : pr.products); products.save();
+          }
+        }
         // The files' own text, and what Claude read in the photos, go to the knowledge base.
         var kb = docs.map(function (x) { return kbReplace(x.name, x.size, x.text).catch(function () {}); });
         var pics = imgs.filter(function (x) { return !x.pdf || x.scan; });   // a PDF with real text is already saved as text
@@ -1159,7 +1170,7 @@
       }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (j) {
         if (!j.ok) throw new Error(j.error || 'unreachable');
         ga('trained_from_link');
-        return readFiles([], { name: j.name, text: j.text });
+        return readFiles([], { name: j.name, text: j.text, products: j.products });
       }).catch(function (err) { readDrop.classList.remove('is-busy'); readMsg.textContent = LINK_ERR[err && err.message] || LINK_ERR.unreachable; });
     });
     if (readIn) {
@@ -1187,6 +1198,7 @@
       setBooking(form, c);
       setFollow(form, c);
       EXAMPLES.forEach(function (ex) { if (c.business_name === ex.v.business_name && c.services === ex.v.services) demoKey = ex.key; });
+      if (products) products.load(c.products, c.catalog);
       setBotStatus(c.status || 'draft');
       pickSetupView(form);
       paintLaunch();
@@ -1216,7 +1228,6 @@
       paintSnd();
       snd.addEventListener('click', function () { demoSound = !demoSound; try { localStorage.setItem('mz_demo_sound', demoSound ? 'on' : 'off'); } catch (e) {} if (!demoSound) stopDemoAudio(); paintSnd(); });
     }
-    setupCatalog(u);
 
     $('[data-sim-form]').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -1276,35 +1287,57 @@
       });
   }
 
-  // ---- Product photos the bot can send (bot_configs.catalog) ----
-  var catalog = [];
-  function catSave(msg) {
-    var m = $('[data-cat-msg]');
-    return sb.from('bot_configs').upsert({ client_id: botClientId, catalog: catalog }, { onConflict: 'client_id' }).then(function (r) {
-      if (r && r.error) { m.textContent = 'ما انحفظت: ' + r.error.message; return false; }
-      m.textContent = msg || 'انحفظت ✅'; renderCatalog(); return true;
+  // ---- Products: each with its own price, details and photo (products.js) ----
+  var products = null;
+  function setupProducts(form) {
+    if (products || !window.mzProducts) return;
+    products = window.mzProducts({
+      form: form, root: $('#products'), upload: uploadPhoto, readPhotos: readPhotos,
+      persist: function (items, catalog) {
+        demoKey = '';
+        return sb.from('bot_configs').upsert({ client_id: botClientId, products: items, catalog: catalog, prices: form.elements.prices.value }, { onConflict: 'client_id' });
+      }
     });
   }
-  function renderCatalog() {
-    var box = $('[data-cat-list]'); if (!box) return; box.textContent = '';
-    var c = $('[data-cat-count]'); if (c) c.textContent = catalog.length ? num(catalog.length) + ' من 40' : '';
-    if (!catalog.length) {
-      var e = document.createElement('li'); e.className = 'cat-empty';
-      e.textContent = 'لسا ما ضفت صور. ضيف أول منتج تحت، وجرّبه بالمحاكاة: اسأل البوت عنه.';
-      box.appendChild(e); return;
-    }
-    catalog.forEach(function (p, i) {
-      var li = document.createElement('li');
-      var im = document.createElement('img'); im.src = p.img; im.alt = p.name || ''; im.loading = 'lazy'; li.appendChild(im);
-      var meta = document.createElement('div'); meta.className = 'cat-meta';
-      var b = document.createElement('b'); b.textContent = p.name || ''; meta.appendChild(b);
-      if (p.link) { var a = document.createElement('a'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = p.link; meta.appendChild(a); }
-      li.appendChild(meta);
-      var del = document.createElement('button'); del.type = 'button'; del.className = 'cat-del'; del.textContent = 'احذف';
-      del.addEventListener('click', function () { catalog.splice(i, 1); catSave('انحذف.'); });
-      li.appendChild(del);
-      box.appendChild(li);
+  function uploadPhoto(file) {
+    if (file.size > 15 * 1024 * 1024) return Promise.reject(new Error('الصورة كبيرة كثير. اختار صورة أصغر من 15 ميغا.'));
+    return sb.auth.getSession().then(function (r) {
+      var uid = r.data && r.data.session && r.data.session.user && r.data.session.user.id;
+      if (!uid) throw new Error('سجّل دخول من جديد وجرّب.');
+      return shrinkImage(file).then(function (blob) {
+        var path = uid + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + '.jpg';
+        return sb.storage.from('catalog').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false }).then(function (up) {
+          if (up.error) throw new Error('ما زبط نرفع الصورة. جرّب كمان مرة.');
+          return sb.storage.from('catalog').getPublicUrl(path).data.publicUrl;
+        });
+      });
     });
+  }
+  // Product photos → name, colour and what is visible. Prices and sizes are never guessed.
+  // How prices should come back, so each product keeps its own details.
+  var PRICE_ASK = 'ملاحظة لخانة prices: كل منتج أو خدمة بسطر لحاله بهالشكل: «الاسم: السعر | المقاسات: … | الألوان: … | الخامة: … | التفاصيل: …». اكتب بس المعلومات الموجودة، واحذف الخانة اللي ما إلها معلومة، ولا تخترع.\n\n';
+  var PHOTO_ASK = 'هاي صور منتجات، كل صورة منتج واحد. بخانة prices اكتب سطر لكل صورة بالترتيب بهالشكل بالزبط: «صورة 1 | الاسم: اسم قصير بيميّز القطعة | الألوان: اللون الظاهر | الخامة: بس إذا واضحة أو مكتوبة | التفاصيل: وصف قصير للي مبيّن بالصورة، بدون ملاحظات لصاحب المتجر | السعر: بس إذا مكتوب عالصورة | المقاسات: بس إذا مكتوبة». لا تخترع سعر ولا مقاسات ولا خامة، واترك الخانة فاضية.';
+  function readPhotos(files) {
+    var out = [], parts = [];
+    for (var i = 0; i < files.length; i += 4) parts.push([i, files.slice(i, i + 4)]);
+    return sb.auth.getSession().then(function (r) {
+      var token = r.data && r.data.session && r.data.session.access_token;
+      return parts.reduce(function (p, part) {
+        return p.then(function () { return Promise.all(part[1].map(imgB64)); }).then(function (l) {
+          return fetch(READ_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: token, text: PHOTO_ASK, images: l.map(function (d) { return { type: 'image/jpeg', data: d }; }) }) });
+        }).then(function (res) { return res.json(); }).then(function (j) {
+          String((j.draft && j.draft.prices) || '').split('\n').forEach(function (l) {
+            var m = l.match(/صورة\s*([\d٠-٩]+)/); if (!m) return;
+            var n = Number(m[1].replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })), d = {};
+            l.split('|').slice(1).forEach(function (x) {
+              var c = x.indexOf(':'), k = x.slice(0, c), v = x.slice(c + 1).trim(); if (c < 0 || !v || /^[-–.،]+$/.test(v)) return;
+              if (/اسم/.test(k)) d.name = v; else if (/لون|ألوان/.test(k)) d.colors = v; else if (/خامة|قماش/.test(k)) d.material = v; else if (/تفاصيل/.test(k)) d.details = v; else if (/سعر/.test(k)) d.price = v; else if (/مقاس/.test(k)) d.sizes = v;
+            });
+            if (n >= 1 && n <= part[1].length) out[part[0] + n - 1] = d;
+          });
+        }, function () {});
+      }, Promise.resolve());
+    }).then(function () { return out; });
   }
   // Shrinks a photo in the browser before upload (max 1080px, JPEG), so it loads fast on WhatsApp.
   function shrinkImage(file) {
@@ -1318,50 +1351,6 @@
       }).catch(function () { resolve(file); });
     });
   }
-  function setupCatalog(u) {
-    var form = $('[data-cat-form]'); if (!form || form._ready) return; form._ready = true;
-    var fileIn = $('[data-cat-file]'), prev = $('[data-cat-preview]'), msg = $('[data-cat-msg]');
-    var picked = null;
-    sb.from('bot_configs').select('catalog').eq('client_id', u.client_id).maybeSingle().then(function (r) {
-      catalog = (r && r.data && Array.isArray(r.data.catalog)) ? r.data.catalog : []; renderCatalog();
-    });
-    fileIn.addEventListener('change', function () {
-      var f = fileIn.files && fileIn.files[0]; picked = null; prev.hidden = true;
-      if (!f) return;
-      if (f.size > 15 * 1024 * 1024) { msg.textContent = 'الصورة كبيرة كثير. اختار صورة أصغر من 15 ميغا.'; return; }
-      picked = f; prev.src = URL.createObjectURL(f); prev.hidden = false; form.elements.img.value = '';
-      msg.textContent = '';
-    });
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var name = form.elements.name.value.trim(), link = form.elements.link.value.trim(), url = form.elements.img.value.trim();
-      if (catalog.length >= 40) { msg.textContent = 'وصلت للحد (40 منتج). احذف منتج قديم أول.'; return; }
-      if (!name) { msg.textContent = 'اكتب اسم المنتج.'; return; }
-      if (link && !/^https?:\/\//i.test(link)) link = 'https://' + link;
-      if (!picked && !/^https:\/\//i.test(url)) { msg.textContent = 'ارفع صورة، أو الصق رابط صورة بيبلّش بـ https://'; return; }
-      var btn = form.querySelector('button[type=submit]'); btn.disabled = true; msg.textContent = 'عم نضيفه…';
-      var getUrl = picked ? sb.auth.getSession().then(function (r) {
-        var uid = r.data && r.data.session && r.data.session.user && r.data.session.user.id;
-        if (!uid) throw new Error('سجّل دخول من جديد');
-        return shrinkImage(picked).then(function (blob) {
-          var path = uid + '/' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) + '.jpg';
-          return sb.storage.from('catalog').upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: false }).then(function (up) {
-            if (up.error) throw up.error;
-            return sb.storage.from('catalog').getPublicUrl(path).data.publicUrl;
-          });
-        });
-      }) : Promise.resolve(url);
-      getUrl.then(function (img) {
-        catalog.push({ name: name.slice(0, 120), img: img, link: link.slice(0, 500) });
-        return catSave('انضاف ✅ جرّبه: اسأل البوت عنه بالمحاكاة.').then(function (ok) {
-          if (!ok) { catalog.pop(); return; }
-          form.reset(); picked = null; prev.hidden = true;
-        });
-      }).catch(function (err) { msg.textContent = 'ما زبط نرفع الصورة: ' + (err && err.message || ''); })
-        .then(function () { btn.disabled = false; });
-    });
-  }
-
   // ---- Conversations the bot answered (WhatsApp and website), newest first ----
   function chanIcon(c) { c = String(c || ''); return /واتس|whats/i.test(c) ? '🟢' : (/موقع|web/i.test(c) ? '🌐' : (/انست|إنست|insta/i.test(c) ? '📸' : '💬')); }
   function threadWho(t) {
