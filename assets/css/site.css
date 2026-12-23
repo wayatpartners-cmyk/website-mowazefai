@@ -854,6 +854,9 @@ html.offer-ended .o-off { display: inline; }
 .hu-otp i { color: var(--faint); }
 .hu-hint { display: block; text-align: center; color: var(--faint); font-size: .78rem; }
 .hu-hint a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.hu-google { width: 100%; min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 10px; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; font: inherit; font-weight: 600; font-size: .92rem; color: var(--text); cursor: pointer; }
+.hu-google:hover { background: var(--paper-2); }
+.hu-google svg { width: 18px; height: 18px; flex: none; }
 .hu-pass { position: relative; }
 .hu-pass .hu-input { padding-right: 40px; }
 .hu-eye { position: absolute; inset-block: 0; right: 4px; width: 34px; border: 0; background: none; cursor: pointer; font-size: .95rem; opacity: .6; }

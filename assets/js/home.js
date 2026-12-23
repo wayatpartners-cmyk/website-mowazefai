@@ -123,6 +123,13 @@
   var btn = form.querySelector('[type=submit]');
   function fail(t) { msg.textContent = t; btn.disabled = false; }
   function go(url) { saveFiles(picked).then(function () { location.href = url; }); }
+  // One tap with Google: keep the business type and files picked here, then continue on the dashboard.
+  var gb = form.querySelector('[data-ob-google]');
+  if (gb) gb.addEventListener('click', function () {
+    var t = form.querySelector('input[name=type]:checked');
+    if (t || picked.length) { try { localStorage.setItem('mz_onboard', JSON.stringify({ type: t ? t.value : '', files: picked.length, ts: Date.now() })); } catch (err) {} }
+    gb.disabled = true; go('/dashboard?google=1');
+  });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var email = String(form.elements.email.value || '').trim().toLowerCase();

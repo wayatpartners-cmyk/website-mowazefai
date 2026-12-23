@@ -232,11 +232,13 @@
   fetch(cfg.url + '/auth/v1/settings', { headers: { apikey: cfg.anonKey } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
     if (j && j.external && j.external.google) $('[data-google-wrap]').hidden = false;
   }).catch(function () {});
-  $('[data-google]').addEventListener('click', function () {
+  function googleIn() {
+    ga('login_google');
     sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + '/dashboard' } }).then(function (r) {
       if (r && r.error) loginMsg('ما زبط الدخول بـGoogle هلأ. ادخل بالإيميل.', true);
     });
-  });
+  }
+  $('[data-google]').addEventListener('click', googleIn);
   // Password from the dashboard: for accounts made before passwords, or to change it.
   $('form[data-pass-form]').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -2281,6 +2283,8 @@
   var hasAccount = false;
   try { hasAccount = !!localStorage.getItem('mz_has_account') || !!localStorage.getItem('mz_client_key'); } catch (e) {}
   if (!hasAccount && !qs.get('start') && !tokenHash) setMode('signup');
+  // «المتابعة بـ Google» on the homepage lands here.
+  if (qs.get('google')) { cleanUrl(); if (!linkError) sb.auth.getSession().then(function (r) { if (!(r.data && r.data.session)) googleIn(); }); }
   if (qs.get('login')) { setMode('signin'); cleanUrl(); }
   if (qs.get('start')) {
     setMode('signup');
