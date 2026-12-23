@@ -44,7 +44,7 @@
     $$('[data-auth-tab]').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-auth-tab') === mode ? 'true' : 'false'); });
     $('[data-auth-title]').textContent = mode === 'signup' ? 'أنشئ حسابك.' : 'أهلاً فيك من جديد.';
     $('[data-auth-sub]').textContent = mode === 'signup'
-      ? 'جرّب بوت بيحكي عن شغلك إنت بأقل من دقيقة: 20 رد ببلاش، بدون بطاقة.'
+      ? 'جرّب بوت بيحكي عن شغلك إنت بأقل من دقيقة: 10 ردود ببلاش، بدون بطاقة.'
       : 'ادخل بإيميلك وكلمة السر.';
     loginForm.elements.password.setAttribute('autocomplete', mode === 'signup' ? 'new-password' : 'current-password');
     $('[data-pass-hint]').hidden = mode !== 'signup';
@@ -435,7 +435,7 @@
   var botReady = false, simSession = '', transcript = [], simBusy = false, isTrial = false, userEmail = '', botClientId = null;
   var LIMIT_MSG = {
     demo_limit: 'الزبون الافتراضي خلّص لليوم. جرّب إنت: اكتب أي سؤال تحت كأنك زبون.',
-    trial_limit: 'خلصت ردودك التجريبية العشرين. اشترك من «اختار باقتك» عشان تكمّل وتشغّل البوت على صفحاتك.',
+    trial_limit: 'خلصت ردودك التجريبية العشرة. اشترك من «اختار باقتك» عشان تكمّل وتشغّل البوت على صفحاتك.',
     daily_limit: 'وصلت حد التجربة لليوم. بتقدر تكمّل بكرا.',
     inactive: 'اشتراكك موقوف. جدّده من صفحة الباقات عشان ترجع تجرّب.'
   };
@@ -443,7 +443,7 @@
   function setLeft(n) {
     if (typeof n !== 'number') return;
     $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); });
-    var used = 20 - n, cta = $('[data-trial-cta]');
+    var used = 10 - n, cta = $('[data-trial-cta]');
     if (isTrial && used >= 1 && !setLeft.first) { setLeft.first = true; ga('trial_first_reply'); }
     if (cta && isTrial && (used >= 3 || n <= 0)) {
       var firstShow = cta.hidden;
