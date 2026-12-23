@@ -395,7 +395,8 @@
     }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (j) {
       if (j.error === 'slow down') throw new Error('رفعت صور كثير هالساعة. جرّب كمان شوي.');
       var out = String((j.draft && j.draft.rules) || '').split('\n').map(function (l) { return l.trim(); })
-        .filter(function (l) { return (l.indexOf('أسلوب صاحب الشغل:') === 0 || l.indexOf('مثال من ردودي:') === 0) && !/[\d٠-٩][\d٠-٩ -]{7,}/.test(l); }).slice(0, 6);
+        .filter(function (l) { return (l.indexOf('أسلوب صاحب الشغل:') === 0 || l.indexOf('مثال من ردودي:') === 0) && !/[\d٠-٩][\d٠-٩ -]{7,}/.test(l); })
+        .filter(function (l) { return l.indexOf('مثال') !== 0 || !/[\d٠-٩]/.test(l); }).slice(0, 6);   // no prices in examples: they go out of date
       if (!out.length) throw new Error('ما لقينا ردود واضحة إلك بالصورة. جرّب سكرين شوت فيه أكثر من رد منك.');
       ga('style_learned');
       return out;
@@ -1121,7 +1122,7 @@
         if (d.rules && kept.length) d.rules = String(d.rules).split('\n').filter(function (l) { return kept.indexOf(l) < 0; }).concat(kept).join('\n');
         fillForm(form, d); showFields();
         // The files' own text, and what Claude read in the photos, go to the knowledge base.
-        var kb = docs.map(function (x) { return kbAdd(x.name, x.size, x.text).catch(function () {}); });
+        var kb = docs.map(function (x) { return kbReplace(x.name, x.size, x.text).catch(function () {}); });
         var pics = imgs.filter(function (x) { return !x.pdf || x.scan; });   // a PDF with real text is already saved as text
         if (j.kb_text && pics.length) kb.push(kbAdd('من الصور: ' + pics.map(function (x) { return x.name; }).join('، ').slice(0, 100),
           imgs.reduce(function (a, x) { return a + Number(x.size || 0); }, 0) || new Blob([j.kb_text]).size, j.kb_text).catch(function () {}));
@@ -1684,6 +1685,15 @@
     var m = n / 1048576; return (m < 10 ? m.toFixed(1) : Math.round(m)).toString().replace('.0', '') + ' MB';
   }
   function kbMsg(t) { $('[data-kb-msg]').textContent = t || ''; }
+  // Reading the same website or file again replaces what was saved from it, so old prices don't linger.
+  function kbReplace(name, bytes, text) {
+    return sb.from('kb_docs').select('id').eq('client_id', botClientId).eq('name', name).then(function (r) {
+      var old = ((r && r.data) || []).map(function (x) { return x.id; });
+      return kbAdd(name, bytes, text).then(function (d) {
+        return old.length ? sb.from('kb_docs').delete().in('id', old).then(function () { return d; }) : d;
+      });
+    });
+  }
   function kbAdd(name, bytes, text) {
     var c = chunks(text);
     if (!c.length) return Promise.reject(new Error('empty'));
