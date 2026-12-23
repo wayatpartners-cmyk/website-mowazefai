@@ -460,3 +460,17 @@
     }).catch(function () {});
   })();
 })();
+
+/* Phones: one bar at the bottom (try it free + WhatsApp) instead of a floating button that covers the page.
+   Hidden while a "try it" button or the sign-up form is on screen, and while typing. */
+(function () {
+  var bar = document.querySelector('[data-mcta]'); if (!bar) return;
+  if (/^\/(dashboard|checkout|admin|start|en\/start)/.test(location.pathname) || document.querySelector('[data-view]') || !('IntersectionObserver' in window)) { bar.remove(); return; }
+  document.documentElement.classList.add('has-mcta');
+  var seen = new Set(), typing = false;
+  function paint() { bar.classList.toggle('is-on', !seen.size && !typing); }
+  var io = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); paint(); });
+  document.querySelectorAll('.hero .btn-row, [data-ob], main a.btn-primary').forEach(function (n) { io.observe(n); });
+  document.addEventListener('focusin', function (e) { typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target.type !== 'range'; paint(); });
+  document.addEventListener('focusout', function () { typing = false; paint(); });
+})();

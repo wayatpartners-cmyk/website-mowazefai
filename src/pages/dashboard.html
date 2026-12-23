@@ -849,7 +849,7 @@ html.mz-quick .pr-home { display: none; }
 .pr-f { display: grid; gap: 4px; width: 100%; margin: 0 !important; font-size: .88rem; font-weight: 600; }
 .pr-f .field { min-height: 44px; padding: 8px 12px; font-weight: 400; width: 100%; }
 .pr-foot { display: flex; align-items: center; gap: 14px; }
-.pr-host .pr { border: 0 !important; padding: 0; margin: 0; }
+.pr-host .pr { border: 0 !important; padding: 0 !important; margin: 0; }
 .pr-host .pr-bar h3 { display: none; }
 /* review: what the bot learned, and how it replies */
 html.mz-review .pr-home, html.mz-review #train, html.mz-review [data-bot-form], html.mz-review #bot, html.mz-review .app-hello { display: none; }
@@ -1213,6 +1213,39 @@ html.mz-review .pr-home, html.mz-review #train, html.mz-review [data-bot-form], 
 @media (prefers-reduced-motion: reduce) { .mg *, .meta-ok *, .meta-track li::after { animation: none !important; } .mg-found { opacity: 1; } .meta-ok-check path { stroke-dashoffset: 0; } }
 .dash-phone { display: grid; gap: 10px; border-color: var(--accent); }
 .dash-phone h3 { margin: 0 0 4px; }
+
+/* ============ PHONES: the next step is always on screen ============ */
+@media (max-width: 860px) {
+  .app .dash-card { padding: 18px 16px; }
+  .qz-nav { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 6; background: #fff; margin-inline: -16px; padding: 10px 16px; border-top: 1px solid var(--line); }
+  .qz-nav .btn-primary { flex: 1; justify-content: center; }
+  .app-tabbar button { font-size: .8rem !important; }
+  .train-card { display: flex; flex-direction: column; align-items: stretch; }
+  .train-card > div[data-trial] { order: 9; }
+  .train-card .path2 { margin: 14px 0 0; }
+  .train-card .btn { width: 100%; justify-content: center; }
+  .pr-tools .btn-primary { flex: 1 1 100%; justify-content: center; }
+  .pr-tools .btn-ghost { flex: 1; justify-content: center; }
+  .pr-body .qz-link { min-height: 40px; }
+  /* one product open: full width, so the boxes are easy to type in */
+  .pr-card:has(.pr-f) { grid-template-columns: 1fr; }
+  .pr-foot .qz-link { min-height: 44px; padding-inline: 12px; }
+  /* chat first, then the box to type in, then everything else */
+  .dash-sim { display: flex; flex-direction: column; }
+  .dash-sim > .dash-usage-top { order: 0; flex-wrap: nowrap; align-items: center; }
+  .dash-sim .sim-top .btn { padding: 8px 12px; min-height: 42px; font-size: .88rem; }
+  .dash-sim > .dash-note { order: 1; }
+  .dash-sim > .dash-note:not([data-trial]):not([data-sim-msg]) { display: none; }
+  .dash-sim > .sim-chat { order: 2; min-height: 0; height: 42vh; height: 42dvh; max-height: none; }
+  .dash-sim > .sim-input { order: 3; }
+  .dash-sim > [data-sim-msg] { order: 4; }
+  .dash-sim > .dash-actions { order: 5; }
+  .dash-sim > .try-next { order: 6; }
+  .dash-sim > .demo-cap { order: 7; }
+  .dash-sim > .demo-rail { order: 8; margin-top: 14px; }
+  .sim-input .btn { padding-inline: 18px; }
+  .try-next .btn { width: 100%; justify-content: center; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
 <script src="/assets/js/quick-setup.js?v={{VERSION}}" defer></script>

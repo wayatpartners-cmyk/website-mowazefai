@@ -37,7 +37,7 @@
 <meta name="twitter:description" content="{{DESC}}">
 <meta name="twitter:image" content="{{SITE}}/assets/img/og-{{LANG}}.jpg">
 
-<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("intro","1");d.classList.add("intro-on")}}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!matchMedia("(max-width: 820px)").matches&&!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("intro","1");d.classList.add("intro-on")}}catch(e){}})();</script>
 
 <meta name="ga-id" content="{{GA_ID}}">
 {{PIXEL_HEAD}}

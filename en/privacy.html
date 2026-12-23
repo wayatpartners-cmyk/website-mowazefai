@@ -37,7 +37,7 @@
 <meta name="twitter:description" content="How the Mowazef AI website handles your data: no data-collection forms, contact via WhatsApp and email, and anonymous visit statistics.">
 <meta name="twitter:image" content="https://www.mowazefai.com/assets/img/og-en.jpg">
 
-<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("intro","1");d.classList.add("intro-on")}}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!matchMedia("(max-width: 820px)").matches&&!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("intro","1");d.classList.add("intro-on")}}catch(e){}})();</script>
 
 <meta name="ga-id" content="G-PM88MYMQ9P">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1147993700942138');fbq('track','PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1147993700942138&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -841,8 +841,36 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 .gen-out { margin-block-end: 40px; }
 .gen-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); margin-block: 12px; }
 .gen-card h3 { margin-block: 0 6px; font-size: 1rem; }
-.gen-card p { margin-block-end: 10px; color: var(--text); }</style>
-<script src="/assets/js/site.js?v=202612240149" defer></script>
+.gen-card p { margin-block-end: 10px; color: var(--text); }
+.m-cta { display: none; }
+@media (max-width: 700px) {
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
+.section { padding-block: 52px; }
+.section-head { margin-block-end: 26px; }
+.page-hero { padding-block: 34px 26px; }
+.hero .visual { display: none; }
+.hero .btn-row .btn { width: 100%; justify-content: center; }
+.hu-hint a { display: inline-block; padding: 8px 4px; }
+.demo-head .rdemo-sound, .rdemo-replay { min-height: 40px; }
+.uses, .why-list, .home-plans .fears { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); padding-block-end: 8px; scrollbar-width: none; }
+.uses::-webkit-scrollbar, .why-list::-webkit-scrollbar, .home-plans .fears::-webkit-scrollbar { display: none; }
+.uses > *, .why-list > *, .home-plans .fears > * { flex: 0 0 82%; scroll-snap-align: center; }
+.home-plans .value-stack, .home-plans .conv-compare { display: none; }
+.path2 { gap: 8px; margin-top: 14px; }
+.path2 li { padding: 10px 14px; }
+.path2 span { font-size: .87rem; line-height: 1.55; }
+.footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+.footer-grid .footer-about { grid-column: 1 / -1; }
+.has-mcta .wa-float { display: none; }
+.m-cta { position: fixed; z-index: 45; inset-inline: 0; bottom: 0; display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .25s var(--ease), visibility .25s; }
+.m-cta.is-on { transform: none; visibility: visible; }
+.m-cta .btn { flex: 1; justify-content: center; min-height: 50px; }
+.m-cta-wa { flex: none; width: 52px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: #1f7a4d; color: #fff; }
+.m-cta-wa svg { width: 26px; height: 26px; }
+.has-mcta .site-footer { padding-block-end: 90px; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .m-cta { transition: none; } }</style>
+<script src="/assets/js/site.js?v=202612240208" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="290 291 499 499"><path pathLength="1" d="M297 782V540A242 242 0 1 1 539 782Z"/><path pathLength="1" d="M539 387C539 467 612 540 692 540C612 540 539 613 539 693C539 613 466 540 386 540C466 540 539 467 539 387Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
@@ -850,7 +878,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 <a class="topbar" href="/en/pricing#plans" data-founder><b>Founder offer</b> First 10 clients: 7 days free, then 99 JOD a month<span class="fl-count"> · <span data-fl>10</span> spots left</span> <span>Claim your spot</span></a>
 <header class="site-header">
   <div class="container nav">
-    <a class="logo" href="/en" aria-label="Mowazef AI — AI chatbots"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#m-mark"/></svg><span>Mowazef <span class="logo-ai">AI</span></span></a>
+    <a class="logo" href="/en" aria-label="Mowazef AI — AI chatbots"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>Mowazef <span class="logo-ai">AI</span></span></a>
     <nav class="nav-links" aria-label="Main">
       <a href="/en#services" data-nav="services">Services</a>
       <a href="/en#usecases" data-nav="usecases">What it does</a>
@@ -924,10 +952,10 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="logo" href="/en"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#m-mark"/></svg><span>Mowazef <span class="logo-ai">AI</span></span></a>
+        <a class="logo" href="/en"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>Mowazef <span class="logo-ai">AI</span></span></a>
         <p>We build custom AI chatbots for every business, connected to your CRM and systems, with workflow automation. From Amman to Jordan and the Gulf.</p>
         <div class="social">
-          <a href="https://www.linkedin.com/in/aya-al-zboun/" target="_blank" rel="noopener" aria-label="Aya Al-Zboun on LinkedIn"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#linkedin"/></svg></a>
+          <a href="https://www.linkedin.com/in/aya-al-zboun/" target="_blank" rel="noopener" aria-label="Aya Al-Zboun on LinkedIn"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#linkedin"/></svg></a>
         </div>
         <!-- To add Instagram or Facebook: copy the <a> line above with the real URL. Never leave an <a> without href. -->
       </div>
@@ -979,7 +1007,8 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/96265236672?text=Hi,%20I%20saw%20your%20website%20and%20have%20a%20question" data-wa="floating" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#whatsapp"/></svg><span>Chat on WhatsApp</span></a>
+<div class="m-cta" data-mcta><a class="btn btn-primary" href="/dashboard" data-start="sticky">Try it free</a><a class="m-cta-wa" href="https://wa.me/96265236672?text=Hi,%20I%20saw%20your%20website%20and%20have%20a%20question" data-wa="sticky" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#whatsapp"/></svg></a></div>
+<a class="wa-float" href="https://wa.me/96265236672?text=Hi,%20I%20saw%20your%20website%20and%20have%20a%20question" data-wa="floating" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#whatsapp"/></svg><span>Chat on WhatsApp</span></a>
 
 <script type="application/ld+json">
 {

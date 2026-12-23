@@ -902,3 +902,36 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 .gen-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); margin-block: 12px; }
 .gen-card h3 { margin-block: 0 6px; font-size: 1rem; }
 .gen-card p { margin-block-end: 10px; color: var(--text); }
+
+/* ============ PHONES ============ */
+.m-cta { display: none; }
+@media (max-width: 700px) {
+  /* 16px stops iPhones from zooming into a box when it is tapped */
+  input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
+  .section { padding-block: 52px; }
+  .section-head { margin-block-end: 26px; }
+  .page-hero { padding-block: 34px 26px; }
+  .hero .visual { display: none; }
+  .hero .btn-row .btn { width: 100%; justify-content: center; }
+  .hu-hint a { display: inline-block; padding: 8px 4px; }
+  .demo-head .rdemo-sound, .rdemo-replay { min-height: 40px; }
+  /* long rows of cards become one row you swipe */
+  .uses, .why-list, .home-plans .fears { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); padding-block-end: 8px; scrollbar-width: none; }
+  .uses::-webkit-scrollbar, .why-list::-webkit-scrollbar, .home-plans .fears::-webkit-scrollbar { display: none; }
+  .uses > *, .why-list > *, .home-plans .fears > * { flex: 0 0 82%; scroll-snap-align: center; }
+  /* the full comparison lives on the pricing page */
+  .home-plans .value-stack, .home-plans .conv-compare { display: none; }
+  .path2 { gap: 8px; margin-top: 14px; }
+  .path2 li { padding: 10px 14px; }
+  .path2 span { font-size: .87rem; line-height: 1.55; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+  .footer-grid .footer-about { grid-column: 1 / -1; }
+  .has-mcta .wa-float { display: none; }
+  .m-cta { position: fixed; z-index: 45; inset-inline: 0; bottom: 0; display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .25s var(--ease), visibility .25s; }
+  .m-cta.is-on { transform: none; visibility: visible; }
+  .m-cta .btn { flex: 1; justify-content: center; min-height: 50px; }
+  .m-cta-wa { flex: none; width: 52px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: #1f7a4d; color: #fff; }
+  .m-cta-wa svg { width: 26px; height: 26px; }
+  .has-mcta .site-footer { padding-block-end: 90px; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .m-cta { transition: none; } }

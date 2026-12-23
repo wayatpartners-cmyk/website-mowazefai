@@ -37,7 +37,7 @@
 <meta name="twitter:description" content="جرّب بوت موظف AI على معلومات شغلك ببلاش، وتابع باقتك ومحادثاتك.">
 <meta name="twitter:image" content="https://www.mowazefai.com/assets/img/og-ar.jpg">
 
-<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("intro","1");d.classList.add("intro-on")}}catch(e){}})();</script>
+<script>(function(){var d=document.documentElement;d.classList.add("js");try{if(!matchMedia("(max-width: 820px)").matches&&!sessionStorage.getItem("intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){sessionStorage.setItem("intro","1");d.classList.add("intro-on")}}catch(e){}})();</script>
 
 <meta name="ga-id" content="G-PM88MYMQ9P">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1147993700942138');fbq('track','PageView');</script><noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1147993700942138&amp;ev=PageView&amp;noscript=1"></noscript>
@@ -841,8 +841,36 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 .gen-out { margin-block-end: 40px; }
 .gen-card { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); margin-block: 12px; }
 .gen-card h3 { margin-block: 0 6px; font-size: 1rem; }
-.gen-card p { margin-block-end: 10px; color: var(--text); }</style>
-<script src="/assets/js/site.js?v=202612240149" defer></script>
+.gen-card p { margin-block-end: 10px; color: var(--text); }
+.m-cta { display: none; }
+@media (max-width: 700px) {
+input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea { font-size: 16px !important; }
+.section { padding-block: 52px; }
+.section-head { margin-block-end: 26px; }
+.page-hero { padding-block: 34px 26px; }
+.hero .visual { display: none; }
+.hero .btn-row .btn { width: 100%; justify-content: center; }
+.hu-hint a { display: inline-block; padding: 8px 4px; }
+.demo-head .rdemo-sound, .rdemo-replay { min-height: 40px; }
+.uses, .why-list, .home-plans .fears { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); padding-block-end: 8px; scrollbar-width: none; }
+.uses::-webkit-scrollbar, .why-list::-webkit-scrollbar, .home-plans .fears::-webkit-scrollbar { display: none; }
+.uses > *, .why-list > *, .home-plans .fears > * { flex: 0 0 82%; scroll-snap-align: center; }
+.home-plans .value-stack, .home-plans .conv-compare { display: none; }
+.path2 { gap: 8px; margin-top: 14px; }
+.path2 li { padding: 10px 14px; }
+.path2 span { font-size: .87rem; line-height: 1.55; }
+.footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 18px; }
+.footer-grid .footer-about { grid-column: 1 / -1; }
+.has-mcta .wa-float { display: none; }
+.m-cta { position: fixed; z-index: 45; inset-inline: 0; bottom: 0; display: flex; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .25s var(--ease), visibility .25s; }
+.m-cta.is-on { transform: none; visibility: visible; }
+.m-cta .btn { flex: 1; justify-content: center; min-height: 50px; }
+.m-cta-wa { flex: none; width: 52px; height: 50px; display: grid; place-items: center; border-radius: 14px; background: #1f7a4d; color: #fff; }
+.m-cta-wa svg { width: 26px; height: 26px; }
+.has-mcta .site-footer { padding-block-end: 90px; }
+}
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) { .m-cta { transition: none; } }</style>
+<script src="/assets/js/site.js?v=202612240208" defer></script>
 </head>
 <body>
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-m" viewBox="290 291 499 499"><path pathLength="1" d="M297 782V540A242 242 0 1 1 539 782Z"/><path pathLength="1" d="M539 387C539 467 612 540 692 540C612 540 539 613 539 693C539 613 466 540 386 540C466 540 539 467 539 387Z"/></svg><span class="intro-word">MOWAZEF<b>AI</b></span></div></div>
@@ -850,7 +878,7 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 <a class="topbar" href="/pricing#plans" data-founder><b>عرض المؤسسين</b> أول 10 عملاء: 7 أيام ببلاش، وبعدها 99 دينار بالشهر<span class="fl-count"> · ضايل <span data-fl>10</span></span> <span>احجز مكانك</span></a>
 <header class="site-header">
   <div class="container nav">
-    <a class="logo" href="/" aria-label="موظف AI — شات بوت بالذكاء الاصطناعي"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
+    <a class="logo" href="/" aria-label="موظف AI — شات بوت بالذكاء الاصطناعي"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
     <nav class="nav-links" aria-label="القائمة الرئيسية">
       <a href="/#demo" data-nav="demo">شوفه شغّال</a>
       <a href="/#how" data-nav="how">كيف بيشتغل</a>
@@ -968,14 +996,14 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
   <div data-view="app" class="app" hidden>
     <!-- App shell: sidebar (desktop) + top bar + one pane at a time + bottom tabs (mobile). -->
     <aside class="app-side">
-      <a class="app-logo" href="/dashboard"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#m-mark"/></svg><span>موظف <b>AI</b></span></a>
+      <a class="app-logo" href="/dashboard"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>موظف <b>AI</b></span></a>
       <nav class="app-nav" data-nav-paid hidden aria-label="أقسام لوحة التحكم">
-        <button type="button" data-go="overview"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#home"/></svg><span>نظرة عامة</span></button>
-        <button type="button" data-go="bot"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#bot"/></svg><span>البوت</span></button>
-        <button type="button" data-go="connect"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#link"/></svg><span>الربط</span></button>
-        <button type="button" data-go="inbox"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#chat"/></svg><span>المحادثات</span></button>
-        <button type="button" data-go="leads"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#users"/></svg><span>العملاء المحتملين</span></button>
-        <button type="button" data-go="account"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#cog"/></svg><span>الحساب والباقة</span></button>
+        <button type="button" data-go="overview"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#home"/></svg><span>نظرة عامة</span></button>
+        <button type="button" data-go="bot"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#bot"/></svg><span>البوت</span></button>
+        <button type="button" data-go="connect"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#link"/></svg><span>الربط</span></button>
+        <button type="button" data-go="inbox"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#chat"/></svg><span>المحادثات</span></button>
+        <button type="button" data-go="leads"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#users"/></svg><span>العملاء المحتملين</span></button>
+        <button type="button" data-go="account"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#cog"/></svg><span>الحساب والباقة</span></button>
       </nav>
       <nav class="app-nav app-nav--steps" data-nav-trial hidden aria-label="خطوات التجربة">
         <button type="button" data-go="biz"><i>1</i><span>شغلك</span></button>
@@ -994,17 +1022,17 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
         <span>ضايلك <b data-trial-left>10</b> ردود ببلاش</span>
         <button class="btn btn-primary" type="button" data-go="launch">شغّله على صفحاتك</button>
       </div>
-      <a class="app-link" href="https://wa.me/96265236672?text=مرحبا،%20عندي%20سؤال%20عن%20لوحة%20العميل" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#help"/></svg><span>مساعدة على واتساب</span></a>
+      <a class="app-link" href="https://wa.me/96265236672?text=مرحبا،%20عندي%20سؤال%20عن%20لوحة%20العميل" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#help"/></svg><span>مساعدة على واتساب</span></a>
     </aside>
 
     <div class="app-main">
       <header class="app-top">
-        <a class="app-logo app-logo--sm" href="/dashboard"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#m-mark"/></svg><span>موظف <b>AI</b></span></a>
+        <a class="app-logo app-logo--sm" href="/dashboard"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>موظف <b>AI</b></span></a>
         <h1 data-pane-title>نظرة عامة</h1>
         <span class="app-sp"></span>
         <span class="app-pill" data-bot-pill></span>
-        <button class="btn btn-ghost app-try" type="button" data-top-try hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#bot"/></svg><span>جرّب البوت</span></button>
-        <button class="app-icon" type="button" data-signout aria-label="تسجيل خروج" title="تسجيل خروج"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#logout"/></svg></button>
+        <button class="btn btn-ghost app-try" type="button" data-top-try hidden><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#bot"/></svg><span>جرّب البوت</span></button>
+        <button class="app-icon" type="button" data-signout aria-label="تسجيل خروج" title="تسجيل خروج"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#logout"/></svg></button>
       </header>
 
       <div class="app-content">
@@ -1015,10 +1043,10 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
         </div>
 
         <div class="kpis" data-paid-only data-pane="overview" data-kpis>
-          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#chat"/></svg><small>محادثات هالشهر</small><strong data-k-convs>0</strong><em data-k-convs-sub></em></div>
-          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#users"/></svg><small>عملاء محتملين</small><strong data-k-leads>0</strong><em>آخر 30 يوم</em></div>
-          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#gauge"/></svg><small>الباقي من باقتك</small><strong data-k-left>0</strong><em>محادثة</em></div>
-          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#bot"/></svg><small>حالة البوت</small><strong class="kpi-status" data-k-bot>—</strong><em data-k-bot-sub></em></div>
+          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#chat"/></svg><small>محادثات هالشهر</small><strong data-k-convs>0</strong><em data-k-convs-sub></em></div>
+          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#users"/></svg><small>عملاء محتملين</small><strong data-k-leads>0</strong><em>آخر 30 يوم</em></div>
+          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#gauge"/></svg><small>الباقي من باقتك</small><strong data-k-left>0</strong><em>محادثة</em></div>
+          <div class="kpi"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#bot"/></svg><small>حالة البوت</small><strong class="kpi-status" data-k-bot>—</strong><em data-k-bot-sub></em></div>
         </div>
 
     <div class="dash-card setup-card" data-paid-only data-pane="overview" data-setup-card>
@@ -1560,11 +1588,11 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 
     <nav class="app-tabbar" aria-label="التنقل">
       <div data-nav-paid hidden>
-        <button type="button" data-go="overview"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#home"/></svg><span>الرئيسية</span></button>
-        <button type="button" data-go="bot"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#bot"/></svg><span>البوت</span></button>
-        <button type="button" data-go="connect"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#link"/></svg><span>الربط</span></button>
-        <button type="button" data-go="inbox"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#chat"/></svg><span>المحادثات</span></button>
-        <button type="button" data-go="account"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#cog"/></svg><span>الحساب</span></button>
+        <button type="button" data-go="overview"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#home"/></svg><span>الرئيسية</span></button>
+        <button type="button" data-go="bot"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#bot"/></svg><span>البوت</span></button>
+        <button type="button" data-go="connect"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#link"/></svg><span>الربط</span></button>
+        <button type="button" data-go="inbox"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#chat"/></svg><span>المحادثات</span></button>
+        <button type="button" data-go="account"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#cog"/></svg><span>الحساب</span></button>
       </div>
       <div data-nav-trial hidden>
         <button type="button" data-go="biz"><i>1</i><span>شغلك</span></button>
@@ -1722,7 +1750,7 @@ html.mz-quick .pr-home { display: none; }
 .pr-f { display: grid; gap: 4px; width: 100%; margin: 0 !important; font-size: .88rem; font-weight: 600; }
 .pr-f .field { min-height: 44px; padding: 8px 12px; font-weight: 400; width: 100%; }
 .pr-foot { display: flex; align-items: center; gap: 14px; }
-.pr-host .pr { border: 0 !important; padding: 0; margin: 0; }
+.pr-host .pr { border: 0 !important; padding: 0 !important; margin: 0; }
 .pr-host .pr-bar h3 { display: none; }
 /* review: what the bot learned, and how it replies */
 html.mz-review .pr-home, html.mz-review #train, html.mz-review [data-bot-form], html.mz-review #bot, html.mz-review .app-hello { display: none; }
@@ -2086,20 +2114,53 @@ html.mz-review .pr-home, html.mz-review #train, html.mz-review [data-bot-form], 
 @media (prefers-reduced-motion: reduce) { .mg *, .meta-ok *, .meta-track li::after { animation: none !important; } .mg-found { opacity: 1; } .meta-ok-check path { stroke-dashoffset: 0; } }
 .dash-phone { display: grid; gap: 10px; border-color: var(--accent); }
 .dash-phone h3 { margin: 0 0 4px; }
+
+/* ============ PHONES: the next step is always on screen ============ */
+@media (max-width: 860px) {
+  .app .dash-card { padding: 18px 16px; }
+  .qz-nav { position: sticky; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 6; background: #fff; margin-inline: -16px; padding: 10px 16px; border-top: 1px solid var(--line); }
+  .qz-nav .btn-primary { flex: 1; justify-content: center; }
+  .app-tabbar button { font-size: .8rem !important; }
+  .train-card { display: flex; flex-direction: column; align-items: stretch; }
+  .train-card > div[data-trial] { order: 9; }
+  .train-card .path2 { margin: 14px 0 0; }
+  .train-card .btn { width: 100%; justify-content: center; }
+  .pr-tools .btn-primary { flex: 1 1 100%; justify-content: center; }
+  .pr-tools .btn-ghost { flex: 1; justify-content: center; }
+  .pr-body .qz-link { min-height: 40px; }
+  /* one product open: full width, so the boxes are easy to type in */
+  .pr-card:has(.pr-f) { grid-template-columns: 1fr; }
+  .pr-foot .qz-link { min-height: 44px; padding-inline: 12px; }
+  /* chat first, then the box to type in, then everything else */
+  .dash-sim { display: flex; flex-direction: column; }
+  .dash-sim > .dash-usage-top { order: 0; flex-wrap: nowrap; align-items: center; }
+  .dash-sim .sim-top .btn { padding: 8px 12px; min-height: 42px; font-size: .88rem; }
+  .dash-sim > .dash-note { order: 1; }
+  .dash-sim > .dash-note:not([data-trial]):not([data-sim-msg]) { display: none; }
+  .dash-sim > .sim-chat { order: 2; min-height: 0; height: 42vh; height: 42dvh; max-height: none; }
+  .dash-sim > .sim-input { order: 3; }
+  .dash-sim > [data-sim-msg] { order: 4; }
+  .dash-sim > .dash-actions { order: 5; }
+  .dash-sim > .try-next { order: 6; }
+  .dash-sim > .demo-cap { order: 7; }
+  .dash-sim > .demo-rail { order: 8; margin-top: 14px; }
+  .sim-input .btn { padding-inline: 18px; }
+  .try-next .btn { width: 100%; justify-content: center; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" defer></script>
-<script src="/assets/js/quick-setup.js?v=202612240149" defer></script>
-<script src="/assets/js/products.js?v=202612240149" defer></script>
-<script src="/assets/js/train-review.js?v=202612240149" defer></script>
-<script src="/assets/js/dashboard.js?v=202612240149" defer></script>
+<script src="/assets/js/quick-setup.js?v=202612240208" defer></script>
+<script src="/assets/js/products.js?v=202612240208" defer></script>
+<script src="/assets/js/train-review.js?v=202612240208" defer></script>
+<script src="/assets/js/dashboard.js?v=202612240208" defer></script>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-about">
-        <a class="logo" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
+        <a class="logo" href="/"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#m-mark"/></svg><span>موظف <span class="logo-ai">AI</span></span></a>
         <p>بنبني شات بوت ذكاء اصطناعي مخصص لكل شركة، مربوط بالـ CRM وأنظمتك، مع أتمتة سير العمل. من عمّان للأردن والخليج.</p>
         <div class="social">
-          <a href="https://www.linkedin.com/in/aya-al-zboun/" target="_blank" rel="noopener" aria-label="لينكدإن آية الزبون"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#linkedin"/></svg></a>
+          <a href="https://www.linkedin.com/in/aya-al-zboun/" target="_blank" rel="noopener" aria-label="لينكدإن آية الزبون"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#linkedin"/></svg></a>
         </div>
         <!-- لإضافة إنستغرام أو فيسبوك: انسخي سطر <a> فوق وحطي الرابط الحقيقي. لا تتركي <a> بدون href. -->
       </div>
@@ -2151,7 +2212,8 @@ html.mz-review .pr-home, html.mz-review #train, html.mz-review [data-bot-form], 
   </div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="floating" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240149#whatsapp"/></svg><span>راسلنا على واتساب</span></a>
+<div class="m-cta" data-mcta><a class="btn btn-primary" href="/dashboard" data-start="sticky">جرّبه ببلاش على شغلك</a><a class="m-cta-wa" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="sticky" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#whatsapp"/></svg></a></div>
+<a class="wa-float" href="https://wa.me/96265236672?text=مرحبا،%20شفت%20موقعكم%20وبدي%20أستفسر" data-wa="floating" target="_blank" rel="noopener" aria-label="راسلنا على واتساب"><svg aria-hidden="true"><use href="/assets/img/icons.svg?v=202612240208#whatsapp"/></svg><span>راسلنا على واتساب</span></a>
 
 <script type="application/ld+json">
 {
