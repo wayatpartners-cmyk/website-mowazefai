@@ -364,6 +364,43 @@
     if (isTrial && ex && ex.parentNode === form.parentNode) { ex.parentNode.insertBefore(form, ex); ex.parentNode.insertBefore($('#train'), form); }
     $('[data-quick-open]').addEventListener('click', function () { showQuick(true); });
   }
+  // Review: what the bot learned, what is missing, how it should reply (train-review.js).
+  var review = null;
+  function openReview(note, step) {
+    var form = $('[data-bot-form]'), root = $('[data-review]');
+    if (!review && window.mzReview) review = window.mzReview({
+      form: form, root: root, readStyle: readStyle,
+      save: function () { demoKey = ''; return saveForm(form); },
+      onClose: function () { pickSetupView(form); },
+      finish: function () { ga('review_done'); newSession(); showSim(); autoChat(0, isTrial ? 1 : 2, 0); }
+    });
+    if (!review) { newSession(); showSim(); return; }
+    clearExample(form); goPane(isTrial ? 'biz' : 'bot', true); review.open(note, step);
+  }
+  $$('[data-open-review]').forEach(function (b) { b.addEventListener('click', function () { openReview('', 2); }); });
+  // Chat screenshots → how the owner replies. Same reader as the business files, asked for style only.
+  var STYLE_ASK = 'هاي سكرين شوتات من محادثات بين صاحب الشغل وزباينه. صاحب الشغل هو صاحب الموبايل: فقاعاته الخضرا أو الزرقا، والزبون فقاعاته البيضا أو الرمادية. المطلوب أسلوب صاحب الشغل بالرد، مش معلومات الشغل. ' +
+    'بخانة rules اكتب سطر يبدأ بـ «أسلوب صاحب الشغل:» فيه وصف قصير لأسلوبه: الترحيب، الكلمات اللي بيكررها، الإيموجي، وطول الرد. وبعده لحد 5 أسطر، كل سطر يبدأ بـ «مثال من ردودي:» وفيه رد حقيقي منه بالحرف. بدون أسماء زباين ولا أرقام تلفونات ولا عناوين.';
+  function readStyle(files) {
+    var imgs = [];
+    return files.filter(function (f) { return /^image\//.test(f.type); }).slice(0, 4).reduce(function (p, f) {
+      return p.then(function () { return imgB64(f); }).then(function (d) { imgs.push({ type: 'image/jpeg', data: d }); }, function () {});
+    }, Promise.resolve()).then(function () {
+      if (!imgs.length) throw new Error('ما قدرنا نفتح الصورة. جرّب سكرين شوت ثاني.');
+      return sb.auth.getSession();
+    }).then(function (r) {
+      var token = r.data && r.data.session && r.data.session.access_token; if (!token) throw new Error('سجّل دخول من جديد وجرّب.');
+      return fetch(READ_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ token: token, text: STYLE_ASK, images: imgs }) })
+        .catch(function () { throw new Error('ما قدرنا نوصل. تأكد من الإنترنت وجرّب.'); });
+    }).then(function (res) { return res.json().catch(function () { return {}; }); }).then(function (j) {
+      if (j.error === 'slow down') throw new Error('رفعت صور كثير هالساعة. جرّب كمان شوي.');
+      var out = String((j.draft && j.draft.rules) || '').split('\n').map(function (l) { return l.trim(); })
+        .filter(function (l) { return (l.indexOf('أسلوب صاحب الشغل:') === 0 || l.indexOf('مثال من ردودي:') === 0) && !/[\d٠-٩][\d٠-٩ -]{7,}/.test(l); }).slice(0, 6);
+      if (!out.length) throw new Error('ما لقينا ردود واضحة إلك بالصورة. جرّب سكرين شوت فيه أكثر من رد منك.');
+      ga('style_learned');
+      return out;
+    });
+  }
   function showFields() { if (quick) quick.close(); $('[data-fields]').hidden = false; }
   function showQuick(focus) { if (!quick) { showFields(); return; } $('[data-fields]').hidden = true; quick.open(pickedExample || demoKey, focus); }
   // After the saved info loads: real info → all fields; empty or still an example → questions.
@@ -957,6 +994,18 @@
     });
   }
 
+  function imgB64(f) {
+    return new Promise(function (resolve, reject) {
+      if (typeof createImageBitmap !== 'function') { reject(new Error('img')); return; }
+      createImageBitmap(f).then(function (bmp) {
+        var k = Math.min(1, 1568 / Math.max(bmp.width, bmp.height));
+        var cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
+        var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
+        resolve(cv.toDataURL('image/jpeg', 0.82).split(',')[1]);
+      }).catch(function () { reject(new Error('img')); });
+    });
+  }
+
   function setupBot(u) {
     if (botReady) return; botReady = true;
     botClientId = u.client_id;
@@ -1012,9 +1061,8 @@
         $('[data-bot-saved]').textContent = 'هاي مسودة. غيّر الأسعار والدوام والعنوان لمعلومات شغلك واحفظ.';
         return saveForm(form).then(function (r) {
           if (r.error) { simMsg('ما زبط نحفظ المسودة: ' + r.error.message); return; }
-          newSession(); demoKey = '';
-          showSim();
-          autoChat(0, 2, 0);
+          demoKey = '';
+          openReview('هاي مسودة. الأسعار والدوام والعنوان تقديرية: غيّرها لمعلوماتك الحقيقية.');
         });
       }).catch(function (err) {
         btn.disabled = false;
@@ -1025,23 +1073,13 @@
     // Uploaded files or photos about the business (menu, price list, catalog): Claude reads them (n8n),
     // fills the form, and what they say goes into the knowledge base so the bot answers from it.
     var readMsg = $('[data-read-msg]'), readIn = $('[data-read-file]'), readDrop = $('[data-read-drop]');
-    function toB64(f) {
-      return new Promise(function (resolve, reject) {
-        if (typeof createImageBitmap !== 'function') { reject(new Error('img')); return; }
-        createImageBitmap(f).then(function (bmp) {
-          var k = Math.min(1, 1568 / Math.max(bmp.width, bmp.height));
-          var cv = document.createElement('canvas'); cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
-          var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(bmp, 0, 0, cv.width, cv.height);
-          resolve(cv.toDataURL('image/jpeg', 0.82).split(',')[1]);
-        }).catch(function () { reject(new Error('img')); });
-      });
-    }
+    function toB64(f) { return imgB64(f); }
     // page: text already read from the client's website ({ name, text }), see api/read-link.mjs.
     function readFiles(list, page) {
       var files = Array.prototype.slice.call(list || []).slice(0, 8);
       if (!files.length && !page || simBusy && !demoActive) return Promise.resolve();
       if (demoActive) newSession();
-      var imgs = [], texts = [], docs = [], i = 0, skipped = [];
+      var imgs = [], texts = [], docs = [], i = 0, skipped = [], longScan = false;
       if (page) { texts.push('# ' + page.name + '\n' + page.text); docs.push({ name: page.name, size: new Blob([page.text]).size, text: page.text }); }
       readDrop.classList.add('is-busy');
       readMsg.textContent = page ? 'قرأنا موقعك ✓ البوت عم يتدرّب عليه… بتاخد حوالي 20 ثانية.' : 'عم نقرأ ملفاتك… بتاخد حوالي 20 ثانية.';
@@ -1053,10 +1091,13 @@
           return toB64(f).then(function (d) { imgs.push({ type: 'image/jpeg', data: d, name: f.name, size: f.size }); }, function () { skipped.push(f.name); }).then(next);
         }
         if (f.size > 50 * 1048576) { skipped.push(f.name); return next(); }
-        return fileText(f).then(function (t) {
+        var isPdf = /\.pdf$/i.test(f.name), shots = !isPdf ? Promise.resolve(0)
+          : pdfPages(f, 4 - imgs.length).then(function (l) { l.forEach(function (d) { imgs.push({ type: 'image/jpeg', data: d, name: f.name, size: 0, pdf: true }); }); return l.length; }, function () { return 0; });
+        return shots.then(function (n) { return fileText(f).then(null, function (e) { if (n) return ''; throw e; }).then(function (t) {
           t = String(t || '').trim();
+          if (!t && n) { imgs.forEach(function (x) { if (x.name === f.name) x.scan = true; }); if (n >= 4) longScan = true; return; }
           if (t) { texts.push('# ' + f.name + '\n' + t); docs.push({ name: f.name, size: f.size, text: t }); } else skipped.push(f.name);
-        }, function () { skipped.push(f.name); }).then(next);
+        }); }).then(next, function () { skipped.push(f.name); return next(); });
       }
       return next().then(function () {
         if (!imgs.length && !texts.length) throw new Error('nothing');
@@ -1074,10 +1115,15 @@
         if (j.draft.booking_enabled && !form.elements.booking_enabled.checked) { d.booking_enabled = true; d.work_hours = DEFAULT_WH; }
         $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
         if (custom) custom.hidden = true;
-        clearExample(form); fillForm(form, d); showFields();
+        // Reply choices and learned style stay when more files are read.
+        var kept = form.elements.rules.value.split('\n').filter(function (l) { return /^(طول الرد|الإيموجي|البيع|إذا ما عرفت الجواب|أسلوب صاحب الشغل|مثال من ردودي|السعر ثابت|إذا الزبون فاوض عالسعر):/.test(l); });
+        clearExample(form);
+        if (d.rules && kept.length) d.rules = String(d.rules).split('\n').filter(function (l) { return kept.indexOf(l) < 0; }).concat(kept).join('\n');
+        fillForm(form, d); showFields();
         // The files' own text, and what Claude read in the photos, go to the knowledge base.
         var kb = docs.map(function (x) { return kbAdd(x.name, x.size, x.text).catch(function () {}); });
-        if (j.kb_text) kb.push(kbAdd('من الصور: ' + imgs.map(function (x) { return x.name; }).join('، ').slice(0, 100),
+        var pics = imgs.filter(function (x) { return !x.pdf || x.scan; });   // a PDF with real text is already saved as text
+        if (j.kb_text && pics.length) kb.push(kbAdd('من الصور: ' + pics.map(function (x) { return x.name; }).join('، ').slice(0, 100),
           imgs.reduce(function (a, x) { return a + Number(x.size || 0); }, 0) || new Blob([j.kb_text]).size, j.kb_text).catch(function () {}));
         return Promise.all(kb).then(function () {
           if (typeof loadKb === 'function' && $('[data-kb-list]')) loadKb();
@@ -1086,10 +1132,8 @@
       }).then(function (r) {
         if (r && r.error) { readMsg.textContent = 'قرأنا الملفات بس ما زبط نحفظ: ' + r.error.message; return; }
         readMsg.textContent = 'تمام ✅ قرأنا ملفاتك وعبّينا معلومات شغلك' + (skipped.length ? ' (ما قدرنا نقرأ: ' + skipped.join('، ') + ')' : '') + '. راجعها، وشوف البوت كيف بيرد.';
-        $('[data-bot-saved]').textContent = 'عبّيناها من ملفاتك. راجع المعلومات وعدّل إذا في إشي ناقص.';
-        newSession(); demoKey = '';
-        showSim();
-        autoChat(0, 2, 0);
+        demoKey = '';
+        openReview((page ? 'قرأنا موقعك.' : 'قرأنا ملفاتك.') + ' راجعه بسرعة، وصلّح أي إشي مش مزبوط.' + (skipped.length ? ' ما قدرنا نقرأ: ' + skipped.join('، ') + '.' : '') + (longScan ? ' قرأنا أول 4 صفحات بس من الـ PDF، لأنه صور.' : ''));
       }).catch(function (err) {
         var m = err && err.message;
         readMsg.textContent = m === 'nothing' ? 'ما قدرنا نقرأ هالملفات. جرّب صورة أوضح، أو PDF أو Word أو Excel.'
@@ -1566,6 +1610,25 @@
       document.head.appendChild(s);
     });
     return libs[src];
+  }
+  // First pages as pictures: menus and price tables read far more accurately than their raw text, and scans have no text.
+  function pdfPages(f, max) {
+    if (max < 1) return Promise.resolve([]);
+    return Promise.all([import(CDN + 'pdfjs-dist@4.10.38/build/pdf.min.mjs'), f.arrayBuffer()]).then(function (a) {
+      a[0].GlobalWorkerOptions.workerSrc = CDN + 'pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+      return a[0].getDocument({ data: a[1] }).promise;
+    }).then(function (doc) {
+      var out = [], i = 0, n = Math.min(doc.numPages, max);
+      function next() {
+        if (++i > n) return out;
+        return doc.getPage(i).then(function (p) {
+          var v = p.getViewport({ scale: 1 }), k = Math.min(3, 1568 / Math.max(v.width, v.height)), vp = p.getViewport({ scale: k });
+          var cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+          return p.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise.then(function () { out.push(cv.toDataURL('image/jpeg', 0.82).split(',')[1]); return next(); });
+        });
+      }
+      return next();
+    });
   }
   function pdfText(buf) {
     return import(CDN + 'pdfjs-dist@4.10.38/build/pdf.min.mjs').then(function (pdfjs) {
