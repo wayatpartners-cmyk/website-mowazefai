@@ -523,16 +523,15 @@
     daily_limit: 'وصلت حد التجربة لليوم. بتقدر تكمّل بكرا.',
     inactive: 'اشتراكك موقوف. جدّده من صفحة الباقات عشان ترجع تجرّب.'
   };
-  // The offer shows only after the client has seen the bot work: 3 replies tried, or the trial used up.
+  // The offer shows once the client has seen the bot reply (many stop after 1 or 2 replies), or the trial is used up.
   function setLeft(n) {
     if (typeof n !== 'number') return;
     $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); });
     var used = 10 - n, cta = $('[data-trial-cta]');
     if (isTrial && used >= 1 && !setLeft.first) { setLeft.first = true; ga('trial_first_reply'); }
-    if (cta && isTrial && (used >= 3 || n <= 0)) {
+    if (cta && isTrial && (used >= 1 || n <= 0)) {
       var firstShow = cta.hidden;
       if (firstShow) ga('trial_engaged', { replies_used: used });
-      trialSeen = true; sendFollowup();
       cta.hidden = false;
       $$('[data-nav-trial] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });
       // Point to the offer from inside the chat, where the customer is looking.

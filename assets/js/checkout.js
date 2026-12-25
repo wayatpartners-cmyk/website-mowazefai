@@ -38,6 +38,9 @@
   var wa = $('[data-co-wa]');
   if (wa) wa.href = wa.href.replace(/text=[^&]*/, 'text=' + encodeURIComponent('مرحبا، بدي أشترك بباقة ' + plan.name + ' (' + plan.price + ' ' + plan.per + ')'));
 
+  // The founder link is sent after the free trial, so it doesn't need the trial offer again.
+  if (key === 'founder') { var tryBox = $('[data-co-try]'); if (tryBox) tryBox.remove(); }
+
   var box = $('[data-co-plans]');
   ['launch', 'core', 'pro'].forEach(function (k) {
     var a = document.createElement('a');
