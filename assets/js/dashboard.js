@@ -520,6 +520,8 @@
         ? 'معلوماتك محفوظة. اشترك، والبوت بيرجع يرد على زباينك على نفس الرقم.'
         : 'اربط رقمك، جرّب البوت، ووافق عليه. بتخلص التجربة ' + fmtDate(c.trial_ends_at) + '، وإذا ما اشتركت البوت بيوقف وما بتدفع إشي.';
       box.hidden = false;
+      var st = $('[data-st="paid"]');
+      if (st) { $('b', st).textContent = over ? 'خلصت تجربتك المجانية' : 'تجربتك المجانية شغّالة'; $('span', st).textContent = over ? 'اشترك عشان البوت يرجع يرد.' : '7 أيام ببلاش، بدون دفع.'; st.classList.toggle('is-done', !over); }
       ['[data-renew]', '[data-renew-short]'].forEach(function (s) { var el = $(s); if (el) el.textContent = ''; });
     });
   }

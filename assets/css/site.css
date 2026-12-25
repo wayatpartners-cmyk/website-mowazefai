@@ -814,6 +814,7 @@ html.offer-ended .o-off { display: inline; }
 .path2 li { display: grid; gap: 2px; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 .path2 li:first-child { border-color: var(--accent); }
 .path2 span { color: var(--muted); font-size: .92rem; }
+.path2 b span { color: inherit; font-size: inherit !important; }
 .train-card .path2 { margin: 0 0 18px; }
 @media (min-width: 700px) { .path2 { grid-template-columns: 1fr 1fr; } }
 
