@@ -61,22 +61,49 @@
     renderClients();
   }
 
+  function daysLeft(iso) {
+    var n = Math.ceil((new Date(iso).getTime() - Date.now()) / 864e5);
+    return n <= 0 ? 'عم توقف' : n === 1 ? 'ضايل يوم' : n === 2 ? 'ضايل يومين' : 'ضايل ' + n + ' أيام';
+  }
+
+  // 7 free days on the client's own number, and payments made outside Whop. First click asks, second click does it.
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tstart],[data-tpaid]'); if (!b || b.disabled) return;
+    var start = b.hasAttribute('data-tstart'), label = b.textContent;
+    if (!b.hasAttribute('data-sure')) {
+      b.setAttribute('data-sure', ''); b.textContent = 'متأكدة؟';
+      setTimeout(function () { if (!b.disabled) { b.removeAttribute('data-sure'); b.textContent = label; } }, 4000);
+      return;
+    }
+    b.disabled = true; b.textContent = '…';
+    sb.rpc(start ? 'admin_start_trial' : 'admin_confirm_paid', { p_email: b.getAttribute(start ? 'data-tstart' : 'data-tpaid') }).then(function (r) {
+      var ok = !r.error && r.data && r.data.ok;
+      b.textContent = ok ? 'تم ✓' : 'ما زبط';
+      setTimeout(fetchData, 1200);
+    });
+  });
+
   function renderClients() {
     var rows = (data.clients || []).filter(function (c) {
       if (filter === 'paid') return c.paid;
-      if (filter === 'follow') return !c.paid && c.tried > 0;
+      if (filter === 'live') return !c.paid && !!c.trial_ends;
+      if (filter === 'follow') return !c.paid && !c.trial_ends && c.tried > 0;
       if (filter === 'untried') return !c.paid && !c.tried;
       return true;
     });
     $('[data-empty]').hidden = rows.length > 0;
     $('[data-clients]').innerHTML = rows.map(function (c) {
       var state = c.paid ? '<span class="adm-tag adm-tag--paid">مشترك' + (c.plan ? ' · ' + esc(c.plan) : '') + '</span>'
+        : c.trial_ends && c.status === 'active' ? '<span class="adm-tag adm-tag--hot">7 أيام · ' + daysLeft(c.trial_ends) + '</span>'
+        : c.trial_ends ? '<span class="adm-tag">خلصت الـ7 أيام</span>'
         : c.status === 'trial' ? (c.tried >= 10 ? '<span class="adm-tag adm-tag--hot">خلّص التجربة</span>' : '<span class="adm-tag">تجربة</span>')
         : '<span class="adm-tag">' + esc(c.status) + '</span>';
       var wa = String(c.whatsapp || '').replace(/\D/g, '');
       var hi = 'هلا ' + (c.name || '') + '، معك آية من موظف AI 👋 شفت إنك جرّبت البوت على موقعنا، كيف لقيته؟';
       var acts = (wa ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(hi) + '">واتساب</a>' : '') +
-        (c.email ? '<a href="mailto:' + esc(c.email) + '">إيميل</a>' : '');
+        (c.email ? '<a href="mailto:' + esc(c.email) + '">إيميل</a>' : '') +
+        (c.email && !c.paid && c.status === 'trial' && !c.trial_ends ? '<button type="button" data-tstart="' + esc(c.email) + '">فعّل 7 أيام</button>' : '') +
+        (c.email && !c.paid && c.trial_ends ? '<button type="button" data-tpaid="' + esc(c.email) + '">دفع كاش/تحويل</button>' : '');
       return '<tr><td><b>' + esc(c.name || '–') + '</b>' + (c.type ? ' <span class="adm-tag">' + esc(TYPE[c.type] || c.type) + '</span>' : '') + '<small>' + esc(c.email) + '</small></td>' +
         '<td>' + state + '</td><td>' + num(c.tried) + '/10</td><td>' + num(c.convs) + '</td>' +
         '<td>' + esc(srcName(c.source)) + (c.campaign ? '<small>' + esc(c.campaign) + '</small>' : '') + '</td>' +

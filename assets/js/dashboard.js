@@ -506,7 +506,22 @@
       if (!trial) { setupReports(); setupAgents(); setupWidget(); }
     });
     if (!trial) { loadLeads(u.client_id); loadAppts(u.client_id); setupAccount(); setupThreads(); countLeads(u.client_id); }
-    if (!trial) { setupWa(); setupMeta(u.client_id); }
+    if (!trial) { setupWa(); setupMeta(u.client_id); paintLiveTrial(u.client_id); }
+  }
+
+  // 7 free days on the client's own number: how long is left and how to keep the bot on.
+  function paintLiveTrial(cid) {
+    sb.from('clients').select('status,trial_ends_at,whop_membership_id').eq('id', cid).maybeSingle().then(function (r) {
+      var c = r && r.data, box = $('[data-live-trial]');
+      if (!c || !box || !c.trial_ends_at || c.whop_membership_id) return;
+      var over = c.status !== 'active', n = Math.max(1, Math.ceil((new Date(c.trial_ends_at).getTime() - Date.now()) / 864e5));
+      $('[data-lt-title]').textContent = over ? 'خلصت الـ7 أيام، والبوت وقف يرد' : 'تجربتك المجانية: ' + (n === 1 ? 'ضايل يوم واحد' : n === 2 ? 'ضايل يومين' : 'ضايل ' + n + ' أيام');
+      $('[data-lt-text]').textContent = over
+        ? 'معلوماتك محفوظة. اشترك، والبوت بيرجع يرد على زباينك على نفس الرقم.'
+        : 'اربط رقمك، جرّب البوت، ووافق عليه. بتخلص التجربة ' + fmtDate(c.trial_ends_at) + '، وإذا ما اشتركت البوت بيوقف وما بتدفع إشي.';
+      box.hidden = false;
+      ['[data-renew]', '[data-renew-short]'].forEach(function (s) { var el = $(s); if (el) el.textContent = ''; });
+    });
   }
 
   // GA4 funnel events (site.js loads gtag when GA_ID is set; silent otherwise).
@@ -560,7 +575,7 @@
   }
   function bubble(role, text) {
     var chat = $('[data-sim-chat]');
-    var d = document.createElement('div'); d.className = 'm ' + role; d.textContent = text;
+    var d = document.createElement('div'); d.className = 'm ' + role; d.textContent = /^bot/.test(role) ? String(text).replace(/\*\*(.+?)\*\*/g, '$1') : text;
     chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d;
   }
   function simMsg(t) { $('[data-sim-msg]').textContent = t || ''; }
@@ -2125,6 +2140,15 @@
     return callSim({ role: 'bot', text: text }).then(function (j) {
       typing.remove(); simBusy = false;
       if (isTrial) setLeft(j.remaining);
+      if (isTrial && !botReply.own) setTimeout(function () {
+        // Trying a ready-made example proves little: point to the client's own business while replies are left.
+        var f = $('[data-bot-form]');
+        if (botReply.own || !f || !exampleFields(f).length || !(j.remaining > 0)) return;
+        botReply.own = true;
+        var nb = bubble('note', 'هاد مثال جاهز. جرّبه على محلك إنت: حط رابط صفحتك أو صورة أسعارك ←');
+        nb.style.cursor = 'pointer'; nb.style.textDecoration = 'underline';
+        nb.addEventListener('click', function () { goPane('biz'); });
+      }, 1800);
       return say('bot', j.reply || '…').then(function () {
         (Array.isArray(j.images) ? j.images : []).slice(0, 3).forEach(function (im) { botPhoto(im.url, im.caption); });
         var L = j.lead;
