@@ -107,7 +107,7 @@
         nav.appendChild(btn('btn btn-ghost', 'السابق', function () { go(1); }));
         nav.appendChild(btn('btn btn-primary', 'التالي', function () { o.products.save(); go(3); }));
       } else {
-        var t = el('label', 'rv-tone'); t.appendChild(el('span', '', 'اللهجة')); var sel = form.elements.tone.cloneNode(true); sel.removeAttribute('name'); sel.value = form.elements.tone.value;
+        var t = el('label', 'rv-tone'); t.appendChild(el('span', '', 'أسلوب الرد')); var sel = form.elements.tone.cloneNode(true); sel.removeAttribute('name'); sel.value = form.elements.tone.value;
         sel.addEventListener('change', function () { form.elements.tone.value = sel.value; }); t.appendChild(sel);
         root.appendChild(styleBox()); var g = el('div', 'rv-grid'); g.appendChild(t); CHOICES.forEach(function (c) { g.appendChild(chips(c)); }); root.appendChild(g);
         nav.appendChild(btn('btn btn-ghost', 'السابق', function () { if (!busy) go(o.products ? 2 : 1); }));

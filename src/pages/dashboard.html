@@ -328,6 +328,15 @@ robots: noindex, nofollow
 .lc-buy { width: 100%; justify-content: center; font-size: 1.1rem; }
 .lc-terms { margin: 10px 0 14px; text-align: center; font-size: .92rem; line-height: 1.7; }
 .lc-now { font-size: 1rem; }
+.tone-ex { display: grid; gap: 8px; margin: 4px 0 8px; padding: 14px; border-radius: 14px; background: #efeae2; }
+.tone-ex small { color: rgba(0,0,0,.6); } .tone-ex span { font-size: .86rem; color: rgba(0,0,0,.7); line-height: 1.7; }
+.tone-ex p { margin: 0; max-width: 84%; padding: 9px 13px; border-radius: 14px; line-height: 1.6; }
+.tone-ex .c { background: #d9fdd3; justify-self: start; } .tone-ex .b { background: #fff; justify-self: end; }
+.cal-box { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; display: grid; gap: 8px; justify-items: start; }
+.cal-box .dash-note { margin: 0; } .cal-box .dash-note:empty { display: none; }
+.know-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.know-list button { font: inherit; font-size: .88rem; padding: 7px 13px; min-height: 40px; border-radius: 999px; border: 1px dashed rgba(0,0,0,.25); background: #fff; color: var(--muted); cursor: pointer; }
+.know-list button.is-ok { border: 1px solid #bfe6cf; background: #eefaf2; color: #0f6b3a; }
 .launch-card .lc-more { margin: 12px 0 0; text-align: center; font-size: .9rem; color: var(--muted); line-height: 1.8; }
 .lc-more a { color: var(--accent); font-weight: 600; text-decoration: underline; }
 @media (prefers-reduced-motion: reduce) { .lc-chat p { animation: none; } }
@@ -339,15 +348,21 @@ robots: noindex, nofollow
     <div class="dash-card train-card" id="train" data-read-drop>
       <div data-trial hidden><ol class="path2"><li><b>هلأ، ببلاش</b><span>تجربة سريعة من معلومات شغلك: 10 ردود جوّا الموقع، بدون بطاقة.</span></li><li><b><span data-founder>بعدها، 7 أيام ببلاش</span><span class="founder-off">بعد الاشتراك</span></b><span>نفس البوت بيشتغل على رقم الواتساب تبعك، وعلى إنستغرام وفيسبوك.</span></li></ol></div>
       <h3>خلّي البوت يتدرّب لحاله ⚡</h3>
-      <p class="dash-note">حط رابط موقعك أو متجرك، أو ارفع صورة المنيو والأسعار. البوت بيقرأها، وبيفرجيك شو تعلّم، وإنت بتختار كيف يرد.</p>
+      <p class="dash-note">حط رابط موقعك، أو ارفع المنيو أو الكتالوج أو قائمة الأسعار (PDF، Word، Excel، أو صور). البوت بيقرأها وبيفرجيك شو تعلّم قبل ما تعتمده. صور المنتجات اللي بتنبعت للزبون بتضيفها من «منتجاتك».</p>
       <form class="dash-inline" data-link-form novalidate>
         <input class="field" name="url" dir="ltr" inputmode="url" autocomplete="url" maxlength="300" placeholder="www.mystore.com" aria-label="رابط موقعك أو متجرك">
         <button class="btn btn-primary" type="submit">درّبه من الرابط</button>
       </form>
-      <label class="btn btn-ghost biz-read-btn">📎 ارفع صور أو ملفات<input type="file" data-read-file multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md" hidden></label>
+      <label class="btn btn-ghost biz-read-btn">📄 ارفع PDF أو Excel أو صور<input type="file" data-read-file multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md" hidden></label>
       <p class="dash-note biz-read-msg" data-read-msg role="status"></p>
       <p class="dash-note train-or">ما عندك رابط ولا ملف؟ جاوب على كم سؤال سريع تحت 👇</p>
     </div>
+    </div>
+
+    <div class="dash-card know" data-know data-pane="bot biz" hidden>
+      <div class="dash-usage-top"><h3>شو بيعرف البوت عن شغلك</h3><b data-know-pct></b></div>
+      <p class="dash-note" data-know-note></p>
+      <div class="know-list" data-know-list></div>
     </div>
 
     <div class="pr-home" data-products-home data-pane="bot biz"><div class="dash-card pr" id="products"></div></div>
@@ -361,16 +376,22 @@ robots: noindex, nofollow
       <p class="dash-note">كل المعلومات اللي البوت بيجاوب منها. <button class="qz-link" type="button" data-quick-open>بفضّل سؤال سؤال</button></p>
       <section class="wz-page" data-wz="1">
         <h4 class="wz-q">👋 خلّينا نتعرّف على شغلك</h4>
-        <p class="dash-note wz-hint">اسم محلك أو صفحتك، وشو نوعه، ووين، وكيف بدك البوت يحكي.</p>
+        <p class="dash-note wz-hint">اسم محلك أو صفحتك، ونوعه، ومدينته، وأسلوب الرد على الزباين.</p>
       <div class="dash-fields">
         <label>اسم الشغل<input class="field" name="business_name" required maxlength="120"></label>
         <label>نوع الشغل<input class="field" name="business_type" placeholder="عيادة أسنان، متجر ملابس، مطعم…" maxlength="120"></label>
         <label>المدينة<input class="field" name="city" placeholder="عمّان" maxlength="80"></label>
-        <label>طريقة الحكي
+        <label>أسلوب الرد
           <select class="field" name="tone">
-            <option>أردنية ودودة</option><option>أردنية رسمية ومحترمة</option><option>فلسطينية ودودة</option><option>شامية ودودة</option><option>خليجية ودودة</option><option>مصرية ودودة</option><option>عراقية ودودة</option><option>مغاربية ودودة</option><option>فصحى بسيطة</option><option>English (friendly)</option>
+            <option value="أردنية ودودة">ودود وقريب</option><option value="أردنية رسمية ومحترمة">رسمي ومحترم</option><option value="أردنية مختصرة ومباشرة">مختصر ومباشر</option><option value="أردنية مقنعة بتركّز على البيع">مقنع وبيّاع</option>
           </select>
         </label>
+      </div>
+      <div class="tone-ex" data-tone-ex>
+        <small>مثال على هالأسلوب</small>
+        <p class="c">الفستان الأسود متوفر مقاس M؟ وقديش سعره؟</p>
+        <p class="b" data-tone-reply></p>
+        <span>🌍 اللغة واللهجة مش لازم تختارهم: البوت بيرد على كل زبون بنفس لغته ولهجته، عربي أو إنجليزي أو غيره.</span>
       </div>
       </section>
       <section class="wz-page" data-wz="2">
@@ -382,7 +403,10 @@ robots: noindex, nofollow
       <section class="wz-page" data-wz="3">
         <h4 class="wz-q">💰 قديش أسعارك؟</h4>
         <p class="dash-note wz-hint">أكثر سؤال بيسألوه الزباين. اكتب الأسعار زي ما بتحكيها للزبون.</p>
-      <label>الأسعار<textarea class="field" name="prices" rows="4" placeholder="مثلاً: تنظيف أسنان 25 دينار" maxlength="30000"></textarea></label>
+      <label>الأسعار<textarea class="field" name="prices" rows="4" placeholder="تنظيف أسنان: 25 دينار&#10;تبييض: 120 دينار" maxlength="30000"></textarea></label>
+      <label>العروض والخصومات الحالية (اختياري)<textarea class="field" name="offers" rows="3" placeholder="خصم 20% على كل العبايات&#10;اشتري قطعتين والتوصيل مجاني" maxlength="1500"></textarea></label>
+      <div class="dash-fields"><label>العرض ساري لغاية (اختياري)<input class="field" type="date" name="offers_until"></label></div>
+      <p class="dash-note">البوت بيذكر العرض للزبون المهتم أو المتردد، وبيوقف يحكي عنه لحاله بعد هالتاريخ.</p>
       </section>
       <section class="wz-page" data-wz="4">
         <h4 class="wz-q">🕘 إيمتى فاتحين ووين؟</h4>
@@ -418,6 +442,16 @@ robots: noindex, nofollow
               <select class="field" name="slot_minutes"><option value="15">15 دقيقة</option><option value="20">20 دقيقة</option><option value="30" selected>30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونص</option><option value="120">ساعتين</option></select>
             </label>
             <label>كم زبون بنفس الوقت<input class="field" type="number" name="slot_capacity" min="1" max="20" value="1"></label>
+          </div>
+          <div class="cal-box" data-cal>
+            <b>📅 اربط المواعيد بكالندرك</b>
+            <p class="dash-note">كل موعد بيحجزه البوت بيظهر بكالندر Google أو iPhone تبعك، مع اسم الزبون ورقمه.</p>
+            <button class="btn btn-ghost" type="button" data-cal-show>اعرض خيارات الربط</button>
+            <div data-cal-links hidden>
+              <div class="dash-actions"><a class="btn btn-primary" data-cal-google target="_blank" rel="noopener">ضيفه على Google Calendar</a><a class="btn btn-ghost" data-cal-apple>ضيفه على iPhone أو Mac</a><button class="btn btn-ghost" type="button" data-cal-copy>انسخ الرابط</button></div>
+              <p class="dash-note">الرابط خاص فيك، لا تشاركه. Google بيحدّث الكالندر كل كم ساعة، فالموعد الجديد ممكن يتأخر ليظهر. ولهلأ الربط باتجاه واحد: المواعيد اللي بتضيفها بإيدك على الكالندر ما بتسكّر الوقت عند البوت.</p>
+            </div>
+            <p class="dash-note" data-cal-msg role="status"></p>
           </div>
         </div>
       </fieldset>
@@ -570,6 +604,21 @@ robots: noindex, nofollow
         <button class="btn btn-primary" type="button" data-wa-connect>اعرض رمز الربط</button>
       </div>
       <p class="dash-note" data-wa-msg role="status"></p>
+    </div>
+
+    <div class="dash-card" data-paid-only data-pane="connect" id="calendar">
+      <h3>اربط الكالندر</h3>
+      <p class="dash-note">لازم يكون الحجز التلقائي مفعّل من «معلومات شغلك» بتبويب البوت.</p>
+      <div class="cal-box" data-cal>
+            <b>📅 اربط المواعيد بكالندرك</b>
+            <p class="dash-note">كل موعد بيحجزه البوت بيظهر بكالندر Google أو iPhone تبعك، مع اسم الزبون ورقمه.</p>
+            <button class="btn btn-ghost" type="button" data-cal-show>اعرض خيارات الربط</button>
+            <div data-cal-links hidden>
+              <div class="dash-actions"><a class="btn btn-primary" data-cal-google target="_blank" rel="noopener">ضيفه على Google Calendar</a><a class="btn btn-ghost" data-cal-apple>ضيفه على iPhone أو Mac</a><button class="btn btn-ghost" type="button" data-cal-copy>انسخ الرابط</button></div>
+              <p class="dash-note">الرابط خاص فيك، لا تشاركه. Google بيحدّث الكالندر كل كم ساعة، فالموعد الجديد ممكن يتأخر ليظهر. ولهلأ الربط باتجاه واحد: المواعيد اللي بتضيفها بإيدك على الكالندر ما بتسكّر الوقت عند البوت.</p>
+            </div>
+            <p class="dash-note" data-cal-msg role="status"></p>
+          </div>
     </div>
 
     <div class="dash-card" data-paid-only data-pane="connect" id="web-widget">
@@ -1085,9 +1134,10 @@ html.mz-review .pr-home, html.mz-review [data-train-home], html.mz-review [data-
 .auth-consent { margin-top: 10px; font-weight: 500 !important; font-size: .9em; align-items: flex-start !important; }
 .auth-consent input { margin-top: 3px; flex: none; }
 .wh { display: grid; gap: 6px; margin: 8px 0; }
-.wh-row { display: grid; grid-template-columns: 110px 1fr 1fr; gap: 8px; align-items: center; }
+.dash-book { min-width: 0; }
+.wh-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: center; }
 .wh-row label { display: flex; align-items: center; gap: 6px; margin: 0; font-weight: 600; }
-.wh-row input[type=time] { padding: 6px 8px; }
+.wh-row input[type=time] { padding: 6px 8px; min-width: 0; width: 100%; }
 .dash-inline { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .dash-inline .field { flex: 1 1 180px; }
 .int-block { border-top: 1px solid rgba(0,0,0,.08); padding-top: 14px; margin-top: 14px; }

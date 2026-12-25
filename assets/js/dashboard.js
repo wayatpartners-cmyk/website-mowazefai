@@ -531,7 +531,7 @@
 
   // ---- Bot setup: business info (bot_configs) → simulated chat → approve ----
   var SIM_URL = 'https://blue-wasp-140187.hostingersite.com/webhook/mowazef-sim';
-  var BOT_FIELDS = ['business_name', 'business_type', 'city', 'tone', 'about', 'services', 'prices', 'hours', 'location', 'booking', 'faq', 'rules', 'handoff_contact'];
+  var BOT_FIELDS = ['business_name', 'business_type', 'city', 'tone', 'about', 'services', 'prices', 'hours', 'location', 'booking', 'faq', 'rules', 'handoff_contact', 'offers'];
   var BOT_STATUS = { draft: ['مسودة', ''], approved: ['تمت الموافقة، عم نربطه بصفحاتك', 'is-approved'], live: ['شغّال على صفحاتك', 'is-live'] };
   var botReady = false, simSession = '', transcript = [], simBusy = false, isTrial = false, userEmail = '', botClientId = null;
   var LIMIT_MSG = {
@@ -985,19 +985,82 @@
     next();
   }
 
+  // Reply style: four styles with a sample. A value saved before (a dialect) stays as its own choice.
+  function ensureTone(form, v) {
+    var s = form.elements.tone; v = String(v || '').trim(); if (!v) return;
+    if (!Array.prototype.some.call(s.options, function (o) { return o.value === v; })) { var o = document.createElement('option'); o.value = v; o.textContent = v; s.appendChild(o); }
+  }
+  function paintTone(form) {
+    var box = $('[data-tone-ex]'), v = form.elements.tone.value, t = (window.mzTones || []).filter(function (x) { return x[0] === v; })[0];
+    if (!box) return;
+    $('[data-tone-reply]', box).textContent = t ? t[2] : 'رد ودود بلهجة ' + v + '، وبيتحوّل للهجة الزبون لما يحكي معه.';
+  }
+
+  // What the bot really gets: read back from my_context, the same function the n8n bot calls.
+  var knowTimer = null;
+  function paintKnow() {
+    clearTimeout(knowTimer);
+    knowTimer = setTimeout(function () {
+      Promise.all([sb.rpc('my_context'), sb.from('kb_docs').select('id', { count: 'exact', head: true })]).then(function (rs) {
+        var c = rs[0] && rs[0].data, box = $('[data-know]'); if (!c || !box) return;
+        var has = function (k) { return !!String(c[k] || '').trim(); }, files = (rs[1] && rs[1].count) || 0, prods = (c.products || []).length;
+        var live = has('offers') && (!c.offers_until || c.offers_until >= new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10));
+        var items = [['نوع الشغل', has('business_type'), 'business_type'], ['الخدمات أو المنتجات' + (prods ? ' (' + prods + ')' : ''), has('services') || prods > 0, 'services'],
+          ['الأسعار', String(c.prices || '').replace(/العروض الحالية[\s\S]*/, '').trim() !== '', 'prices'], ['ساعات الدوام', has('hours'), 'hours'], ['العنوان', has('location'), 'location'],
+          ['طريقة الطلب', has('booking'), 'booking'], ['الأسئلة المتكررة', has('faq'), 'faq'], ['مين يستلم الزبون', has('handoff_contact'), 'handoff_contact']];
+        var ok = items.filter(function (x) { return x[1]; }).length, extra = [['العروض', live, 'offers'], ['ملفات' + (files ? ' (' + files + ')' : ''), files > 0, ''], ['صور منتجات' + ((c.catalog || []).length ? ' (' + c.catalog.length + ')' : ''), (c.catalog || []).length > 0, '']];
+        box.hidden = ok < 2;
+        $('[data-know-pct]').textContent = Math.round(ok / items.length * 100) + '%';
+        $('[data-know-note]').textContent = ok === items.length ? 'كل المعلومات الأساسية وصلت للبوت ✓' : 'هاي المعلومات اللي وصلت فعلاً للبوت. اكبس على الناقص وكمّله، فبيجاوب أحسن.';
+        var list = $('[data-know-list]'); list.textContent = '';
+        items.concat(extra).forEach(function (x) {
+          var b = document.createElement('button'); b.type = 'button'; b.className = x[1] ? 'is-ok' : ''; b.textContent = (x[1] ? '✓ ' : '+ ') + x[0];
+          b.addEventListener('click', function () {
+            var f = $('[data-bot-form]'); if (x[2]) { showFields(); f.elements[x[2]].scrollIntoView({ behavior: 'smooth', block: 'center' }); f.elements[x[2]].focus({ preventScroll: true }); }
+            else { var t = $(x[0].indexOf('صور') === 0 ? '#products' : '#train'); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          });
+          list.appendChild(b);
+        });
+      }).catch(function () {});
+    }, 500);
+  }
+
+  // Bookings in the client's own calendar: a private feed Google Calendar and iPhone subscribe to.
+  $$('[data-cal]').forEach(function (box) {
+    var feed = '', msg = $('[data-cal-msg]', box);
+    $('[data-cal-show]', box).addEventListener('click', function () {
+      var btn = this; btn.disabled = true; msg.textContent = '';
+      sb.rpc('my_calendar_token').then(function (r) {
+        btn.disabled = false;
+        if (r.error || !r.data) { msg.textContent = 'ما قدرنا نجهّز الرابط. جرّب كمان شوي.'; return; }
+        feed = location.host + '/api/calendar?k=' + r.data;
+        $('[data-cal-google]', box).href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent('webcal://' + feed);
+        $('[data-cal-apple]', box).href = 'webcal://' + feed;
+        $('[data-cal-links]', box).hidden = false; btn.hidden = true;
+      });
+    });
+    $('[data-cal-copy]', box).addEventListener('click', function () {
+      var url = 'https://' + feed;
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { msg.textContent = 'انسخ الرابط ✓'; }, function () { msg.textContent = url; });
+    });
+  });
+
   function fillForm(form, v) {
+    ensureTone(form, v.tone);
     BOT_FIELDS.forEach(function (k) { if (form.elements[k] && v[k] != null) form.elements[k].value = v[k]; });
     if (v.booking_enabled != null) setBooking(form, v);
+    paintTone(form);
   }
   function saveForm(form) {
     if (products) products.sync();
     var row = { client_id: botClientId };
     BOT_FIELDS.forEach(function (k) { if (form.elements[k]) row[k] = form.elements[k].value.trim(); });
+    row.offers_until = form.elements.offers_until.value || null;
     var bk = readBooking(form);
     Object.keys(bk).forEach(function (k) { row[k] = bk[k]; });
     var fl = readFollow(form);
     Object.keys(fl).forEach(function (k) { row[k] = fl[k]; });
-    return sb.from('bot_configs').upsert(row, { onConflict: 'client_id' });
+    return sb.from('bot_configs').upsert(row, { onConflict: 'client_id' }).then(function (r) { if (!r.error) paintKnow(); return r; });
   }
 
   // Files picked on the homepage before sign-up (IndexedDB, this browser only); read once, then removed.
@@ -1213,7 +1276,11 @@
     sb.from('bot_configs').select('*').eq('client_id', u.client_id).maybeSingle().then(function (r) {
       var c = (r && r.data) || {};
       if (!c.business_name) c.business_name = u.name;
+      ensureTone(form, c.tone);
       BOT_FIELDS.forEach(function (k) { if (form.elements[k] && c[k] != null) form.elements[k].value = c[k]; });
+      form.elements.offers_until.value = c.offers_until || '';
+      paintTone(form); form.elements.tone.addEventListener('change', function () { paintTone(form); });
+      paintKnow();
       setBooking(form, c);
       setFollow(form, c);
       EXAMPLES.forEach(function (ex) { if (c.business_name === ex.v.business_name && c.services === ex.v.services) demoKey = ex.key; });

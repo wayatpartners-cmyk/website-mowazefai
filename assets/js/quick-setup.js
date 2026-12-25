@@ -32,9 +32,12 @@
   var FROM_EXAMPLE = { store: ['store'], clinic: ['clinic'], restaurant: ['restaurant'], salon: ['salon'],
     realestate: ['services', 'مكتب عقاري'], travel: ['services', 'سياحة وسفر'], training: ['services', 'مركز تدريب'], other: ['other'] };
   var DAYSETS = { 'كل يوم': ['6', '0', '1', '2', '3', '4', '5'], 'السبت للخميس': ['6', '0', '1', '2', '3', '4'], 'الأحد للخميس': ['0', '1', '2', '3', '4'] };
-  var TONES = [['أردنية ودودة', 'هلا والله! تفضل، كيف بقدر أساعدك؟ 😊'], ['أردنية رسمية ومحترمة', 'أهلاً وسهلاً، تفضل كيف بنقدر نخدمك؟'],
-    ['فلسطينية ودودة', 'أهلين فيك! كيف بقدر أساعدك؟ 😊'], ['شامية ودودة', 'أهلين! شلون فيني ساعدك؟ 😊'], ['خليجية ودودة', 'هلا وغلا! شلون أقدر أساعدك؟ 😊'],
-    ['مصرية ودودة', 'أهلاً بيك! أقدر أساعدك إزاي؟ 😊'], ['فصحى بسيطة', 'أهلاً بك، كيف يمكنني مساعدتك؟'], ['English (friendly)', 'Hi there! How can I help? 😊']];
+  // [saved value, label, sample reply]. The bot always answers in the customer's own language and dialect.
+  var TONES = [['أردنية ودودة', 'ودود وقريب', 'أهلين فيك! آه متوفر مقاس M، وسعره 35 دينار 😊 بتحب أحجزلك إياه؟'],
+    ['أردنية رسمية ومحترمة', 'رسمي ومحترم', 'أهلاً وسهلاً بحضرتك. نعم، متوفر مقاس M، وسعره 35 دينار. بتحب نحجزه لحضرتك؟'],
+    ['أردنية مختصرة ومباشرة', 'مختصر ومباشر', 'متوفر M، بـ35 دينار. أحجزه إلك؟'],
+    ['أردنية مقنعة بتركّز على البيع', 'مقنع وبيّاع', 'ذوقك حلو! هاد من أكثر القطع طلباً، ومتوفر مقاس M بـ35 دينار. بتحب أثبّتلك إياه هلأ وبنرتّب التوصيل؟']];
+  window.mzTones = TONES;
 
   var GOALS = [['سعر', '💬 يجاوب عن الأسعار والأسئلة'], ['طلب', '🛒 ياخد الطلبات'], ['حجز', '📅 يحجز المواعيد'], ['مهتم', '🔔 يبعتلي كل زبون مهتم'], ['بيع', '🛍️ يقنع المتردد ويبيع']];
   var PARTS = ['', 'شغلك', 'معلوماتك', 'البوت تبعك'];
@@ -74,6 +77,8 @@
         talk: function () { return ['شو عندكم؟', 'عنا ' + list().slice(0, 4).join('، ') + '. شو اللي بيهمك؟']; } },
       { id: 'prices', kind: 'prices', when: function () { return !shop() && list().length > 0; }, q: 'قديش أسعارهم؟', hint: 'أكثر سؤال بيسألوه الزباين. اللي سعره بيختلف اكتب «من 20»، واللي مش متأكد منه اتركه فاضي.',
         talk: function () { var s = priced()[0]; return s ? ['قديش ' + s + '؟', s + ': ' + money(a.prices[s]) + '. بتحب نكمّل؟'] : null; } },
+      { id: 'offers', kind: 'text', q: 'عندك عروض أو خصومات هلأ؟ 🏷️', hint: 'البوت بيذكرها للزبون المهتم. إذا ما في، اكبس تخطّى.', ph: 'مثلاً: خصم 20% على العبايات لآخر الشهر',
+        talk: function () { return ['في عليها خصم؟', 'آه! عنا هلأ: ' + a.offers + ' 🎉']; } },
       { id: 'delivery', kind: 'one', when: function () { return a.type === 'store' || a.type === 'restaurant'; }, q: 'بتوصّل طلبات؟',
         opts: function () { return [['all', '🚚 آه، لكل المناطق'], ['city', '🛵 بس داخل مدينتي'], ['no', '🏬 لا، استلام بس']]; },
         talk: function () { return a.delivery === 'no' ? ['بتوصّلوا؟', 'حالياً الاستلام من عنا بس 🙏'] : null; } },
@@ -98,8 +103,8 @@
         talk: function () { return ['بتقبلوا تأمين؟', a.insurance + '.']; } },
       { id: 'botname', kind: 'one', part: 3, free: 'أو اكتب اسم من عندك', q: 'شو بدك نسمّي البوت تبعك؟ 🤖', hint: 'هيك بيعرّف عن حاله للزباين.', opts: function () { return ['سارة', 'ليان', 'ليث', 'آدم', ['none', 'بدون اسم']]; },
         talk: function () { return ['مرحبا', 'أهلاً وسهلاً! ' + (a.botname === 'none' ? 'معك ' + (a.name || 'فريقنا') : 'معك ' + a.botname + (a.name ? ' من ' + a.name : '')) + ' 🌷 كيف بقدر أساعدك؟']; } },
-      { id: 'tone', kind: 'one', part: 3, q: 'كيف بدك إياه يحكي؟', opts: function () { return TONES.map(function (t) { return t[0]; }); },
-        talk: function () { var t = TONES.filter(function (x) { return x[0] === a.tone; })[0]; return t ? ['مرحبا', t[1]] : null; } },
+      { id: 'tone', kind: 'one', part: 3, q: 'شو أسلوب الرد اللي بيناسب شغلك؟', hint: 'اللغة واللهجة تلقائي: بيرد على كل زبون بنفس لغته ولهجته.', opts: function () { return TONES.map(function (t) { return [t[0], t[1]]; }); },
+        talk: function () { var t = TONES.filter(function (x) { return x[0] === a.tone; })[0]; return t ? ['الفستان الأسود متوفر مقاس M؟ وقديش؟', t[2]] : null; } },
       { id: 'haggle', kind: 'one', part: 3, q: 'إذا الزبون فاوضه عالسعر؟', hint: 'البوت بيلتزم باللي بتختاره.', opts: function () { return [['firm', '🙂 السعر ثابت'], ['me', '🙋 يحوّله عليّ']]; },
         talk: function () { return ['في مجال بالسعر؟', a.haggle === 'firm' ? 'أسعارنا ثابتة وواضحة للكل 🙏' : 'خليني أوصّلك مع المسؤول وبيرد عليك.']; } },
       { id: 'handoff', kind: 'text', part: 3, q: 'آخر سؤال! لمين يحوّل الزبون إذا ما عرف الجواب؟', ph: 'الاسم ورقم الواتساب' }
@@ -119,6 +124,7 @@
       if (a.sub) set('business_type', T().word && a.sub.indexOf(T().word) < 0 ? T().word + ' ' + a.sub : a.sub);
       if (a.city) set('city', a.city);
       if (a.tone) set('tone', a.tone);
+      if (a.offers) set('offers', a.offers);
       if (list().length) set('services', list().join('\n'));
       // Saved price lines stay, except those of services priced (or removed) here.
       var p = priced().map(function (s) { return s + ': ' + money(a.prices[s]); })
