@@ -33,13 +33,22 @@
   $('[data-co-price]').textContent = String(plan.price);
   var per = $('[data-co-per]'); if (per) per.textContent = plan.per;
   $('[data-co-convs]').textContent = plan.convs.toLocaleString('en-US') + ' محادثة بالشهر' + (key === 'founder' ? ' · السعر مثبّت طول ما إنت مشترك' : '');
-  var usdNote = document.createElement('p'); usdNote.className = 'co-usd'; usdNote.textContent = 'الدفع بيتم بالدولار: $' + plan.usd + ' (يعادل ' + plan.price + ' دينار)' + ' بالشهر' + '.'; usdNote.style.cssText = 'font-size:.85rem;color:rgba(0,0,0,.6);margin:6px 0 0'; $('[data-co-convs]').after(usdNote);
+  var usdNote = document.createElement('p'); usdNote.className = 'co-usd'; usdNote.textContent = key === 'founder'
+    ? 'أول 7 أيام ببلاش، وبعدها بيندفع بالدولار: $' + plan.usd + ' (يعادل ' + plan.price + ' دينار) بالشهر. بتلغي قبل ما يخلصوا وما بتدفع إشي.'
+    : 'الدفع بيتم بالدولار: $' + plan.usd + ' (يعادل ' + plan.price + ' دينار)' + ' بالشهر' + '.'; usdNote.style.cssText = 'font-size:.85rem;color:rgba(0,0,0,.6);margin:6px 0 0'; $('[data-co-convs]').after(usdNote);
   if (plan.url) $('[data-co-fallback-link]').href = plan.url; else { $('[data-co-fallback-link]').remove(); var w0 = $('[data-co-wa]'); if (w0) { w0.className = 'btn btn-primary btn-block'; w0.style.marginTop = '0'; } }
   var wa = $('[data-co-wa]');
   if (wa) wa.href = wa.href.replace(/text=[^&]*/, 'text=' + encodeURIComponent('مرحبا، بدي أشترك بباقة ' + plan.name + ' (' + plan.price + ' ' + plan.per + ')'));
 
   // The founder checkout already includes the 7-day trial (card taken by Whop), so the extra trial box is hidden there.
-  if (key === 'founder') { var tryBox = $('[data-co-try]'); if (tryBox) tryBox.remove(); }
+  if (key === 'founder') {
+    var tryBox = $('[data-co-try]'); if (tryBox) tryBox.remove();
+    // The Arabic text must say the first 7 days are free (Whop's form says it only in English).
+    var lead = document.querySelector('.page-hero .lead');
+    if (lead) lead.textContent = 'أول 7 أيام ببلاش على رقمك. بتسجّل ببطاقتك وما بينسحب منها إشي فيهم، وبعدها 99 دينار بالشهر. العرض لحد راس السنة.';
+    var first = document.querySelector('.co-list li');
+    if (first) first.textContent = 'بعد التسجيل بتفتح لوحتك وبتمسح رمز QR، والبوت بيرتبط برقم الواتساب تبعك خلال دقايق.';
+  }
 
   var box = $('[data-co-plans]');
   ['launch', 'core', 'pro'].forEach(function (k) {
