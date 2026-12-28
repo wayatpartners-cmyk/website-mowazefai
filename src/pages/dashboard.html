@@ -39,6 +39,7 @@ robots: noindex, nofollow
         <button type="button" role="tab" data-auth-tab="signup" aria-selected="false">إنشاء حساب</button>
       </div>
       <div data-auth-step="email">
+        <p class="inapp-tip">فاتح الصفحة من جوّا إنستغرام أو فيسبوك؟ سجّل بالإيميل من هون. وإذا بدك تدخل بـ Google، اكبس النقاط الثلاث فوق وافتح الصفحة بالمتصفح.</p>
         <h2 class="auth-title" data-auth-title>أهلاً فيك من جديد.</h2>
         <p class="auth-sub" data-auth-sub>ادخل بإيميلك وكلمة السر.</p>
         <form data-login novalidate>
@@ -64,6 +65,7 @@ robots: noindex, nofollow
       <div data-auth-step="code" hidden>
         <h2 class="auth-title" data-code-title>اكتب رمز التحقق.</h2>
         <p class="auth-sub">بعتنا رمز على <b class="ltr-inline" data-auth-email></b>. إذا ما لقيته، شيّك على الـSpam.</p>
+        <p class="inapp-tip">افتح تطبيق الإيميل، خد الرمز، وارجع لهون.</p>
         <a class="btn btn-ghost auth-gmail" data-gmail href="https://mail.google.com/mail/u/0/#search/in%3Aanywhere+mowazefai" target="_blank" rel="noopener" hidden>📬 افتح Gmail وجيب الرمز</a>
         <form data-code novalidate>
           <div class="otp" data-otp dir="ltr" role="group" aria-label="رمز التحقق"></div>
@@ -104,8 +106,8 @@ robots: noindex, nofollow
         <button type="button" data-go="account">{{i:cog}}<span>الحساب والباقة</span></button>
       </nav>
       <nav class="app-nav app-nav--steps" data-nav-trial hidden aria-label="خطوات التجربة">
-        <button type="button" data-go="biz"><i>1</i><span>شغلك</span></button>
-        <button type="button" data-go="try"><i>2</i><span>جرّب بوتك</span></button>
+        <button type="button" data-go="try"><i>1</i><span>جرّب البوت</span></button>
+        <button type="button" data-go="biz"><i>2</i><span>علّمه شغلك</span></button>
         <button type="button" data-go="launch"><i>3</i><span>شغّله على صفحاتك</span></button>
       </nav>
       <div class="app-grow"></div>
@@ -275,12 +277,10 @@ robots: noindex, nofollow
       </div>
       <p class="dash-note">هاي محاكاة بنفس البوت اللي رح يرد على زباينك، وما بتنخصم من باقتك.</p>
       <p class="dash-note" data-trial hidden>ضايلك <b data-trial-left>10</b> ردود ببلاش. <span data-founder>وبعدها 7 أيام ببلاش،</span><span class="founder-off">بعد الاشتراك</span> نفس البوت بيرد على رقم الواتساب تبعك وعلى إنستغرام وفيسبوك.</p>
+      <p class="try-first" data-try-first hidden><b>هاد بوت «<span data-try-biz></span>»، مثال جاهز.</b> اسأله كأنك زبون. ضايلك <span data-trial-left>10</span> ردود ببلاش.</p>
       <div class="sim-chat" data-sim-chat aria-live="polite"></div>
       <p class="demo-cap" data-demo-cap aria-live="polite"></p>
-      <div class="demo-rail">
-        <p class="demo-rail-title">شو بيعمل البوت تبعك؟</p>
-        <div class="demo-feats" data-demo-feats></div>
-      </div>
+      <div class="try-chips" data-try-chips hidden></div>
       <form class="sim-input" data-sim-form>
         <input class="field" name="text" placeholder="اكتب كأنك زبون… مثلاً: قديش السعر؟" autocomplete="off" maxlength="1500">
         <button class="btn btn-primary" type="submit">ابعت</button>
@@ -291,8 +291,14 @@ robots: noindex, nofollow
       </div>
       <p class="dash-note" data-sim-msg role="status"></p>
       <div class="try-next" data-trial hidden>
-        <button class="btn btn-primary" type="button" data-go="launch">عجبك؟ شغّله على صفحاتك ←</button>
-        <button class="btn btn-ghost" type="button" data-open-review>✏️ الرد مش زي ما بدك؟ عدّله</button>
+        <button class="btn btn-primary" type="button" data-go="biz" data-try-example hidden>هلأ خليه يجاوب عن شغلك إنت ←</button>
+        <button class="btn btn-primary" type="button" data-go="launch" data-try-own>عجبك؟ شغّله على صفحاتك ←</button>
+        <button class="btn btn-ghost" type="button" data-open-review data-try-own>✏️ الرد مش زي ما بدك؟ عدّله</button>
+      </div>
+      <div class="demo-rail">
+        <p class="demo-rail-title">شو بيعمل البوت تبعك؟</p>
+        <div class="demo-feats" data-demo-feats></div>
+        <p class="dash-note">الصوت والصور بيشتغلوا على واتساب وإنستغرام بعد ما نربطه. هون التجربة كتابة.</p>
       </div>
     </div>
 
@@ -353,7 +359,7 @@ robots: noindex, nofollow
         <input class="field" name="url" dir="ltr" inputmode="url" autocomplete="url" maxlength="300" placeholder="www.mystore.com" aria-label="رابط موقعك أو متجرك">
         <button class="btn btn-primary" type="submit">درّبه من الرابط</button>
       </form>
-      <label class="btn btn-ghost biz-read-btn">📄 ارفع PDF أو Excel أو صور<input type="file" data-read-file multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md" hidden></label>
+      <label class="btn btn-ghost biz-read-btn">📸 ارفع صورة أو PDF أو Excel<input type="file" data-read-file multiple accept="image/*,.pdf,.docx,.xlsx,.xls,.csv,.txt,.md" hidden></label>
       <p class="dash-note biz-read-msg" data-read-msg role="status"></p>
       <p class="dash-note train-or">ما عندك رابط ولا ملف؟ جاوب على كم سؤال سريع تحت 👇</p>
     </div>
@@ -754,8 +760,8 @@ robots: noindex, nofollow
         <button type="button" data-go="account">{{i:cog}}<span>الحساب</span></button>
       </div>
       <div data-nav-trial hidden>
-        <button type="button" data-go="biz"><i>1</i><span>شغلك</span></button>
-        <button type="button" data-go="try"><i>2</i><span>جرّب</span></button>
+        <button type="button" data-go="try"><i>1</i><span>جرّبه</span></button>
+        <button type="button" data-go="biz"><i>2</i><span>علّمه شغلك</span></button>
         <button type="button" data-go="launch"><i>3</i><span>شغّله</span></button>
       </div>
     </nav>
@@ -878,6 +884,12 @@ body:has([data-view="app"]:not([hidden])) .dash { padding-top: 28px; }
 .setup-list li:not(.is-now) > .btn { display: none; }
 .btn.is-pulse { animation: mzPulse 1.4s ease-in-out 4; }
 /* trial step 2 → 3 */
+.try-first { margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; background: #fff7f8; border: 1px solid rgba(224,24,47,.25); line-height: 1.7; }
+.try-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.try-chips button { min-height: 44px; padding: 8px 14px; border: 1px solid rgba(224,24,47,.45); border-radius: 999px; background: #fff; color: var(--accent); font: inherit; font-size: .92rem; cursor: pointer; }
+@media (hover: hover) { .try-chips button:hover { background: var(--accent); color: #fff; } }
+.try-chips button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.demo-rail > .dash-note { margin: 10px 0 0; }
 .try-next { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
 .launch-card .dash-pay { margin: 0; }
 .train-card { border-color: var(--accent) !important; }
@@ -892,7 +904,13 @@ body:has([data-view="app"]:not([hidden])) .dash { padding-top: 28px; }
 .pr-tools .btn { cursor: pointer; padding-inline: 16px; margin: 0; display: inline-flex; }
 html.mz-quick .pr-home, html.mz-quick [data-train-home], html.mz-quick #bot { display: none; }
 .tr-host .train-card { border: 0 !important; padding: 0 !important; margin: 0; }
-.tr-host .train-card h3, .tr-host .train-card .path2, .tr-host .train-or { display: none; }
+.tr-host .train-card h3, .tr-host .train-card .path2, .tr-host .train-or, .tr-host .train-card > .dash-note:not(.biz-read-msg) { display: none; }
+/* in the questions: a photo of the prices first, a website link second */
+.tr-host .train-card { display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+.tr-host .biz-read-btn { order: 1; margin: 0; min-height: 52px; justify-content: center; background: var(--accent); border-color: var(--accent); color: #fff; }
+.tr-host .biz-read-msg { order: 2; }
+.tr-host [data-link-form] { order: 3; }
+.tr-host [data-link-form] .btn { background: #fff; color: var(--text); border: 1px solid var(--line-strong); box-shadow: none; }
 .pr-img img { font-size: 0; }
 .pr-tools.is-busy { opacity: .5; pointer-events: none; }
 .pr-paste { display: grid; gap: 8px; margin-bottom: 14px; justify-items: start; }
@@ -1304,7 +1322,14 @@ html.mz-review .pr-home, html.mz-review [data-train-home], html.mz-review [data-
   .dash-sim .sim-top .btn { padding: 8px 12px; min-height: 42px; font-size: .88rem; }
   .dash-sim > .dash-note { order: 1; }
   .dash-sim > .dash-note:not([data-trial]):not([data-sim-msg]) { display: none; }
+  .dash-sim > .try-first { order: 1; margin: 4px 0 0; font-size: .95rem; }
+  .dash-sim > .try-chips { order: 2; margin: 0 -16px 10px; padding-inline: 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .try-chips::-webkit-scrollbar { display: none; }
+  .try-chips button { flex: none; }
   .dash-sim > .sim-chat { order: 2; min-height: 0; height: 42vh; height: 42dvh; max-height: none; }
+  /* on the example: the chat, the questions and the box to type in are on one screen, whatever the phone */
+  .dash-sim.is-example > .dash-note[data-trial] { display: none !important; }
+  .dash-sim.is-example > .sim-chat { height: calc(100vh - 442px); height: calc(100dvh - 442px); min-height: 156px; }
   .dash-sim > .sim-input { order: 3; }
   .dash-sim > [data-sim-msg] { order: 4; }
   .dash-sim > .dash-actions { order: 5; }

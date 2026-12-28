@@ -1,6 +1,7 @@
-<!-- ============ TRY IT (recorded demo) ============
+<!-- ============ TRY IT (recorded demo + ask the real bot) ============
   Recorded conversations per business type: voice notes, photos, orders, bookings and the owner's alert.
   Names and prices are fictional. Scripts: assets/js/demo-en.js, played by assets/js/demo-player.js.
+  The box to type in (data-rdemo-live) asks the real bot without a sign-up (api/demo-chat.mjs). It shows only when the bot is ready.
 -->
 <section class="section demo" id="demo" data-rdemo data-lang="en">
   <div class="container demo-grid">
@@ -25,6 +26,20 @@
       </div>
       <div class="rdemo-chat" data-rdemo-chat aria-live="polite"></div>
       <p class="rdemo-cap" data-rdemo-cap aria-live="polite"></p>
+      <div class="rdemo-live" data-rdemo-live hidden>
+        <p class="rdemo-live-t"><b>Now ask it yourself, no sign-up</b><span data-rdemo-left></span></p>
+        <div class="rdemo-asks" data-rdemo-asks></div>
+        <form class="rdemo-form" data-rdemo-form>
+          <label class="sr-only" for="rdemo-text">Your question for the bot</label>
+          <input id="rdemo-text" name="text" type="text" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Type like a customer…">
+          <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg></button>
+        </form>
+        <div class="rdemo-end" data-rdemo-end hidden>
+          <b>Like it? Let it answer for your own business.</b>
+          <a class="btn btn-primary btn-block" href="/dashboard" data-start="demo-live">Try it on your prices, free</a>
+          <a class="btn btn-ghost btn-block" href="wa:Hi, I tried the bot on your website and want to see it on my business. My business name:" data-wa="demo-live" target="_blank" rel="noopener">{{i:whatsapp}} Send us your prices, we set it up</a>
+        </div>
+      </div>
       <div class="rdemo-foot">
         <button class="rdemo-replay" type="button" data-rdemo-replay>↻ Replay</button>
         <span>Example only: names and prices are fictional.</span>
