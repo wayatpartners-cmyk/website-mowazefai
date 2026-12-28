@@ -8,6 +8,7 @@
 // Every reply costs tokens, so questions are counted per visitor, per network and for the whole site, over 24 hours.
 //
 //   GET  /api/demo-chat                      → { ok, limit }          is the demo bot ready?
+//   GET  /api/demo-chat?check=1              → one real question and its reply, to check the whole way after a change
 //   POST /api/demo-chat { type, vid, text }  → { ok, reply, images, left } or { ok: false, reason }
 //
 // Vercel env vars: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY (server side only).
@@ -153,8 +154,9 @@ function sameSite(request) {
 
 // Ready means the whole way works: the example is in the database, n8n answers, and it sees that bot as live.
 // Asking for the widget's settings costs no tokens.
-export async function GET() {
+export async function GET(request) {
   if (!SB || !KEY) return json({ ok: false, reason: 'off' }, 503);
+  if (new URL(request.url).searchParams.get('check') === '1') return answer(request, { type: 'store', vid: 'selfcheck0000', text: 'قديش فستان السهرة؟ وبتوصلوا لإربد؟' });
   try {
     const c = await demoClient('store');
     const r = await fetch(BOT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ key: c.key, vid: 'readycheck', action: 'config' }), signal: AbortSignal.timeout(10000) });
@@ -177,6 +179,11 @@ export async function POST(request) {
   const text = String(b.text || '').replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
   const vid = String(b.vid || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16);
   if (!text || vid.length < 8) return json({ ok: false, reason: 'bad' }, 400);
+  return answer(request, { type, vid, text });
+}
+
+// One question, inside the daily limits.
+async function answer(request, { type, vid, text }) {
   const ip = String(request.headers.get('x-real-ip') || request.headers.get('x-forwarded-for') || '').split(',')[0].trim();
   const net = 'n' + hash('ip ' + ip, 10), visitor = `${net}x${vid}`;   // the address itself is never stored
 
