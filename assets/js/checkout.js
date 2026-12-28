@@ -12,7 +12,7 @@
     launch:  { id: 'plan_s2cHMyvekxJPG', url: 'https://whop.com/aya-academy/mowazef-ai-launch/', key: 'launch', name: 'أساسي',  price: 69,  usd: 97,  per: 'دينار / شهرياً', convs: 600 },
     core:    { id: 'plan_n9EGAWmiGUgcB', url: 'https://whop.com/aya-academy/mowazef-ai-core/',   key: 'core',   name: 'نمو',    price: 119, usd: 168, per: 'دينار / شهرياً', convs: 1350 },
     pro:     { id: 'plan_P7RAa5dLb8ZMk', url: 'https://whop.com/aya-academy/mowazef-ai-pro/',    key: 'pro',    name: 'احترافي', price: 199, usd: 281, per: 'دينار / شهرياً', convs: 2900 },
-    // عرض المؤسسين: نمو بـ 99 دينار بالشهر، بعد تجربة 7 أيام ببلاش (الرابط بتبعته آية للزبون). منتج Whop اسمه لازم يحتوي "(core)".
+    // عرض المؤسسين: نمو بـ 99 دينار بالشهر، بعد تجربة 7 أيام ببلاش (التجربة على Whop: بتسجّل البطاقة وما بينسحب إشي بالـ7 أيام). منتج Whop اسمه لازم يحتوي "(core)".
     founder: { id: 'plan_vuj2qfeSjYsfo', url: 'https://whop.com/checkout/plan_vuj2qfeSjYsfo', key: 'core', name: 'نمو · سعر المؤسسين', price: 99, usd: 140, per: 'دينار / شهرياً', convs: 1350 }
   };
   var $ = function (s) { return document.querySelector(s); };
@@ -38,7 +38,7 @@
   var wa = $('[data-co-wa]');
   if (wa) wa.href = wa.href.replace(/text=[^&]*/, 'text=' + encodeURIComponent('مرحبا، بدي أشترك بباقة ' + plan.name + ' (' + plan.price + ' ' + plan.per + ')'));
 
-  // The founder link is sent after the free trial, so it doesn't need the trial offer again.
+  // The founder checkout already includes the 7-day trial (card taken by Whop), so the extra trial box is hidden there.
   if (key === 'founder') { var tryBox = $('[data-co-try]'); if (tryBox) tryBox.remove(); }
 
   var box = $('[data-co-plans]');
