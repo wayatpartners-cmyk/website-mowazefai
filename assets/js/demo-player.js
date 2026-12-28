@@ -1,6 +1,7 @@
 /* Mowazef AI — the homepage's recorded demo: real conversations per business type, with voice notes,
    photos, orders, bookings and the owner's alert. Plays like a video and costs no tokens.
-   The same scripts play in the dashboard (assets/js/dashboard.js); keep both in step when editing. */
+   The same scripts play in the dashboard (assets/js/dashboard.js); keep both in step when editing.
+   Under it the visitor can type to the real bot without a sign-up: a few questions a day (api/demo-chat.mjs). */
 (function () {
   'use strict';
   var root = document.querySelector('[data-rdemo]');
@@ -157,11 +158,23 @@
     ['training', 'مركز تدريب', 'أكاديمية المهارات']
   ];
   var UI = { owner: 'واتساب صاحب الشغل · هلأ', typing: 'عم يكتب…', recording: '🎤 عم يسجّل رسالة صوتية…', sendingPhoto: '📷 عم يبعت صورة…',
-    done: '✨ هاد كله بيعمله البوت لحاله، 24 ساعة.', soundOn: '🔊 الصوت شغّال', soundOff: '🔇 شغّل الصوت', play: 'شغّل الرسالة الصوتية' };
+    done: '✨ هاد كله بيعمله البوت لحاله، 24 ساعة.', soundOn: '🔊 الصوت شغّال', soundOff: '🔇 شغّل الصوت', play: 'شغّل الرسالة الصوتية',
+    live: 'محادثة حيّة · هلأ البوت نفسه بيجاوبك', left: ['', 'ضايلك سؤال واحد', 'ضايلك سؤالين', '3 أسئلة ببلاش'], cta: '▶ اسأله هلأ، بدون تسجيل',
+    busy: 'البوت عليه ضغط هلأ. جرّب كمان شوي.', failed: 'ما وصل الرد. ابعت سؤالك كمان مرة.', over: 'خلصت أسئلة التجربة هون.' };
+  // One tap instead of thinking of a question. Answers to these are in the example's own info.
+  var ASKS = {
+    store: ['قديش فستان السهرة؟', 'بتوصلوا لإربد؟ وقديش؟', 'غالي، في خصم؟'],
+    clinic: ['قديش التبييض؟ وبيوجع؟', 'فاتحين يوم الجمعة؟', 'ضرسي بوجعني، بدي موعد'],
+    restaurant: ['شو عندكم فطور لـ4 أشخاص؟', 'بتوصلوا؟ وقديش؟', 'لأي ساعة فاتحين؟'],
+    salon: ['قديش الصبغة؟', 'بدي موعد الخميس', 'البروتين غالي، بيستاهل؟'],
+    realestate: ['بدور على شقة إيجار بخلدا', 'قديش عمولتكم؟', 'في شقق مفروشة؟'],
+    travel: ['قديش العقبة لعيلة من 4؟', 'السعر شامل الفطور؟', 'كيف بحجز؟'],
+    training: ['قديش دورة الإنجليزي؟', 'في شهادة؟', 'بقدر أدفع على دفعات؟']
+  };
   var VOICE = 'voice_';
   // The English page loads demo-en.js first and marks the section data-lang="en".
   var EN = root.getAttribute('data-lang') === 'en' && window.MZ_DEMO_EN;
-  if (EN) { FEATS = EN.FEATS; DEMOS = EN.DEMOS; TYPES = EN.TYPES; UI = EN.UI; VOICE = 'voice_en_'; }
+  if (EN) { FEATS = EN.FEATS; DEMOS = EN.DEMOS; TYPES = EN.TYPES; UI = EN.UI; ASKS = EN.ASKS; VOICE = 'voice_en_'; }
 
   var chat = $('[data-rdemo-chat]', root), tabs = $('[data-rdemo-types]', root), feats = $('[data-rdemo-feats]', root);
   var cap = $('[data-rdemo-cap]', root), nameEl = $('[data-rdemo-name]', root), soundBtn = $('[data-rdemo-sound]', root);
@@ -245,6 +258,7 @@
     cur = i; var key = TYPES[i][0], steps = DEMOS[key] || [];
     $$('button', tabs).forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
     if (nameEl) nameEl.textContent = TYPES[i][2];
+    live.on = false; root.classList.remove('is-live'); paintAsks();
     chat.textContent = ''; buildFeats();
     feats.classList.add('playing'); $$('.rfeat', feats).forEach(function (x) { x.classList.remove('on', 'now'); });
     if (cap) cap.textContent = '';
@@ -279,6 +293,74 @@
       }, s.voice ? 1600 : Math.min(2300, 800 + text.length * 14));
     }
     next();
+  }
+
+  // ---- Ask it yourself: the visitor types and the real bot answers (api/demo-chat.mjs) ----
+  // The box shows only once the server says the bot is ready, so nobody types into something that will not answer.
+  var live = { box: $('[data-rdemo-live]', root), on: false, busy: false, left: 3, n: 0 };
+  var KEEP = 'mz_demo_left';
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function visitorId() {
+    if (!live.vid) live.vid = store('mz_demo_vid');
+    if (!/^[a-z0-9]{12,16}$/.test(live.vid || '')) { live.vid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 16); store('mz_demo_vid', live.vid); }
+    return live.vid;
+  }
+  function paintLeft(n) {
+    live.left = n;
+    $('[data-rdemo-left]', live.box).textContent = UI.left[Math.min(n, UI.left.length - 1)] || '';
+    var over = n <= 0;
+    $('[data-rdemo-end]', live.box).hidden = !over;
+    $('[data-rdemo-form]', live.box).hidden = over; $('[data-rdemo-asks]', live.box).hidden = over; $('.rdemo-live-t', live.box).hidden = over;
+  }
+  function paintAsks() {
+    if (!live.box) return;
+    var box = $('[data-rdemo-asks]', live.box); box.textContent = '';
+    (ASKS[TYPES[cur][0]] || []).forEach(function (q) {
+      var b = el('button', '', q); b.type = 'button'; b.addEventListener('click', function () { if (live.busy) return; ask(q); b.remove(); }); box.appendChild(b);
+    });
+  }
+  function ask(text) {
+    text = String(text || '').trim();
+    if (!text || live.busy || live.left <= 0) return;
+    auto = false;
+    if (!live.on) {   // the recording stops and a clean chat starts
+      run++; clearTimers(); stopAudio(); live.on = true; root.classList.add('is-live');
+      chat.textContent = ''; feats.classList.remove('playing'); $$('.rfeat.now', feats).forEach(function (x) { x.classList.remove('now'); });
+      if (cap) cap.textContent = '';
+      msg('rm-time', UI.live);
+    }
+    msg('rm-you', text);
+    var my = run, typing = msg('rm-bot rm-typing', UI.typing), form = $('[data-rdemo-form]', live.box);
+    live.busy = true; live.box.classList.add('is-busy');
+    try { if (typeof window.gtag === 'function') window.gtag('event', 'demo_ask', { business: TYPES[cur][0], n: ++live.n }); } catch (e) {}
+    fetch('/api/demo-chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: TYPES[cur][0], vid: visitorId(), text: text }) })
+      .then(function (r) { return r.json(); }).catch(function () { return {}; })
+      .then(function (j) {
+        live.busy = false; live.box.classList.remove('is-busy');
+        if (typeof j.left === 'number') { store(KEEP, JSON.stringify({ n: j.left, t: Date.now() })); paintLeft(j.left); }
+        if (my !== run) return;            // picked another business meanwhile
+        typing.remove();
+        if (j.ok) {
+          msg('rm-bot', j.reply);
+          (j.images || []).forEach(function (im) { photo('rm-bot', im.url, im.caption, im.caption); });
+          return;
+        }
+        msg('rm-time', j.reason === 'busy' ? UI.busy : j.reason === 'limit' ? UI.over : UI.failed);
+        if (j.reason !== 'limit' && !form.elements.text.value) form.elements.text.value = text;   // nothing to type again
+      });
+  }
+  if (live.box && window.fetch) {
+    var liveForm = $('[data-rdemo-form]', live.box);
+    liveForm.addEventListener('submit', function (e) { e.preventDefault(); if (live.busy) return; var t = liveForm.elements.text.value; liveForm.elements.text.value = ''; ask(t); });
+    liveForm.elements.text.addEventListener('focus', function () { auto = false; });   // the next business does not start under their hands
+    paintAsks();
+    fetch('/api/demo-chat').then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.ok) return;
+      var kept = null; try { kept = JSON.parse(store(KEEP) || 'null'); } catch (e) {}
+      paintLeft(kept && Date.now() - kept.t < 864e5 ? kept.n : j.limit);
+      live.box.hidden = false;
+      $$('[data-demo-cta]').forEach(function (a) { a.textContent = UI.cta; });
+    }).catch(function () {});
   }
 
   // Bring the conversation on screen if the visitor picked a business while it was out of view.

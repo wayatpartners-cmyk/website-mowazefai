@@ -13,7 +13,9 @@
   var num = function (n) { return Number(n || 0).toLocaleString('en-US'); };
 
   function show(view) {
+    var fromLogin = view === 'app' && document.body.classList.contains('is-auth');
     $$('[data-view]').forEach(function (el) { el.hidden = el.getAttribute('data-view') !== view; });
+    if (fromLogin) window.scrollTo(0, 0);   // the sign-up form leaves a phone scrolled halfway down
     document.body.classList.toggle('is-auth', view === 'login');
     document.body.classList.toggle('app-mode', view === 'app');
   }
@@ -264,10 +266,11 @@
     b.addEventListener('click', function () { sb.auth.signOut().then(function () { show('login'); }); });
   });
 
-  // ---- Layout: trial = 3 steps (biz → try → launch); paid = 4 tabs (setup, bot, inbox, account) ----
-  var PANES_TRIAL = ['biz', 'try', 'launch'], PANES_PAID = ['overview', 'bot', 'connect', 'inbox', 'leads', 'account'], curPane = '';
+  // ---- Layout: trial = 3 steps (try → biz → launch); paid = 4 tabs (setup, bot, inbox, account) ----
+  // The chat comes before the questions: in the 30 days to 28 Dec 2026, 43 of 74 sign-ups never sent the bot one message.
+  var PANES_TRIAL = ['try', 'biz', 'launch'], PANES_PAID = ['overview', 'bot', 'connect', 'inbox', 'leads', 'account'], curPane = '';
   var PANE_TITLES = { overview: 'نظرة عامة', bot: 'البوت', connect: 'الربط', inbox: 'المحادثات', leads: 'العملاء المحتملين', account: 'الحساب والباقة',
-    biz: '1 · شغلك', 'try': '2 · جرّب بوتك', launch: '3 · شغّله' };
+    'try': '1 · جرّب البوت', biz: '2 · علّمه شغلك', launch: '3 · شغّله' };
   function goPane(p, noScroll) {
     var list = isTrial ? PANES_TRIAL : PANES_PAID;
     if (list.indexOf(p) < 0) p = list[0];
@@ -280,6 +283,7 @@
     if (isTrial) {
       var at = list.indexOf(p);
       $$('[data-nav-trial] button').forEach(function (b) { b.classList.toggle('is-done', list.indexOf(b.getAttribute('data-go')) < at); });
+      paintExample();
       if (p === 'launch') { var c = $('[data-trial-cta]'); if (c) c.hidden = false; paintLaunch(); }
     }
     try { history.replaceState(null, '', location.pathname + '#' + p); } catch (e) {}
@@ -410,9 +414,61 @@
     });
   }
   function showFields() { document.documentElement.classList.remove('mz-quick'); $('[data-form-title]').textContent = 'معلومات شغلك'; if (quick) quick.close(); $('[data-fields]').hidden = false; }
-  function showQuick(focus) { if (!quick) { showFields(); return; } document.documentElement.classList.add('mz-quick'); $('[data-form-title]').textContent = 'خلّينا نجهّز بوتك 🤖'; $('[data-fields]').hidden = true; quick.open(pickedExample || demoKey, focus); }
+  function showQuick(focus) { if (!quick) { showFields(); return; } document.documentElement.classList.add('mz-quick'); $('[data-form-title]').textContent = 'خلّينا نجهّز بوتك 🤖'; $('[data-fields]').hidden = true; quick.open(pickedExample || (autoEx ? '' : demoKey), focus); }
   // After the saved info loads: real info → all fields; empty or still an example → questions.
   function pickSetupView(form) { if (hasRealInfo(form)) showFields(); else showQuick(false); }
+
+  // A new trial opens on a working chat: the bot of a ready-made example, with questions to tap. The example is saved
+  // only when the first message is sent, so somebody who signs up and leaves is not recorded as that kind of business.
+  // pendingEx: the example to save with the first message. savedEx: the example the bot is answering from now.
+  // autoEx: we chose that example, not them, so the questions still ask what their business is.
+  var pendingEx = '', savedEx = '', autoEx = false, AUTO_KEY = 'mz_ex_auto';
+  var TRY_ASKS = {
+    store: ['قديش فستان السهرة؟', 'بتوصلوا لإربد؟ وقديش؟', 'غالي، في خصم؟'],
+    clinic: ['قديش التبييض؟ وبيوجع؟', 'فاتحين يوم الجمعة؟', 'ضرسي بوجعني، بدي موعد'],
+    restaurant: ['شو عندكم فطور لـ4 أشخاص؟', 'بتوصلوا؟ وقديش؟', 'لأي ساعة فاتحين؟'],
+    salon: ['قديش الصبغة؟', 'بدي موعد الخميس', 'البروتين غالي، بيستاهل؟'],
+    realestate: ['بدور على شقة إيجار بخلدا', 'قديش عمولتكم؟', 'في شقق مفروشة؟'],
+    travel: ['قديش العقبة لعيلة من 4؟', 'السعر شامل الفطور؟', 'كيف بحجز؟'],
+    training: ['قديش دورة الإنجليزي؟', 'في شهادة؟', 'بقدر أدفع على دفعات؟']
+  };
+  function exampleOf(v) { var x = EXAMPLES.filter(function (e) { return e.v.business_name === v.business_name && e.v.services === v.services; })[0]; return x ? x.key : ''; }
+  function paintExample() {
+    var key = isTrial ? pendingEx || savedEx : '', ex = EXAMPLES.filter(function (e) { return e.key === key; })[0];
+    $('[data-sim]').classList.toggle('is-example', !!ex);
+    $('[data-try-first]').hidden = !ex;
+    if (ex) $('[data-try-biz]').textContent = ex.v.business_name;
+    $$('[data-try-example]').forEach(function (b) { b.hidden = !ex; });
+    $$('[data-try-own]').forEach(function (b) { b.hidden = !!ex; });
+    [['biz', !!savedEx], ['launch', !savedEx]].forEach(function (x) {
+      $$('[data-nav-trial] [data-go="' + x[0] + '"]').forEach(function (b) { b.classList.toggle('is-ready', isTrial && setLeft.used > 0 && x[1]); });
+    });
+    var box = $('[data-try-chips]'); box.hidden = !ex;
+    if (!ex || box.getAttribute('data-for') === key) return;
+    box.setAttribute('data-for', key); box.textContent = '';
+    TRY_ASKS[key].forEach(function (q) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = q;
+      b.addEventListener('click', function () { if (demoActive) newSession(); if (simBusy) return; sendToBot(q); this.remove(); });
+      box.appendChild(b);
+    });
+  }
+  function ensureExample() {
+    var form = $('[data-bot-form]'), key = pendingEx; pendingEx = '';
+    if (!key || hasRealInfo(form)) { paintExample(); return Promise.resolve(); }
+    fillForm(form, EXAMPLES.filter(function (e) { return e.key === key; })[0].v);
+    autoEx = pickedExample !== key;
+    try { if (autoEx) localStorage.setItem(AUTO_KEY, key); else localStorage.removeItem(AUTO_KEY); } catch (e) {}
+    return saveForm(form).then(function (r) { if (r.error) { pendingEx = key; throw r.error; } demoKey = key; });
+  }
+  // One message from the person trying the bot. They play the customer.
+  function sendToBot(text) {
+    if (!text || simBusy) return;
+    simBusy = true; simMsg('');
+    say('customer', text);
+    var hold = pendingEx ? bubble('bot typing', 'عم يكتب…') : null;
+    ensureExample().then(function () { if (hold) hold.remove(); return botReply(text).then(paintExample, function () {}); },
+      function () { if (hold) hold.remove(); simBusy = false; simMsg('ما قدرنا نوصل للبوت هلأ. جرّب كمان شوي.'); });
+  }
 
   // The ready-made examples hold made-up prices and addresses. These keep them out of a real bot.
   var pickedExample = '', EX_LABELS = { business_name: 'اسم الشغل', about: 'عن الشغل', services: 'الخدمات', prices: 'الأسعار', hours: 'الدوام', location: 'العنوان', booking: 'طريقة الطلب', faq: 'الأسئلة المتكررة' };
@@ -469,7 +525,7 @@
     var kc = $('[data-k-convs]'); if (kc) kc.textContent = num(used);
     var kcs = $('[data-k-convs-sub]'); if (kcs) kcs.textContent = limit > 0 ? 'من ' + num(limit) : '';
     var kl = $('[data-k-left]'); if (kl) kl.textContent = limit > 0 ? num(Math.max(0, limit - used)) : '∞';
-    var hs = $('[data-hello-sub]'); if (hs && trial) hs.textContent = '3 خطوات وبتشوف بوتك بيرد على زباينك.';
+    var hs = $('[data-hello-sub]'); if (hs && trial) hs.textContent = 'علّم البوت شغلك، وبيصير يجاوب من معلوماتك إنت.';
     var tp = $('[data-bot-pill]'); if (tp && trial) { tp.textContent = 'تجربة مجانية'; tp.className = 'app-pill is-trial'; }
     var tt = $('[data-top-try]'); if (tt) tt.hidden = trial;
     $('[data-remaining]').textContent = limit > 0
@@ -544,15 +600,17 @@
   function setLeft(n) {
     if (typeof n !== 'number') return;
     $$('[data-trial-left]').forEach(function (el) { el.textContent = String(n); });
-    var used = 10 - n, cta = $('[data-trial-cta]');
+    var used = setLeft.used = 10 - n, cta = $('[data-trial-cta]');
     if (isTrial && used >= 1 && !setLeft.first) { setLeft.first = true; ga('trial_first_reply'); }
     if (cta && isTrial && (used >= 1 || n <= 0)) {
-      var firstShow = cta.hidden;
-      if (firstShow) ga('trial_engaged', { replies_used: used });
+      if (cta.hidden) ga('trial_engaged', { replies_used: used });
       cta.hidden = false;
-      $$('[data-nav-trial] [data-go="launch"]').forEach(function (b) { b.classList.add('is-ready'); });
-      // Point to the offer from inside the chat, where the customer is looking.
-      if (firstShow) setTimeout(function () {
+      paintExample();
+      // Point to the offer from inside the chat, where the customer is looking. On an example they are sent to
+      // their own business first (see botReply).
+      if (!setLeft.told) setTimeout(function () {
+        if (setLeft.told || savedEx) return;
+        setLeft.told = true;
         var nb = bubble('note', '👇 عجبك؟ بتشغّله على واتساب تبعك خلال دقايق. شوف عرض المؤسسين');
         nb.style.cursor = 'pointer'; nb.style.textDecoration = 'underline';
         nb.addEventListener('click', function () { if (isTrial) goPane('launch'); else cta.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
@@ -574,6 +632,7 @@
     transcript = [];
     var chat = $('[data-sim-chat]'); chat.textContent = '';
     bubble('note', 'محادثة جديدة. اكتب كأنك زبون، أو خلّي الزبون الافتراضي يبلّش.');
+    $('[data-try-chips]').removeAttribute('data-for'); paintExample();   // the questions to tap come back
   }
   function bubble(role, text) {
     var chat = $('[data-sim-chat]');
@@ -1003,6 +1062,7 @@
     knowTimer = setTimeout(function () {
       Promise.all([sb.rpc('my_context'), sb.from('kb_docs').select('id', { count: 'exact', head: true })]).then(function (rs) {
         var c = rs[0] && rs[0].data, box = $('[data-know]'); if (!c || !box) return;
+        if (savedEx) { box.hidden = true; return; }   // what it knows is the example's, not theirs
         var has = function (k) { return !!String(c[k] || '').trim(); }, files = (rs[1] && rs[1].count) || 0, prods = (c.products || []).length;
         var live = has('offers') && (!c.offers_until || c.offers_until >= new Date(Date.now() + 3 * 36e5).toISOString().slice(0, 10));
         var items = [['نوع الشغل', has('business_type'), 'business_type'], ['الخدمات أو المنتجات' + (prods ? ' (' + prods + ')' : ''), has('services') || prods > 0, 'services'],
@@ -1060,7 +1120,10 @@
     Object.keys(bk).forEach(function (k) { row[k] = bk[k]; });
     var fl = readFollow(form);
     Object.keys(fl).forEach(function (k) { row[k] = fl[k]; });
-    return sb.from('bot_configs').upsert(row, { onConflict: 'client_id' }).then(function (r) { if (!r.error) paintKnow(); return r; });
+    return sb.from('bot_configs').upsert(row, { onConflict: 'client_id' }).then(function (r) {
+      if (!r.error) { paintKnow(); savedEx = exampleOf(row); if (!savedEx) pendingEx = ''; paintExample(); }
+      return r;
+    });
   }
 
   // Files picked on the homepage before sign-up (IndexedDB, this browser only); read once, then removed.
@@ -1106,7 +1169,7 @@
         if (simBusy && !demoActive) return;
         $$('button', types).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         if (custom) custom.hidden = true;
-        pickedExample = ex.key;
+        pickedExample = ex.key; autoEx = false; try { localStorage.removeItem(AUTO_KEY); } catch (e) {}
         // Never write an example over the client's own info: just play the demo.
         if (hasRealInfo(form)) { newSession(); demoKey = ex.key; showSim(); playDemo(ex.key); return; }
         showQuick(false);
@@ -1268,7 +1331,7 @@
     try { ob = JSON.parse(localStorage.getItem('mz_onboard') || 'null'); localStorage.removeItem('mz_onboard'); } catch (e) { ob = null; }
     if (ob && Date.now() - Number(ob.ts || 0) < 6 * 3600e3) {
       takeOnboardFiles().then(function (files) {
-        if (files && files.length) { var rb = $('[data-read-drop]'); if (rb && rb.scrollIntoView) rb.scrollIntoView({ behavior: 'smooth', block: 'center' }); readFiles(files); return; }
+        if (files && files.length) { if (isTrial) goPane('biz', true); var rb = $('[data-read-drop]'); if (rb && rb.scrollIntoView) rb.scrollIntoView({ behavior: 'smooth', block: 'center' }); readFiles(files); return; }
         // The business type picked on the homepage: the questions start from there.
         if (/^(store|clinic|restaurant|salon|other)$/.test(ob.type || '')) { pickedExample = ob.type; if (quick && quick.isOpen()) quick.open(pickedExample); }
       });
@@ -1283,11 +1346,20 @@
       paintKnow();
       setBooking(form, c);
       setFollow(form, c);
-      EXAMPLES.forEach(function (ex) { if (c.business_name === ex.v.business_name && c.services === ex.v.services) demoKey = ex.key; });
+      savedEx = demoKey = exampleOf(c);
+      try { autoEx = !!savedEx && localStorage.getItem(AUTO_KEY) === savedEx; } catch (e) {}
+      var real = hasRealInfo(form), fresh = isTrial && !savedEx && !real && !c.updated_at;
       if (products) products.load(c.products, c.catalog);
       setBotStatus(c.status || 'draft');
       pickSetupView(form);
       paintLaunch();
+      if (fresh) {
+        pendingEx = demoKey = ob && TRY_ASKS[ob.type] ? ob.type : 'store';
+        // Already asked the bot on the homepage: straight to their own business.
+        var asked = null; try { asked = JSON.parse(localStorage.getItem('mz_demo_left') || 'null'); } catch (e) {}
+        if (asked && asked.n < 3 && Date.now() - asked.t < 864e5 && curPane === 'try') goPane('biz', true);
+      } else if (isTrial && !savedEx && !real && curPane === 'try') goPane('biz', true);   // started their own info and stopped: back to it
+      paintExample();
     });
     form.elements.booking_enabled.addEventListener('change', function () {
       buildWh();
@@ -1321,7 +1393,7 @@
       if (text && demoActive) newSession();
       if (!text || simBusy) return;
       input.value = '';
-      say('customer', text).then(function () { return botReply(text); });
+      sendToBot(text);
     });
 
     // The simulated customer: the recorded demo while the form still holds an example (no tokens);
@@ -1329,7 +1401,8 @@
     $('[data-sim-auto]').addEventListener('click', function () {
       if (simBusy && !demoActive) return;
       newSession();
-      if (demoKey && DEMOS[demoKey]) playDemo(demoKey); else autoChat(0, isTrial ? 2 : 4);
+      var k = demoKey || (isTrial ? pendingEx || savedEx : '');
+      if (k && DEMOS[k]) playDemo(k); else autoChat(0, isTrial ? 2 : 4);
     });
     form.addEventListener('input', function () { demoKey = ''; });
 
@@ -2211,10 +2284,9 @@
       if (isTrial) setLeft(j.remaining);
       if (isTrial && !botReply.own) setTimeout(function () {
         // Trying a ready-made example proves little: point to the client's own business while replies are left.
-        var f = $('[data-bot-form]');
-        if (botReply.own || !f || !exampleFields(f).length || !(j.remaining > 0)) return;
+        if (botReply.own || !savedEx || !(j.remaining > 0)) return;
         botReply.own = true;
-        var nb = bubble('note', 'هاد مثال جاهز. جرّبه على محلك إنت: حط رابط صفحتك أو صورة أسعارك ←');
+        var nb = bubble('note', 'هاد مثال جاهز. جرّبه على محلك إنت: ابعت صورة أسعارك أو رابط موقعك ←');
         nb.style.cursor = 'pointer'; nb.style.textDecoration = 'underline';
         nb.addEventListener('click', function () { goPane('biz'); });
       }, 1800);

@@ -83,6 +83,9 @@
     });
   });
 
+  // Names of the ready-made examples (dashboard.js, EXAMPLES). A trial still on one has not told us its business yet,
+  // so the example's name and type are not shown as theirs.
+  var EXAMPLES = ['متجر لمسة', 'عيادة الابتسامة لطب الأسنان', 'بيت الزعتر', 'صالون لمسة جمال', 'دار للعقارات', 'رحلات الأفق', 'أكاديمية المهارات'];
   function renderClients() {
     var rows = (data.clients || []).filter(function (c) {
       if (filter === 'paid') return c.paid;
@@ -98,13 +101,14 @@
         : c.trial_ends ? '<span class="adm-tag">خلصت الـ7 أيام</span>'
         : c.status === 'trial' ? (c.tried >= 10 ? '<span class="adm-tag adm-tag--hot">خلّص التجربة</span>' : '<span class="adm-tag">تجربة</span>')
         : '<span class="adm-tag">' + esc(c.status) + '</span>';
-      var wa = String(c.whatsapp || '').replace(/\D/g, '');
-      var hi = 'هلا ' + (c.name || '') + '، معك آية من موظف AI 👋 شفت إنك جرّبت البوت على موقعنا، كيف لقيته؟';
+      var wa = String(c.whatsapp || '').replace(/\D/g, ''), onExample = EXAMPLES.indexOf(c.name) >= 0;
+      var shown = onExample ? String(c.email || '').split('@')[0] : c.name, kind = onExample ? 'جرّب المثال الجاهز' : TYPE[c.type] || c.type;
+      var hi = 'هلا' + (onExample || !c.name ? '' : ' ' + c.name) + '، معك آية من موظف AI 👋 شفت إنك جرّبت البوت على موقعنا، كيف لقيته؟';
       var acts = (wa ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + wa + '?text=' + encodeURIComponent(hi) + '">واتساب</a>' : '') +
         (c.email ? '<a href="mailto:' + esc(c.email) + '">إيميل</a>' : '') +
         (c.email && !c.paid && c.status === 'trial' && !c.trial_ends ? '<button type="button" data-tstart="' + esc(c.email) + '">فعّل 7 أيام</button>' : '') +
         (c.email && !c.paid && c.trial_ends ? '<button type="button" data-tpaid="' + esc(c.email) + '">دفع كاش/تحويل</button>' : '');
-      return '<tr><td><b>' + esc(c.name || '–') + '</b>' + (c.type ? ' <span class="adm-tag">' + esc(TYPE[c.type] || c.type) + '</span>' : '') + '<small>' + esc(c.email) + '</small></td>' +
+      return '<tr><td><b>' + esc(shown || '–') + '</b>' + (kind ? ' <span class="adm-tag">' + esc(kind) + '</span>' : '') + '<small>' + esc(c.email) + '</small></td>' +
         '<td>' + state + '</td><td>' + num(c.tried) + '/10</td><td>' + num(c.convs) + '</td>' +
         '<td>' + esc(srcName(c.source)) + (c.campaign ? '<small>' + esc(c.campaign) + '</small>' : '') + '</td>' +
         '<td title="' + esc(new Date(c.created).toLocaleString('ar-JO', { timeZone: 'Asia/Amman' })) + '">' + ago(c.created) + '</td>' +

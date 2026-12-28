@@ -769,6 +769,24 @@ html.offer-ended .o-off { display: inline; }
 .rdemo-cap { min-height: 1.7em; margin: 0; padding: 8px 14px 0; text-align: center; font-weight: 600; font-size: .9rem; color: #128c4a; }
 .rdemo-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 14px 14px; font-size: .74rem; color: var(--faint); }
 .rdemo-replay { border: 1px solid var(--line-strong); background: none; border-radius: 999px; padding: 5px 12px; font-size: .8rem; color: var(--text); cursor: pointer; }
+.rdemo-live { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 6px 14px 4px; padding: 12px; border: 1.5px solid var(--accent); border-radius: 18px; background: #fff7f8; }
+.rdemo-live[hidden], .rdemo-live [hidden] { display: none; }
+.rdemo-live-t { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 10px; margin: 0; font-size: .92rem; }
+.rdemo-live-t span { font-size: .78rem; color: var(--muted); }
+.rdemo-asks { display: flex; flex-wrap: wrap; gap: 6px; }
+.rdemo-asks button { min-height: 38px; padding: 6px 12px; border: 1px solid rgba(224, 24, 47, .45); border-radius: 999px; background: #fff; color: var(--accent); font: inherit; font-size: .84rem; cursor: pointer; transition: background-color .2s, color .2s; }
+@media (hover: hover) { .rdemo-asks button:hover { background: var(--accent); color: #fff; } }
+.rdemo-form { display: flex; gap: 8px; }
+.rdemo-form input { flex: 1; min-width: 0; min-height: 46px; padding: 10px 16px; border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; font: inherit; font-size: .95rem; color: var(--text); }
+.rdemo-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(224, 24, 47, .14); }
+.rdemo-form button { flex: none; width: 46px; height: 46px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--accent); color: #fff; cursor: pointer; }
+.rdemo-form svg { width: 20px; height: 20px; }
+[dir="rtl"] .rdemo-form svg { transform: scaleX(-1); }
+.rdemo-live.is-busy .rdemo-asks, .rdemo-live.is-busy .rdemo-form button { opacity: .45; pointer-events: none; }
+.rdemo-end { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; text-align: center; }
+.is-live .rdemo-cap { display: none; }
+.is-live .rdemo-live { margin-block-start: 14px; }
+.rdemo-asks button:focus-visible, .rdemo-form button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rdemo-rail { margin-block-start: 22px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper-2); }
 .rdemo-rail-title { margin: 0 0 10px; font-weight: 600; font-size: .95rem; }
 .rdemo-feats { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -777,7 +795,11 @@ html.offer-ended .o-off { display: inline; }
 .rdemo-feats.playing .rfeat { opacity: .45; }
 .rdemo-feats.playing .rfeat.on { opacity: 1; background: #e7f8ee; border-color: #25d366; color: #0f5e33; }
 .rdemo-feats.playing .rfeat.now { background: #25d366; border-color: #25d366; color: #fff; transform: scale(1.05); }
-@media (max-width: 600px) { .rdemo-chat { height: 420px; } .rm { max-width: 88%; } }
+@media (max-width: 600px) {
+  .rdemo-chat { height: 420px; } .rm { max-width: 88%; }
+  /* the chat and the box to type in fit on one screen */
+  .demo-phone:has(.rdemo-live:not([hidden])) .rdemo-chat { height: clamp(260px, 44vh, 420px); }
+}
 @media (prefers-reduced-motion: reduce) { .rm { animation: none; } .rdemo-chat { scroll-behavior: auto; } .rfeat { transition: none; } .rdemo-feats.playing .rfeat.now { transform: none; } }
 
 /* ---- How it works: 3 self-serve steps with mini screens ---- */
@@ -938,3 +960,9 @@ html.founder-fresh span.founder-left.fl-fresh{display:inline-flex!important}
 @media (max-width: 700px) and (prefers-reduced-motion: reduce) { .m-cta { transition: none; } }
 .hero-badge { padding-inline: 18px; }
 @media (max-width: 700px) { .is-auth .wa-float { display: none; } }
+
+/* ============ Instagram, Facebook and other in-app browsers ============
+   Google refuses to sign in there (disallowed_useragent), so the email form comes first. The class is set in head.html. */
+.inapp-tip { display: none; }
+.in-app .inapp-tip { display: block; margin: 0 0 14px; padding: 10px 14px; border-radius: 12px; background: var(--paper-2); font-size: .86rem; line-height: 1.7; color: var(--muted); }
+.in-app [data-google-wrap], .in-app [data-ob-google], .in-app [data-ob-or], .in-app [data-gmail] { display: none !important; }

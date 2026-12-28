@@ -3,7 +3,19 @@
 window.MZ_DEMO_EN = {
   UI: {
     owner: 'Owner\'s WhatsApp · now', typing: 'typing…', recording: '🎤 recording a voice note…', sendingPhoto: '📷 sending a photo…',
-    done: '✨ The bot does all of this on its own, 24/7.', soundOn: '🔊 Sound on', soundOff: '🔇 Turn on sound', play: 'Play voice note'
+    done: '✨ The bot does all of this on its own, 24/7.', soundOn: '🔊 Sound on', soundOff: '🔇 Turn on sound', play: 'Play voice note',
+    live: 'Live chat · the real bot is answering now', left: ['', '1 question left', '2 questions left', '3 free questions'], cta: '▶ Ask it now, no sign-up',
+    busy: 'The bot is busy right now. Try again in a bit.', failed: 'The reply did not arrive. Send your question again.', over: 'You have used the free questions here.'
+  },
+  // Suggested questions, one tap each. Answers are in the example's own info (api/demo-chat.mjs).
+  ASKS: {
+    store: ['How much is an evening dress?', 'Do you deliver to Irbid?', 'That is expensive, any discount?'],
+    clinic: ['How much is whitening?', 'Are you open on Friday?', 'My tooth hurts, can I book?'],
+    restaurant: ['Breakfast for 4 people?', 'Do you deliver? How much?', 'What time do you close?'],
+    salon: ['How much is hair color?', 'Can I book for Thursday?', 'Is the protein treatment worth it?'],
+    realestate: ['A flat to rent in Khalda?', 'What is your commission?', 'Any furnished flats?'],
+    travel: ['Aqaba for a family of 4?', 'Is breakfast included?', 'How do I book?'],
+    training: ['How much is the English course?', 'Do I get a certificate?', 'Can I pay in installments?']
   },
   TYPES: [
     ['store', 'Online store', 'Lamsa Store'],

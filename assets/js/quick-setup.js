@@ -63,14 +63,15 @@
 
     // when: is this question relevant? talk: the sample chat shown once it is answered.
     var STEPS = [
+      // First of all, the prices: a bot that does not know them is what puts people off. The bot reads the photo, file
+      // or website, and most questions after this are not needed.
+      { id: 'source', kind: 'source', part: 1, when: function () { return !!train; }, q: 'عندك قائمة أسعار أو منيو؟ 📸', hint: 'ابعت صورة أو ملف أو رابط موقعك، والبوت بيقرأها وبيتعلّم أسعارك لحاله.' },
       { id: 'type', part: 1, kind: 'one', q: 'شو نوع شغلك؟', hint: 'كبسة وحدة، والأسئلة الجاية بتيجي على قد شغلك.',
         opts: function () { return Object.keys(TYPES).map(function (k) { return [k, TYPES[k].label]; }); } },
       { id: 'sub', part: 1, kind: 'one', free: 'أو اكتبه: مثلاً محل ورد', q: function () { return a.type === 'other' ? 'احكيلنا بكلمتين، شو شغلك؟' : 'حلو! أي نوع بالزبط؟'; }, opts: function () { return T().sub; } },
       { id: 'name', part: 1, kind: 'text', q: 'شو اسم شغلك؟', hint: 'زي ما الزباين بيعرفوه.', ph: 'مثلاً: متجر لمسة', must: 'اكتب اسم شغلك عشان البوت يعرّف عن حاله فيه.',
         talk: function () { return ['مرحبا', 'أهلاً وسهلاً، معك ' + a.name + ' 🌷 كيف بقدر أساعدك؟']; } },
       { id: 'goal', kind: 'many', part: 1, q: 'شو أهم إشي بدك البوت يعمله؟', hint: 'اختار اللي بيلزمك، وعليه بيركّز.', opts: function () { return GOALS.filter(function (g) { return g[0] !== 'حجز' || T().books || a.type === 'restaurant' || a.type === 'other'; }).map(function (g) { return g[1]; }); } },
-      // The client's own link, photos or files: the bot reads them and most questions after this are not needed.
-      { id: 'source', kind: 'source', part: 2, when: function () { return !!train; }, q: 'من وين يتعلّم البوت عن شغلك؟', hint: 'أسرع إشي رابط أو صورة: بيقرأها ويعبّي المعلومات لحاله.' },
       // Shops: the products themselves, one by one, instead of a vague "what do you sell".
       { id: 'products', kind: 'products', when: function () { return shop(); }, q: 'ضيف منتجاتك 🛍️', hint: 'ارفع صورها والبوت بيوصف كل قطعة لحاله، وإنت بس حط السعر. بتقدر تبلّش بـ 3 وتكمّل بعدين.' },
       { id: 'services', kind: 'many', when: function () { return !shop(); }, free: 'ضيف إشي من عندك', q: function () { return T().items; }, hint: 'اختار اللي عندك، وضيف اللي ناقص.', opts: function () { return T().goods[a.sub] || []; },
@@ -255,7 +256,7 @@
           s.commit = push;
         }
       } else if (s.kind === 'source') {
-        [['have', '🔗 عندي رابط أو صور أو PDF'], ['self', '✍️ بجاوب بنفسي']].forEach(function (x) {
+        [['have', '📸 آه، صورة أو ملف أو رابط'], ['self', '✍️ لا، بجاوب على كم سؤال']].forEach(function (x) {
           box.appendChild(chip(x[1], a.source === x[0], function () { a.source = x[0]; if (x[0] === 'self') go(1); else { remember(); paint(false); } }));
         });
         card.appendChild(box);
@@ -315,10 +316,14 @@
         if (s.must && !answered(s)) { status.textContent = s.must; return; }
         var end = at === live().length - 1;
         if (end) { finish(); return; }
-        at += 1; persist();
+        at += 1;
+        if (s.id === 'source') skipKnown();
+        persist();
       } else at -= 1;
       remember(); paint(true);
     }
+    // What is known already (the business type picked on the homepage) is not asked again.
+    function skipKnown() { while (at < live().length - 1 && answered(live()[at])) at += 1; }
     function finish() {
       var s = live()[at]; if (s.commit) s.commit();
       next.disabled = tryNow.disabled = true;
@@ -348,7 +353,7 @@
         try { var sv = JSON.parse(localStorage.getItem(store) || 'null'); if (sv && sv.a) { a = sv.a; var w = live().map(function (x) { return x.id; }).indexOf(sv.id); at = w > 0 ? w : 0; } } catch (e) {}
         if (base.names.length) a.services = base.names.slice();
         var m = FROM_EXAMPLE[example];
-        if (m && !a.type) { a.type = m[0]; if (m[1]) a.sub = m[1]; at = m[1] ? 2 : 1; }
+        if (m && !a.type) { a.type = m[0]; if (m[1]) a.sub = m[1]; if (live()[0].id !== 'source') skipKnown(); }
         open = true; root.hidden = false; paint(!!focus);
       },
       close: function () { unhost(); open = false; root.hidden = true; }
