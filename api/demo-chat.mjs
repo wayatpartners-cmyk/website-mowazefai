@@ -151,13 +151,19 @@ function sameSite(request) {
   try { return /(^|\.)mowazefai\.com$|^website-mowazefai[a-z0-9-]*\.vercel\.app$|^localhost$/.test(new URL(o).hostname); } catch { return false; }
 }
 
+// Ready means the whole way works: the example is in the database, n8n answers, and it sees that bot as live.
+// Asking for the widget's settings costs no tokens.
 export async function GET() {
   if (!SB || !KEY) return json({ ok: false, reason: 'off' }, 503);
   try {
-    await demoClient('store');
+    const c = await demoClient('store');
+    const r = await fetch(BOT_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ key: c.key, vid: 'readycheck', action: 'config' }), signal: AbortSignal.timeout(10000) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.live !== true) throw new Error('bot not live ' + r.status);
     return json({ ok: true, limit: LIMITS.visitor }, 200, 'public, s-maxage=600, stale-while-revalidate=3600');
   } catch (e) {
     console.error('demo-chat', e.message);
+    ready.delete('store');
     return json({ ok: false, reason: 'off' }, 503);
   }
 }
